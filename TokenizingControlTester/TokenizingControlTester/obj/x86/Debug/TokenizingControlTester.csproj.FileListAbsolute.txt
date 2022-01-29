@@ -1,0 +1,7 @@
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\TokenizingControlTester.csprojAssemblyReference.cache
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\MainWindow3.g.cs
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\MainWindow.g.cs
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\App.g.cs
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\GeneratedInternalTypeHelper.g.cs
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\TokenizingControlTester_MarkupCompile.cache
+P:\e-matematica\banco-questoes.windows\TokenizingControlTester\TokenizingControlTester\obj\x86\Debug\TokenizingControlTester_MarkupCompile.lref

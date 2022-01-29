@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="Controls\CalibreBooksControls\CalibreBookForm.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\CalibreBooksControls\CalibreBooksControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\CalibreBooksControls\CalibreBooksWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\CalibreControls\CalibreControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\CalibreControls\CalibreForm.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\CalibreControls\CalibreWin.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteForm.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\PublicationsControls\PublicationEditWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\PublicationsControls\PublicationsControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\PublicationsControls\PublicationsFormEdit.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\PublicationsControls\PublicationsFormRead.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\QuestionsControls\ListQuestionsControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\QuestionsControls\QuestaoTipo5Alternativas.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\QuestionsControls\QuestionEditControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\TagInput.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\TokenizingControlEx.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Controls\TrueFalseControl\TrueFalseRadioControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Assets\Styles\datagrid-azul.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Assets\Styles\datagrid.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreBooksControls\CalibreBookForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreBooksControls\CalibreBooksControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreBooksControls\CalibreBooksWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreControls\CalibreControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreControls\CalibreForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\CalibreControls\CalibreWin.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\PublicationsControls\PublicationEditWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\PublicationsControls\PublicationsControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\PublicationsControls\PublicationsFormEdit.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\PublicationsControls\PublicationsFormRead.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\QuestionsControls\ListQuestionsControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\QuestionsControls\QuestaoTipo5Alternativas.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\QuestionsControls\QuestionEditControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\TagInput.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\TokenizingControlEx.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\TrueFalseControl\TrueFalseRadioControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

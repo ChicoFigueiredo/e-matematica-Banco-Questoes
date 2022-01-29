@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="BancoQuestoesWPFControls.Controls.CalibreBooksControls.CalibreBooksControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreBooksControls"
+             xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
+             xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             >
+    <UserControl.Resources>
+        <ResourceDictionary
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters">
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Assets/Styles/datagrid.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="70*"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="30*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <GridSplitter 
+                HorizontalAlignment="Center"   
+                VerticalAlignment="Stretch"   
+                Grid.Column="1"   
+                Width="5" 
+                Background="Silver" />
+        <Grid Grid.Row="0" Grid.Column="0" Background="#FFFFFCF4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" MinHeight="5"/>
+                <RowDefinition Height="*" MinHeight="5"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="20" />
+                </Grid.ColumnDefinitions>
+                
+                <controls:TextBoxTimered 
+                    x:Name="SearchBox" Text="" Grid.Row="0" Grid.Column="0" BorderBrush="{x:Null}" 
+                    OnEndTimeTrigger="SearchBox_OnWriteEvent" KeyDown="SearchBox_KeyDown"  
+                    IntervalWaitTriggerEvent="00:00:00.500"
+                />
+                
+                <Button x:Name="ClearSearchBox" Grid.Row="0" Grid.Column="1" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FF838383" Margin="0,0,3,0" Visibility="Collapsed" Click="ClearSearchBox_Click">
+                    <MaterialDesign:PackIcon Kind="Backspace" Padding="0" Margin="0" HorizontalAlignment="Left"/>
+                </Button>
+                <Button Grid.Row="0" Grid.Column="2" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FF838383" Click="Button_Click" >
+                    <MaterialDesign:PackIcon Kind="Search" Padding="0" Margin="0" HorizontalAlignment="Left"/>
+                </Button>
+            </Grid>
+            <DataGrid 
+                Name="gridbooks" 
+                EnableRowVirtualization="True" 
+                RowDetailsVisibilityMode="VisibleWhenSelected" 
+                FontFamily="Segoe Ui"  FontSize="10" FontStyle="Normal"
+                Grid.Row="1" Grid.Column="0" AutoGenerateColumns="False" 
+                Margin="0" 
+                SelectionChanged="gridbooks_SelectionChanged" 
+                IsVisibleChanged="gridbooks_IsVisibleChanged"
+                MouseDoubleClick="gridbooks_MouseDoubleClick"
+                >
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="{x:Type DataGridColumnHeader}">
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="12"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn  Header="ID"      Binding="{Binding id                 , Mode=OneWay}" Width="Auto" MinWidth="40"/>
+                    <DataGridTextColumn  Header="Título"  Binding="{Binding title              , Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="Autores" Binding="{Binding authors_string_list, Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="Tags"    Binding="{Binding tags_string_list   , Mode=OneWay}" Width="Auto" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        <Grid Grid.Row="0" Grid.Column="2" Background="#FFFFFCF4">
+            <local:CalibreBookForm
+                x:Name="CalibreFromDetail"
+                Margin="2,2,2,2" 
+                SelectText="Selecionar" SelectVisibility="Visible"  SelectIcon="SelectSearch" CallSelect="booksForm_CallSelect"
+                CancelText="Fechar"     CancelVisibility="Visible"  CancelIcon="Close"        CallCancel="booksForm_CallCancelar"
+                CallSaveChanges="booksForm_CallSaveChanges" 
+                CallAddNew="booksForm_CallAddNew" 
+                CallDelete="booksForm_CallDelete" 
+                OnTagSearchChanged="CalibreFromDetail_OnTagSearchChanged"
+                />
+        </Grid>
+
+    </Grid>
+</UserControl>

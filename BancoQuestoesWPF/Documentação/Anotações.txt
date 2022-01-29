@@ -1,0 +1,8 @@
+﻿Tipos de Questões
+
+1 - Discursiva
+2 - 5 Alternativas
+3 - Classifique em Verdadeiro/Falso
+4 - Resolva itens relacionados
+5 - Padrão CESPE
+6 - 

@@ -1,0 +1,2 @@
+﻿Dados Tesseract
+https://github.com/tesseract-ocr/tessdata

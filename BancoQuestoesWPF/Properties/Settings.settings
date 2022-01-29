@@ -1,0 +1,30 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="BancoQuestoesWPF.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="PastaPadraoQuestoes" Type="System.String" Scope="User">
+      <Value Profile="(Default)">t:\e-matematica\banco-questoes.windows\Questoes</Value>
+    </Setting>
+    <Setting Name="DPIPadraoOCR" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">200</Value>
+    </Setting>
+    <Setting Name="SqliteCalibrePadrao" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">metadata.db</Value>
+    </Setting>
+    <Setting Name="AdminDBName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">BQAdmin</Value>
+    </Setting>
+    <Setting Name="AdminDBPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)">t:\e-matematica\banco-questoes.windows\Questoes\.data\BQAdmin.mdf</Value>
+    </Setting>
+    <Setting Name="QuestionsDBName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">BQData</Value>
+    </Setting>
+    <Setting Name="QuestionsDBPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)">t:\e-matematica\banco-questoes.windows\Questoes\.data\BQData.mdf</Value>
+    </Setting>
+    <Setting Name="SqliteCalibrePath" Type="System.String" Scope="User">
+      <Value Profile="(Default)">T:\Livros</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

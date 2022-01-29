@@ -1,0 +1,127 @@
+﻿<RibbonWindow
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:LAC="clr-namespace:BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls;assembly=BancoQuestoesWPFControls" 
+    xmlns:Pub="clr-namespace:BancoQuestoesWPFControls.Controls.PublicationsControls;assembly=BancoQuestoesWPFControls" 
+    xmlns:Cal="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreControls;assembly=BancoQuestoesWPFControls" 
+    xmlns:Controls="clr-namespace:BancoQuestoesWPFControls.Controls;assembly=BancoQuestoesWPFControls" 
+    x:Class="BancoQuestoesWPF.Windows.WinOptions"
+    mc:Ignorable="d"
+    Title="MainWindow" 
+    Height="600" 
+    Width="1000" 
+    WindowStyle="SingleBorderWindow"
+    BorderBrush="{x:Null}"
+    BorderThickness="0" Loaded="RibbonWindow_Loaded"
+    >
+    
+    <Grid MouseDown="Grid_MouseDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition MinHeight="10" Height="*" />
+            <RowDefinition Height="10" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5" />
+        </Grid.ColumnDefinitions>
+
+        <Ribbon x:Name="RibbonWin"  SelectedIndex="0" Grid.Column="0" Grid.ColumnSpan="5" Grid.Row="0" SelectionChanged="RibbonWin_SelectionChanged"  MouseDoubleClick="Window_MouseDoubleClick" >
+
+            <!-- Help Pane, located at the right-hand side -->
+            <Ribbon.HelpPaneContent>
+                <RibbonButton SmallImageSource="/assets/images/help.png" />
+            </Ribbon.HelpPaneContent>
+            <!-- Quick Access Toolbar - located at the upper-left corner -->
+            <Ribbon.QuickAccessToolBar>
+                <RibbonQuickAccessToolBar>
+                    <RibbonButton x:Name ="Save" SmallImageSource="/assets/images/save.png" />
+                    <RibbonSplitButton x:Name ="Undo" SmallImageSource="/assets/images/undo.png" >
+                        <RibbonSplitMenuItem Header="Undo 1" />
+                        <RibbonSplitMenuItem Header="Undo 2" />
+                        <RibbonSplitMenuItem Header="Undo 3" />
+                    </RibbonSplitButton>
+                    <RibbonSplitButton x:Name="Redo" SmallImageSource="/assets/images/redo.png" >
+                        <RibbonSplitMenuItem Header="Redo 1" />
+                        <RibbonSplitMenuItem Header="Redo 2" />
+                    </RibbonSplitButton>
+                    <RibbonSplitButton x:Name="Redo2" SmallImageSource="/assets/images/redo.png" HorizontalAlignment="Left" >
+                        <RibbonSplitMenuItem Header="Redo 1" />
+                        <RibbonSplitMenuItem Header="Redo 2" />
+                    </RibbonSplitButton>
+                </RibbonQuickAccessToolBar>
+            </Ribbon.QuickAccessToolBar>
+            <!-- Application Menu, located at the left-hand side (down arrow) -->
+            <Ribbon.ApplicationMenu>
+                <RibbonApplicationMenu KeyTip="F">
+                    <RibbonApplicationMenuItem Header="Options" ImageSource="/assets/images/options.png" />
+                    <RibbonApplicationMenuItem Header="Exit" ImageSource="/assets/images/quit.png" />
+                </RibbonApplicationMenu>
+            </Ribbon.ApplicationMenu>
+
+            <!-- Ribbon Tab #1: Home -->
+            <RibbonTab Header="Geral" KeyTip="G" >
+
+                <!-- Home  group-->
+                <RibbonGroup x:Name="ClipboardGroup" Header="Publicações" KeyTip="P">
+                    <RibbonButton LargeImageSource="/assets/images/publicação-add.png" Label="Adicionar" KeyTip="+" />
+                    <RibbonMenuButton LargeImageSource="/assets/images/publicações.png" Label="Importar" KeyTip="I">
+                        <RibbonMenuItem ImageSource="/assets/images/calibre-exe.png" Header="Calibre" KeyTip="C"/>
+                        <!--<RibbonMenuItem ImageSource="/assets/images/paste.png" Header="Paste Special..." KeyTip="S"/>-->
+                    </RibbonMenuButton>
+                    <RibbonButton SmallImageSource="/assets/images/cut.png" Label="Cortar" KeyTip="X" />
+                    <RibbonButton SmallImageSource="/assets/images/copy.png" Label="Copiar" KeyTip="C" />
+                    <RibbonButton SmallImageSource="/assets/images/paste.png" Label="Colar" KeyTip="V" />
+                </RibbonGroup>
+
+                <!-- Employee And Payroll group-->
+                <RibbonGroup x:Name="Employee" Header="Employee And Payroll">
+                    <RibbonMenuButton LargeImageSource="/assets/images/personal.png" Label="Employee" KeyTip="V">
+                        <RibbonMenuItem ImageSource="/assets/images/paste.png" Header="Keep Text Only" KeyTip="T"/>
+                        <RibbonMenuItem ImageSource="/assets/images/paste.png" Header="Paste Special..." KeyTip="S"/>
+                    </RibbonMenuButton>
+                    <RibbonButton SmallImageSource="/assets/images/save.png" Label="Save" KeyTip="X" Click="RibbonButton_Click" />
+                    <RibbonButton SmallImageSource="/assets/images/add.png" Label="Add" KeyTip="C" />
+
+                </RibbonGroup>
+
+            </RibbonTab>
+
+            <!-- Ribbon Tab #2: Launch -->
+            <RibbonTab Header="Latex AutoComplete" KeyTip="A">
+                <!-- Launch/Applications group-->
+            </RibbonTab>
+
+            <!-- Ribbon Tab #2: Launch -->
+            <RibbonTab Header="Latex Toolbar" KeyTip="Q">
+                <!-- Launch/Applications group-->
+            </RibbonTab>
+
+            <!-- Ribbon Tab #2: Launch -->
+            <RibbonTab Header="Editores" KeyTip="Q">
+                <!-- Launch/Applications group-->
+            </RibbonTab>
+
+            <RibbonTab Header="Tags" KeyTip="T">
+                <!-- Launch/Applications group-->
+            </RibbonTab>
+            
+            <RibbonTab Header="Calibre" KeyTip="T">
+                <!-- Launch/Applications group-->
+            </RibbonTab>
+        </Ribbon>
+        <DockPanel Name="UIPanel" Grid.Row="1">
+
+        </DockPanel>
+        <Grid x:Name="ContentPanelMain" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,0">
+            <LAC:LatexAutoCompleteControl x:Name="Tab0" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" CallClose="Event_CallClose" />
+            <LAC:LatexAutoCompleteControl x:Name="Tab1" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+            <Pub:PublicationsControl      x:Name="Tab2" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+            <Cal:CalibreControl           x:Name="Tab5" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+        </Grid>
+    </Grid>
+
+</RibbonWindow>

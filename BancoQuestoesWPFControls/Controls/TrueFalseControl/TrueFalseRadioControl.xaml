@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="BancoQuestoesWPFControls.Controls.TrueFalseControl.TrueFalseRadioControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.TrueFalseControl"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Name="TrueFalseRadio"
+             >
+    <StackPanel Orientation="Horizontal">
+        <StackPanel.Background>
+            <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
+        </StackPanel.Background>
+
+        <RadioButton GroupName="BooleanGroup" Grid.Row="1" Margin="0,0,2,2"  IsChecked="{Binding ElementName=TrueFalseRadio, Path=BooleanTrue}" x:Name="TrueButton" Checked="TrueButton_Checked">
+            <TextBlock TextWrapping="Wrap" Text="{Binding ElementName=TrueFalseRadio, Path=LabelTrue}" />
+        </RadioButton>
+
+        <RadioButton GroupName="BooleanGroup" Grid.Row="2" Margin="0,0,2,2" IsChecked="{Binding ElementName=TrueFalseRadio, Path=BooleanFalse}" x:Name="FalseButton" Checked="FalseButton_Checked">
+            <TextBlock TextWrapping="Wrap" Text="{Binding ElementName=TrueFalseRadio, Path=LabelFalse}"/>
+        </RadioButton>
+    </StackPanel>
+</UserControl>

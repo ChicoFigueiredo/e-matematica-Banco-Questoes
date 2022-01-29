@@ -1,0 +1,51 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "ace44338-2ebf-4353-acb2-ab752f8e4e70": {
+      "ProjectGuid": "ace44338-2ebf-4353-acb2-ab752f8e4e70",
+      "DisplayName": "BancoQuestoesWPFControls",
+      "ColorIndex": 0
+    },
+    "17c2048c-3a85-44bf-9f33-697e1412e259": {
+      "ProjectGuid": "17c2048c-3a85-44bf-9f33-697e1412e259",
+      "DisplayName": "BancoQuestoesWPF",
+      "ColorIndex": 1
+    },
+    "589ac8e6-19ab-43f9-b65f-d7baf272fb93": {
+      "ProjectGuid": "589ac8e6-19ab-43f9-b65f-d7baf272fb93",
+      "DisplayName": "BancoQuestoesDBModels",
+      "ColorIndex": 2
+    },
+    "178cbdf7-2217-4868-bfad-9ca0a1338280": {
+      "ProjectGuid": "178cbdf7-2217-4868-bfad-9ca0a1338280",
+      "DisplayName": "TokenizingControlTester",
+      "ColorIndex": 3
+    },
+    "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3": {
+      "ProjectGuid": "a2fe74e1-b743-11d0-ae1a-00a0c90fffc3",
+      "DisplayName": "Arquivos Diversos",
+      "ColorIndex": -1
+    },
+    "0366b7f3-92a3-4274-ab36-3b51a0c38fb4": {
+      "ProjectGuid": "0366b7f3-92a3-4274-ab36-3b51a0c38fb4",
+      "DisplayName": "API_Banco_Questoes_Latex",
+      "ColorIndex": 4
+    },
+    "9f2a861a-c24d-4b3e-9505-1a9e6ddb2aa6": {
+      "ProjectGuid": "9f2a861a-c24d-4b3e-9505-1a9e6ddb2aa6",
+      "DisplayName": "ChicoToolKit",
+      "ColorIndex": 5
+    },
+    "f39e8d7c-7a0b-46ec-9ed0-e6e1c550a595": {
+      "ProjectGuid": "f39e8d7c-7a0b-46ec-9ed0-e6e1c550a595",
+      "DisplayName": "LatexRender5",
+      "ColorIndex": 6
+    },
+    "2376a08e-420f-477b-bef0-c1351dc2a7a6": {
+      "ProjectGuid": "2376a08e-420f-477b-bef0-c1351dc2a7a6",
+      "DisplayName": "z_Helpers_Consoles_Banco_Questões",
+      "ColorIndex": 7
+    }
+  },
+  "NextColorIndex": 8
+}

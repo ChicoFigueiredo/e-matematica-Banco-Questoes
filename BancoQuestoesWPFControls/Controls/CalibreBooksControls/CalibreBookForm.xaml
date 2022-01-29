@@ -1,0 +1,141 @@
+﻿<UserControl x:Class="BancoQuestoesWPFControls.Controls.CalibreBooksControls.CalibreBookForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreBooksControls"
+             xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
+             xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             x:Name="_this"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="300" d:Background="White"
+             >
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" MinHeight="5"/>
+            <!--<RowDefinition Height="20"/>-->
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer x:Name="FitImage"  Grid.Row="0" Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto" MinHeight="5"/>
+                </Grid.RowDefinitions>
+
+                <Image 
+                        RenderOptions.BitmapScalingMode="HighQuality"
+                        Grid.Row="1" Grid.Column="0" Margin="2"
+                        x:Name="CoverImage" 
+                        Source="{Binding CoverFilePath,Mode=OneWay}" 
+                        VerticalAlignment="Top" HorizontalAlignment="Left"
+                        Stretch="UniformToFill"
+                        Width="{Binding ActualWidth, ElementName=FitImage}"
+                        />
+                <Grid Name="newGrid" Grid.Row="2" Grid.Column="0" Margin="0,3,0,3" >
+                    <Line X1="0" Y1="0" X2="1" Y2="0" Stroke="gray" StrokeThickness="1" Stretch="Uniform"></Line>
+                </Grid>
+                <DockPanel  Grid.Row="3" Grid.Column="0" Width="{Binding ActualWidth, ElementName=FitImage}">
+                    <TextBlock Margin="2" Text="Título:" />
+                    <TextBlock Margin="2" Text="{Binding title,Mode=OneWay}" FontWeight="Bold" Foreground="#FF252526" TextWrapping="Wrap" />
+                </DockPanel>
+                <DockPanel  Grid.Row="4" Grid.Column="0" Width="{Binding ActualWidth, ElementName=FitImage}">
+                    <TextBlock Margin="2" Text="Autores:" />
+                    <TextBlock Margin="2" Text="{Binding authors_string_list,Mode=OneWay}" FontWeight="Bold" Foreground="#FF252526" TextWrapping="Wrap" />
+                </DockPanel>
+                <DockPanel  Grid.Row="5" Grid.Column="0" Width="{Binding ActualWidth, ElementName=FitImage}">
+                    <TextBlock Margin="2" Text="Publicado em:" />
+                    <TextBlock Margin="2" Text="{Binding pubdate_datetime,Mode=OneWay, StringFormat=MMM/yyyy}" FontWeight="Bold" Foreground="#FF252526" TextWrapping="Wrap" />
+                </DockPanel>
+                <DockPanel  Grid.Row="6" Grid.Column="0" Width="{Binding ActualWidth, ElementName=FitImage}">
+                    <TextBlock Margin="2" Text="Tags:" />
+                    <TextBlock Margin="2" Text="{Binding tags_string_list,Mode=OneWay}" FontWeight="Bold" Foreground="#FF252526" TextWrapping="Wrap" />
+                </DockPanel>
+                
+                <!--<TextBlock               Grid.Row="0" Grid.Column="0" Margin="2" Text="Nome da Biblioteca do Calibre:"    />
+                <controls:TextBoxTimered Grid.Row="1" Grid.Column="0" Margin="2" Text="{Binding CalibeName,Mode=TwoWay}"        OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus" />
+
+                <TextBlock               Grid.Row="2" Grid.Column="0" Margin="2" Text="Path:"    />
+                <Grid                    Grid.Row="3" Grid.Column="0" Margin="0,2,0,2" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <controls:TextBoxTimered   Grid.Row="0" Grid.Column="0" Margin="2" x:Name="txtFolder" Text="{Binding Path,Mode=TwoWay}"  OnEndTimeTrigger="AutoSaveDatabaseData"  LostFocus="AutoSaveDatabaseData_LostFocus" />
+                    <Button                    Grid.Row="0" Grid.Column="1" Margin="2" x:Name="btnFindFolder" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnFindFolder_Click">
+                        <MaterialDesign:PackIcon Kind="Folder" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                    </Button>
+                </Grid>-->
+            </Grid>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Width="Auto" HorizontalAlignment="Left" Margin="5,0,5,0">
+            <CheckBox x:Name="FindOnTags" IsChecked="false" Checked="FindOnTags_Checked" VerticalAlignment="Center" />
+            <TextBlock Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" Margin="5,0,0,0" MouseDown="TextBlock_MouseDown">Realizar Busca nas Tags</TextBlock>
+        </StackPanel>
+
+        <!--<StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Width="Auto" HorizontalAlignment="Left" Margin="5,0,5,0">
+            <CheckBox x:Name="FindOnAuthors" IsChecked="false" Checked="FindOnTags_Checked" VerticalAlignment="Center" />
+            <TextBlock Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" Margin="5,0,0,0" MouseDown="TextBlock_MouseDown">Realizar Busca nos Autores</TextBlock>
+        </StackPanel>-->
+
+        <DockPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"  Height="40">
+                <StackPanel.Resources>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="Margin" Value="0,0,10,0"/>
+                        <Setter Property="Width" Value="100"/>
+                        <Setter Property="Height" Value="25"/>
+                    </Style>
+                </StackPanel.Resources>
+                <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnDelete_Click" Visibility="Collapsed" >
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
+                        <MaterialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnAddNew" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnAddNew_Click"  Visibility="Collapsed" >
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
+                        <MaterialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSalve" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnSalve_Click"  Visibility="Collapsed" >
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
+                        <MaterialDesign:PackIcon Kind="ContentSaveEdit" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Salvar</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSelect" Visibility="{Binding ElementName=_this, Path=SelectVisibility}" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  Click="btnSelect_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <MaterialDesign:PackIcon x:Name="IconSelect" Kind="{Binding ElementName=_this, Path=SelectVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
+                        <TextBlock Text="{Binding ElementName=_this, Path=SelectText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnCancel" Visibility="{Binding ElementName=_this, Path=CancelVisibility}" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  Click="btnCancel_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <MaterialDesign:PackIcon x:Name="IconCancel" Kind="{Binding ElementName=_this, Path=CancelVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
+                        <TextBlock Text="{Binding ElementName=_this, Path=CancelText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

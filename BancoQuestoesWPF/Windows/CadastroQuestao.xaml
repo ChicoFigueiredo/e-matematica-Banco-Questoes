@@ -1,0 +1,56 @@
+﻿<Window x:Class="BancoQuestoesWPF.Windows.CadastroQuestao"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BancoQuestoesWPF.Windows" 
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+        xmlns:Controls="clr-namespace:BancoQuestoesWPFControls.Controls;assembly=BancoQuestoesWPFControls" 
+        mc:Ignorable="d"
+        Title="CadastroQuestao" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="10" />
+        </Grid.RowDefinitions>
+        <GridSplitter Grid.Column="1" Grid.RowSpan="10" BorderThickness="1" BorderBrush="Blue"/>
+        <ScrollViewer
+            VerticalScrollBarVisibility="Auto"
+            Grid.Row="1" Grid.Column="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">Enunciado:</TextBlock>
+                <Controls:TextEditorEx
+                    xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                    x:Name="latexQuestaoEdit"
+                    SyntaxHighlighting="LaTeX"
+                    FontFamily="Consolas"
+                    Text="{Binding Path=latexQuestao, Mode=TwoWay}"
+                    FontSize="09pt"
+                    MinHeight="150"
+                    MaxHeight="1000"
+                    Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                    UseContainerPanelContainer="True"
+                    />
+            </Grid>
+            
+        </ScrollViewer>
+    </Grid>
+</Window>
