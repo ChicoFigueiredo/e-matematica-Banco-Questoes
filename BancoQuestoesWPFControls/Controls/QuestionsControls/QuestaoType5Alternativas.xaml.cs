@@ -46,183 +46,42 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                 PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-
-        }
-
-        private void QuestaoCorpo_KeyUp(object sender, KeyEventArgs e)
-        {
-
-        }
-
-        private void Itens_da_Questao_LayoutUpdated(object sender, EventArgs e)
+        private void EditItemQuestion_Loaded(object sender, RoutedEventArgs e)
         {
             if (sender != null)
-                BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty).UpdateSource();
-
-        }
-
-        private void TesteBS_LayoutUpdated(object sender, EventArgs e)
-        {
-            if (sender!= null)
-               BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty).UpdateSource();
-        }
-
-        private void TesteBS_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            if (sender != null)
-                BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty).UpdateSource();
-        }
-
-        private void TesteBS_SourceUpdated(object sender, DataTransferEventArgs e)
-        {
-
-        }
-
-        private void TesteBS_TargetUpdated(object sender, DataTransferEventArgs e)
-        {
-
-        }
-
-        private void TextEditorEx_Loaded(object sender, RoutedEventArgs e)
-        {
-            if (sender != null)
-                BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty)?.UpdateSource();
-                //BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty)?.UpdateSource();
-
-        }
-
-        private void Itens_da_Questao_Loaded(object sender, RoutedEventArgs e)
-        {
-            if (sender != null)
-                //(sender as ItemsControl).GetBindingExpression(TextEditorEx.TextSourceProperty)?.UpdateSource();
-                //BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty)?.UpdateSource();
-                BindingOperations.GetSourceUpdatingBindings((sender as ItemsControl).Parent);
-            foreach (BindingExpressionBase be in BindingOperations.GetSourceUpdatingBindings(this))
             {
-                be.UpdateSource();
-            }
-
-        }
-
-        private void TextEditorEx_Initialized(object sender, EventArgs e)
-        {
-
-            if (sender != null)
-                // (sender as TextEditorEx).GetBindingExpression(TextEditorEx.TextSourceProperty)?.UpdateSource();
-                BindingOperations.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty)?.UpdateSource();
-
-        }
-
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
-        {
-            //BindingOperations.GetSourceUpdatingBindingGroups(TextEditorEx); //.GetBindingExpressionBase(sender as TextEditorEx, TextEditorEx.TextSourceProperty)?.UpdateSource();
-            List<BindingExpression> bindingList = new List<BindingExpression>();
-            GetBindingsRecursive(this, bindingList);
-
-            foreach (BindingExpression b in bindingList)
-            {
-                Console.WriteLine(b.ToString());
-            }
-        }
-
-
-        void GetBindingsRecursive(DependencyObject dObj, List<BindingExpression> bindingList)
-        {
-            bindingList.AddRange(DependencyObjectHelper.GetBindingExpressions(dObj));
-
-            int childrenCount = VisualTreeHelper.GetChildrenCount(dObj);
-            if (childrenCount > 0)
-            {
-                for (int i = 0; i < childrenCount; i++)
+                if (sender is TextEditorEx) // GO HORSE: ESSE TRECHO CORRIGE UM BUG DE DATABING PARA OS ITENS DE UMA QUESTÃO
                 {
-                    DependencyObject child = VisualTreeHelper.GetChild(dObj, i);
-                    GetBindingsRecursive(child, bindingList);
-                }
-            }
-        }
-
-    }
-
-    public static class DependencyObjectHelper
-    {
-        public static List<BindingExpression> GetBindingExpressions(Object element)
-        {
-            List<BindingExpression> bindings = new List<BindingExpression>();
-            List<DependencyProperty> dpList = new List<DependencyProperty>();
-            dpList.AddRange(GetDependencyProperties(element));
-            dpList.AddRange(GetAttachedProperties(element));
-
-            foreach (DependencyProperty dp in dpList)
-            {
-                BindingExpression b = BindingOperations.GetBindingExpression(element as DependencyObject, dp);
-                if (b != null)
-                {
-                    bindings.Add(b);
-                }
-            }
-            return bindings;
-        }
-
-        public static List<BindingBase> GetBindingObjects(Object element)
-        {
-            List<BindingBase> bindings = new List<BindingBase>();
-            List<DependencyProperty> dpList = new List<DependencyProperty>();
-            dpList.AddRange(GetDependencyProperties(element));
-            dpList.AddRange(GetAttachedProperties(element));
-
-            foreach (DependencyProperty dp in dpList)
-            {
-                BindingBase b = BindingOperations.GetBindingBase(element as DependencyObject, dp);
-                BindingExpression be = BindingOperations.GetBindingExpression(element as DependencyObject, dp);
-                if (be != null)
-                {
-                    Console.WriteLine(be.ToString());
-                }
-                if (b != null)
-                {
-                    bindings.Add(b);
-                }
-            }
-
-            return bindings;
-        }
-
-        public static List<DependencyProperty> GetDependencyProperties(Object element)
-        {
-            List<DependencyProperty> properties = new List<DependencyProperty>();
-            MarkupObject markupObject = MarkupWriter.GetMarkupObjectFor(element);
-            if (markupObject != null)
-            {
-                foreach (MarkupProperty mp in markupObject.Properties)
-                {
-                    if (mp.DependencyProperty != null)
+                    if ((sender as TextEditorEx).GetBindingExpression(TextEditorEx.TextSourceProperty) == null)
                     {
-                        properties.Add(mp.DependencyProperty);
+                        Binding binding = new Binding("latexItem");
+                        binding.Mode = BindingMode.TwoWay;
+                        binding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                        (sender as TextEditorEx).SetBinding(TextEditorEx.TextSourceProperty, binding);
+                    }
+                }
+            }
+        }
+
+        private void EditResolucao_ItemQuestion_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (sender != null)
+            {
+                if (sender is TextEditorEx) // GO HORSE: ESSE TRECHO CORRIGE UM BUG DE DATABING PARA OS ITENS DE UMA QUESTÃO
+                {
+                    if ((sender as TextEditorEx).GetBindingExpression(TextEditorEx.TextSourceProperty) == null)
+                    {
+                        Binding binding = new Binding("latexResposta");
+                        binding.Mode = BindingMode.TwoWay;
+                        binding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                        (sender as TextEditorEx).SetBinding(TextEditorEx.TextSourceProperty, binding);
                     }
                 }
             }
 
-            return properties;
         }
 
-        public static List<DependencyProperty> GetAttachedProperties(Object element)
-        {
-            List<DependencyProperty> attachedProperties = new List<DependencyProperty>();
-            MarkupObject markupObject = MarkupWriter.GetMarkupObjectFor(element);
-            if (markupObject != null)
-            {
-                foreach (MarkupProperty mp in markupObject.Properties)
-                {
-                    if (mp.IsAttached)
-                    {
-                        attachedProperties.Add(mp.DependencyProperty);
-                    }
-                }
-            }
-
-            return attachedProperties;
-        }
     }
+
+
 }

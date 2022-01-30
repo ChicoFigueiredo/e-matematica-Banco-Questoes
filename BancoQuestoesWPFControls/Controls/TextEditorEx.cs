@@ -187,8 +187,9 @@ namespace BancoQuestoesWPFControls.Controls
                 {
                     TextEditorEx target = (TextEditorEx)obj;
                     //target.TextSource = (string)args.NewValue;
-                    if(target.TextSource != args.NewValue.ToString())
-                        target.TextSource = args.NewValue.ToString();
+                    if (args.NewValue != null)
+                        if(target.TextSource != args.NewValue?.ToString())
+                            target.TextSource = args.NewValue?.ToString()??"";
                 }
             )
         );
