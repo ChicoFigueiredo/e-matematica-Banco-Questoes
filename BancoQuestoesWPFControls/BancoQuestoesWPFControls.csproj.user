@@ -26,25 +26,25 @@
     <Compile Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\PublicationsControls\PublicationEditWindow.xaml.cs">
+    <Compile Update="Controls\PublicationsControls\PublicationWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\PublicationsControls\PublicationsControl.xaml.cs">
+    <Compile Update="Controls\PublicationsControls\PublicationSelect.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\PublicationsControls\PublicationsFormEdit.xaml.cs">
+    <Compile Update="Controls\PublicationsControls\PublicationDetails.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\PublicationsControls\PublicationsFormRead.xaml.cs">
+    <Compile Update="Controls\PublicationsControls\PublicationResume.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\QuestionsControls\ListQuestionsControl.xaml.cs">
+    <Compile Update="Controls\QuestionsControls\QuestionSelect.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\QuestionsControls\QuestaoTipo5Alternativas.xaml.cs">
+    <Compile Update="Controls\QuestionsControls\QuestaoType5Alternativas.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\QuestionsControls\QuestionEditControl.xaml.cs">
+    <Compile Update="Controls\QuestionsControls\QuestaoDetails.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Controls\TagInput.xaml.cs">
@@ -88,25 +88,25 @@
     <Page Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\PublicationsControls\PublicationEditWindow.xaml">
+    <Page Update="Controls\PublicationsControls\PublicationWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\PublicationsControls\PublicationsControl.xaml">
+    <Page Update="Controls\PublicationsControls\PublicationSelect.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\PublicationsControls\PublicationsFormEdit.xaml">
+    <Page Update="Controls\PublicationsControls\PublicationDetails.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\PublicationsControls\PublicationsFormRead.xaml">
+    <Page Update="Controls\PublicationsControls\PublicationResume.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\QuestionsControls\ListQuestionsControl.xaml">
+    <Page Update="Controls\QuestionsControls\QuestionSelect.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\QuestionsControls\QuestaoTipo5Alternativas.xaml">
+    <Page Update="Controls\QuestionsControls\QuestaoType5Alternativas.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\QuestionsControls\QuestionEditControl.xaml">
+    <Page Update="Controls\QuestionsControls\QuestaoDetails.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\TagInput.xaml">

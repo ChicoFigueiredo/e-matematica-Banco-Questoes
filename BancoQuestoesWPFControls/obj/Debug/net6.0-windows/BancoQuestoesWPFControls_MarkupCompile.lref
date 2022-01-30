@@ -1,4 +1,4 @@
-﻿T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\GeneratedInternalTypeHelper.g.cs
+﻿
 
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\CalibreBooksControls\CalibreBookForm.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\CalibreBooksControls\CalibreBooksControl.xaml;;
@@ -8,13 +8,13 @@ FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\Calibr
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\CalibreControls\CalibreWin.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\LatexAutoCompleteControls\LatexAutoCompleteForm.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationEditWindow.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationsControl.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationsFormEdit.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationsFormRead.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\ListQuestionsControl.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestaoTipo5Alternativas.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestionEditControl.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationDetails.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationResume.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationSelect.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationWindow.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestaoDetails.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestaoType5Alternativas.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestionSelect.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TagInput.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TokenizingControlEx.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TrueFalseControl\TrueFalseRadioControl.xaml;;

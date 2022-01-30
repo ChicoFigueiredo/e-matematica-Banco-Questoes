@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
 #nullable disable
@@ -18,11 +19,16 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
     public partial class Questao
     {
         private List<Questao_Itens> _Questao_Itens_Trash = new();
+
         [NotMapped]
-        public short Tipo_Questao { 
-            get => TipoQuestao;
+        public ObservableCollection<Questao_Itens> Itens => new ObservableCollection<Questao_Itens>(this.Questao_Itens);
+        
+
+        [NotMapped]
+        public TiposQuestoes Tipo_Questao { 
+            get => (TiposQuestoes)TipoQuestao;
             set { 
-                TipoQuestao = value;
+                TipoQuestao = (short)value;
                 int quantidadePadraoItens = 0;
                 switch ((TiposQuestoes)TipoQuestao)
                 {

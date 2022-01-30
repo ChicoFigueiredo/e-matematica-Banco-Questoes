@@ -179,24 +179,46 @@ namespace BancoQuestoesWPFControls.Controls
         #endregion
 
         #region Dependency Property
-        public static DependencyProperty TextProperty =
-            DependencyProperty.Register("Text", typeof(string), typeof(TextEditorEx),
-            // binding changed callback: set value of underlying property
-            new FrameworkPropertyMetadata(default(string), 
-                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault ,
-                (obj, args) =>{
+        public static DependencyProperty TextSourceProperty =
+            DependencyProperty.Register("TextSource", typeof(string), typeof(TextEditorEx),
+            new FrameworkPropertyMetadata(default(string),
+                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
+                (obj, args) =>
+                {
                     TextEditorEx target = (TextEditorEx)obj;
-                    target.Text = (string)args.NewValue;
+                    //target.TextSource = (string)args.NewValue;
+                    if(target.TextSource != args.NewValue.ToString())
+                        target.TextSource = args.NewValue.ToString();
                 }
             )
         );
 
-        public new string Text
+        public string TextSource
         {
-            get { SetValue(TextProperty, base.Text); return (string)GetValue(TextProperty); } //return base.Text; }
-            set { if (base.Text != value) base.Text = value; SetValue(TextProperty, value); } //OnPropertyChanged("Text");  base.Text = value; try { base.Text = value; } catch (Exception ex) { Console.WriteLine(ex.Message); }
+            get
+            {
+                SetValue(TextSourceProperty, this.Text);
+                return (string)GetValue(TextSourceProperty);
+            } //return base.Text; }
+            set
+            {
+                if (this.Text != value)
+                    this.Text = value;
+                SetValue(TextSourceProperty, value);
+                RaisePropertyChanged("TextSource");
+            } //OnPropertyChanged("Text");  base.Text = value; try { base.Text = value; } catch (Exception ex) { Console.WriteLine(ex.Message); }
         }
 
+        public int Length { get { return base.Text.Length; } }
+
+        protected override void OnTextChanged(EventArgs e)
+        {
+            //SetValue(TextProperty, base.Text);
+            TextSource = this.Text;
+            base.OnTextChanged(e);
+            RaisePropertyChanged("Length");
+            RaisePropertyChanged("TextSource");
+        }
 
         public static DependencyProperty UseContainerPanelContainerProperty =
             DependencyProperty.Register("UseContainerPanelContainer", typeof(bool), typeof(TextEditorEx),
@@ -209,16 +231,6 @@ namespace BancoQuestoesWPFControls.Controls
         );
         public bool UseContainerPanelContainer { get; set; }
 
-        public int Length { get { return base.Text.Length; } }
-
-        protected override void OnTextChanged(EventArgs e)
-        {
-            //SetValue(TextProperty, base.Text);
-            Text = base.Text;
-            base.OnTextChanged(e);
-            OnPropertyChanged("Length");
-            OnPropertyChanged("Text");
-        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         public void RaisePropertyChanged(string info)
@@ -226,14 +238,6 @@ namespace BancoQuestoesWPFControls.Controls
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(info));
-            }
-        }
-
-        private void OnPropertyChanged(String name)
-        {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(name));
             }
         }
 

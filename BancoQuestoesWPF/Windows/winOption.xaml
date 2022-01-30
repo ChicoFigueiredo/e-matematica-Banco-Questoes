@@ -119,7 +119,7 @@
         <Grid x:Name="ContentPanelMain" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,0">
             <LAC:LatexAutoCompleteControl x:Name="Tab0" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" CallClose="Event_CallClose" />
             <LAC:LatexAutoCompleteControl x:Name="Tab1" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
-            <Pub:PublicationsControl      x:Name="Tab2" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+            <Pub:PublicationSelect      x:Name="Tab2" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
             <Cal:CalibreControl           x:Name="Tab5" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
         </Grid>
     </Grid>

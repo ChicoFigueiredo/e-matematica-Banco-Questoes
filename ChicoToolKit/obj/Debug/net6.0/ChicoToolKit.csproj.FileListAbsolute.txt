@@ -20,6 +20,7 @@ T:\e-matematica\banco-questoes.windows\ChicoToolKit\bin\Debug\net6.0\System.Depl
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\bin\Debug\net6.0\Accessibility.xml
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\bin\Debug\net6.0\System.Windows.Forms.xml
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\bin\Debug\net6.0\System.Runtime.Serialization.Formatters.Soap.xml
+T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.GeneratedMSBuildEditorConfig.editorconfig
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.AssemblyInfoInputs.cache
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.AssemblyInfo.cs
@@ -28,4 +29,3 @@ T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKi
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.dll
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ref\ChicoToolKit.dll
 T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.pdb
-T:\e-matematica\banco-questoes.windows\ChicoToolKit\obj\Debug\net6.0\ChicoToolKit.csproj.AssemblyReference.cache

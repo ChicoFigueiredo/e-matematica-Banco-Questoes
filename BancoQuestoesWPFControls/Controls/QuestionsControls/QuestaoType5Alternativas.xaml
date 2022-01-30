@@ -1,0 +1,134 @@
+﻿<UserControl xmlns:TrueFalseControl="clr-namespace:BancoQuestoesWPFControls.Controls.TrueFalseControl"  x:Class="BancoQuestoesWPFControls.Controls.QuestionsControls.QuestaoType5Alternativas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels" 
+             xmlns:edt="clr-namespace:BancoQuestoesWPFControls.Controls" 
+             d:DataContext="{d:DesignInstance Type=local:Questao}"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="400"
+             Background="AliceBlue" 
+             DataContextChanged="UserControl_DataContextChanged" Loaded="UserControl_Loaded"
+             >
+    <Grid VerticalAlignment="Top" HorizontalAlignment="Stretch">
+        <StackPanel>
+            <TextBlock>Questão</TextBlock>
+            <edt:TextEditorEx
+                        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                        x:Name="QuestaoCorpo"
+                        SyntaxHighlighting="LaTeX"
+                        FontFamily="Consolas"
+                        TextSource="{Binding latexQuestao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        FontSize="09pt"
+                        MinHeight="90"
+                        MaxHeight="1000"
+                        Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                        UseContainerPanelContainer="True"
+                        WordWrap="True"
+                        VerticalScrollBarVisibility="Disabled"
+                        KeyUp="QuestaoCorpo_KeyUp"
+                    />
+            <ItemsControl x:Name="Itens_da_Questao" ItemsSource="{Binding Itens}" d:ItemsSource="{d:SampleData ItemCount=5}" LayoutUpdated="Itens_da_Questao_LayoutUpdated" Loaded="Itens_da_Questao_Loaded">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                                <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text=")"/>
+                            </StackPanel>
+                            <edt:TextEditorEx 
+                                Grid.Row="0" Grid.Column="2" 
+                                xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                                
+                                SyntaxHighlighting="LaTeX"
+                                FontFamily="Consolas" 
+                                TextSource="{Binding latexItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                FontSize="9pt"
+                                MinHeight="30"
+                                MaxHeight="1000" Margin="0,3,0,3"
+                                UseContainerPanelContainer="True"
+                                WordWrap="True"
+                                VerticalScrollBarVisibility="Disabled"
+                                LayoutUpdated="TesteBS_LayoutUpdated" 
+                                DataContextChanged="TesteBS_DataContextChanged" 
+                                SourceUpdated="TesteBS_SourceUpdated" 
+                                TargetUpdated="TesteBS_TargetUpdated" Loaded="TextEditorEx_Loaded" Initialized="TextEditorEx_Initialized"
+                            />
+                            <TextBox 
+                                Grid.Row="0" Grid.Column="1" 
+                                Text="{Binding latexItem, Mode=TwoWay}"
+                                />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            
+            
+            <Separator Margin="0,20,0,0"/>
+            <Separator/>
+            <TextBlock>Correção</TextBlock>
+            <TextBox Text="{Binding latexResposta, Mode=TwoWay}"/>
+            <edt:TextEditorEx
+                        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                        x:Name="QuestaoCorrecao"
+                        SyntaxHighlighting="LaTeX"
+                        FontFamily="Consolas" 
+                        TextSource="{Binding latexResposta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        FontSize="09pt"
+                        MinHeight="90"
+                        MaxHeight="1000"
+                        Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                        UseContainerPanelContainer="True"
+                        WordWrap="True"
+                        VerticalScrollBarVisibility="Disabled"
+                    />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions >
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0"  Grid.RowSpan="2" Margin="0,3,0,3">a)</TextBlock>
+                <TrueFalseControl:TrueFalseRadioControl Grid.Column="1" x:Name="ResultadoQuestaoA" ValueChanged="TrueFalseRadioControl_ValueChanged"/>
+                <edt:TextEditorEx 
+                            Grid.Row="1" Grid.Column="1" 
+                            xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                            x:Name="QuestaoCorrecaoItemA"
+                            SyntaxHighlighting="LaTeX"
+                            FontFamily="Consolas"
+                            FontSize="09pt"
+                            MinHeight="30"
+                            MaxHeight="1000" Margin="0,3,0,3"
+                            UseContainerPanelContainer="True"
+                            WordWrap="True"
+                            VerticalScrollBarVisibility="Disabled"
+                        />
+
+
+            </Grid>
+
+        </StackPanel>
+    </Grid>
+
+</UserControl>
