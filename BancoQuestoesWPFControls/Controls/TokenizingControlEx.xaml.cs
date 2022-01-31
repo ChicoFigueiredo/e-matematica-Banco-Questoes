@@ -10,6 +10,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows.Media;
 
 namespace BancoQuestoesWPFControls.Controls
 {
@@ -112,7 +113,13 @@ namespace BancoQuestoesWPFControls.Controls
             TokenMatcher = TokenMatcherDefault;
             this.Loaded += new RoutedEventHandler(RichTextBoxEx_Loaded);
             // inutil por hora
-            // TokenTemplate = (DataTemplate)this.Resources["NameTokenTemplate"];
+            TokenTemplate = (DataTemplate)this.Resources["NameTokenTemplate"];
+        }
+
+        private Grid Involucro = new();
+        private void RichTextBox_Loaded(object sender, RoutedEventArgs e)
+        {
+            
         }
 
         private DataTemplate generateResource()
@@ -137,10 +144,10 @@ namespace BancoQuestoesWPFControls.Controls
             }
 
             // (this.Parent as Grid).Children.Add(AssistListBox);
-            if ((this.Parent as Grid).Children.Count == 0)
+            //if ((this.Parent as Grid).Children.Count == 0)
+            //
+            try
             {
-                (this.Parent as Grid).Children.Add(AssistListBoxPopup);
-                AssistListBoxPopup.Child = AssistListBox;
                 AssistListBox.MaxHeight = 100;
                 AssistListBox.MinWidth = 100;
                 AssistListBox.ClipToBounds = true;
@@ -149,8 +156,16 @@ namespace BancoQuestoesWPFControls.Controls
                 AssistListBox.Visibility = System.Windows.Visibility.Collapsed;
                 AssistListBox.MouseDoubleClick += new MouseButtonEventHandler(AssistListBox_MouseDoubleClick);
                 AssistListBox.PreviewKeyDown += new KeyEventHandler(AssistListBox_PreviewKeyDown);
+                AssistListBox.Background = Brushes.White;
                 AssistListBox.Visibility = Visibility.Visible;
+                (this.Parent as Grid).Children.Add(AssistListBoxPopup);
+                AssistListBoxPopup.Child = AssistListBox;
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            //}
         }
 
         void AssistListBox_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -195,7 +210,7 @@ namespace BancoQuestoesWPFControls.Controls
                     Run run = inline as Run;
                     return (run != null && run.Text != "");
                 }) as Run;
-                if (matchedRun == null) matchedRun = para.Inlines.LastOrDefault() as Run;
+                if (matchedRun == null) matchedRun = para.Inlines.LastOrDefault() as Run ;
                 InlineUIContainer tokenContainer = CreateTokenContainer(selectItemString, selectItemString);
                 para.Inlines.InsertBefore(matchedRun, tokenContainer);
                 WordUseds.Add(selectItemString.Trim().ToUpper());
@@ -541,5 +556,6 @@ namespace BancoQuestoesWPFControls.Controls
         {
 
         }
+
     }
 }

@@ -1,15 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
 namespace BancoQuestoesWPFControls.Controls
 {
-    class TextBoxTimered: TextBox
+    /// <summary>
+    /// Interação lógica para TextBoxTimered.xam
+    /// </summary>
+    public partial class TextBoxTimered : TextBox
     {
         private DispatcherTimer timerDigit = new DispatcherTimer();
         public TimeSpan IntervalWaitTriggerEvent { get => timerDigit.Interval; set => timerDigit.Interval = value; }
@@ -44,6 +43,5 @@ namespace BancoQuestoesWPFControls.Controls
             OnEndTimeTrigger?.Invoke(this, e);
         }
 
-        
     }
 }

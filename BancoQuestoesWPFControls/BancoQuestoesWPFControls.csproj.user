@@ -50,6 +50,9 @@
     <Compile Update="Controls\TagInput.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Controls\TextBoxTimered.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Controls\TokenizingControlEx.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -112,10 +115,16 @@
     <Page Update="Controls\TagInput.xaml">
       <SubType>Designer</SubType>
     </Page>
+    <Page Update="Controls\TextBoxTimered.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Controls\TokenizingControlEx.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\TrueFalseControl\TrueFalseRadioControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="RecursosPadroes.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

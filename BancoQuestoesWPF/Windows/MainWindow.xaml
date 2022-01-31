@@ -6,6 +6,10 @@
     xmlns:Pub="clr-namespace:BancoQuestoesWPFControls.Controls.PublicationsControls;assembly=BancoQuestoesWPFControls" 
     xmlns:Que="clr-namespace:BancoQuestoesWPFControls.Controls.QuestionsControls;assembly=BancoQuestoesWPFControls" 
     x:Class="BancoQuestoesWPF.Windows.MainWindow"
+    
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Style="{StaticResource MaterialDesignWindow}"
+    
     mc:Ignorable="d"
     Title="MainWindow" 
     Height="600" 

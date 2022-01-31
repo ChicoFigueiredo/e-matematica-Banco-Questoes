@@ -6,25 +6,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls"
+             xmlns:local="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
              mc:Ignorable="d" 
-             d:DesignHeight="450" 
-             d:DesignWidth="800"
-             Background="AliceBlue"
-             x:Name="_this" DataContextChanged="_this_DataContextChanged"
+             d:DesignHeight="450"  d:DesignWidth="800" 
+             d:Background="AliceBlue"
+             d:DataContext="{d:DesignInstance Type=local:Questao}"
+             x:Name="_this" 
+             DataContextChanged="_this_DataContextChanged"
     >
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition MinHeight="20" Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal">
-            <TextBlock>Tipo:</TextBlock>
-            <ComboBox 
-                x:Name="TipoQuestao"
-                SelectedValue="{Binding TipoQuestao, Mode=TwoWay}"
-            />
-        </StackPanel>
+        <WrapPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock>Tipo:</TextBlock>
+                <ComboBox 
+                    x:Name="TipoQuestao"
+                    SelectedValue="{Binding TipoQuestao, Mode=TwoWay}"
+                />
+            </StackPanel>
+        </WrapPanel>
         <Grid  Grid.Row="1" >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50*" />

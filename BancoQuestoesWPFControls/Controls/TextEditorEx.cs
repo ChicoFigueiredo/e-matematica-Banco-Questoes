@@ -85,6 +85,8 @@ namespace BancoQuestoesWPFControls.Controls
         }
         private static void GenerateToolbar()
         {
+            ToolbarControl.Padding = new Thickness(0, 0, 0, 0);
+
             List<LatexIconMenu> iconesMenu = dbAdmin.LatexIconMenu.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
             iconesMenu
                 .ForEach(i =>
@@ -128,6 +130,8 @@ namespace BancoQuestoesWPFControls.Controls
                                 textArea.Selection.ReplaceSelectionWithText(strSelecaoAnterior);
                         }
                     };
+                    b.Margin = new Thickness(1);
+                    b.Padding = new Thickness(2);
                     ToolbarControl.Items.Add(b);
                     if (i.vKeyShortcut != null)
                     {

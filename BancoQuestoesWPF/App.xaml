@@ -1,18 +1,19 @@
 ﻿<Application x:Class="BancoQuestoesWPF.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:properties="clr-namespace:BancoQuestoesWPF.Properties"
              xmlns:local="clr-namespace:BancoQuestoesWPF.Windows"
              StartupUri="Windows/MainWindow.xaml"
-             
-             xmlns:properties="clr-namespace:BancoQuestoesWPF.Properties"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"             
              >
     <Application.Resources>
-        <properties:Settings x:Key="Settings" />
-        <!--<ResourceDictionary >
+        <!--<properties:Settings x:Key="Settings" />-->
+        <ResourceDictionary Source="/RecursosPadroes.xaml" />
+    </Application.Resources>
+</Application>
+<!--<ResourceDictionary >
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="assets/styles/combobox.xaml"/>
                 <ResourceDictionary Source="assets/styles/datagrid.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>-->
-    </Application.Resources>
-</Application>

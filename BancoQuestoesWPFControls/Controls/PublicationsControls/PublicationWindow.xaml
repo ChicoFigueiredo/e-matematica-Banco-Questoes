@@ -4,11 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.PublicationsControls"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Style="{StaticResource MaterialDesignWindow}"
         mc:Ignorable="d"
         Title="Publicação " 
         Height="800" Width="1000" MouseDoubleClick="Window_MouseDoubleClick"
         x:Name="_this" Initialized="_this_Initialized" WindowStartupLocation="CenterScreen"
         >
+    <Window.Resources>
+        <ResourceDictionary Source="/RecursosPadroes.xaml" />
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="13*"/>

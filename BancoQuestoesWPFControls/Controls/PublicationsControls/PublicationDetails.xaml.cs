@@ -38,6 +38,11 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 
         private void _this_Initialized(object sender, EventArgs e)
         {
+            Initialize_Lists();
+        }
+
+        public void Initialize_Lists()
+        {
             AuthorLists = dbBancoQuestoesConn?.Author.Select(s => s.AuthorName).ToList<string>();
             TagLists = dbBancoQuestoesConn?.Tag.Select(s => s.TagName).ToList<string>();
             PublisherList = dbBancoQuestoesConn?.Publisher.Select(s => s.PublisherName).ToList<string>();

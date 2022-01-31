@@ -24,7 +24,13 @@
                     </DoubleAnimationUsingKeyFrames>
                 </Storyboard>
             </DataTemplate.Resources>
-            <Border x:Name="border" BorderBrush="#FF7E7E7E" BorderThickness="1" CornerRadius="2" Height="Auto" d:DesignWidth="139" d:DesignHeight="40" Padding="2,0,2,0" Margin="1,1,1,1" Background="#FFFAFCFC">
+            <Border x:Name="border" 
+                    BorderBrush="{StaticResource AttentionToActionBrush}" 
+                    BorderThickness=".5" CornerRadius="3" Height="Auto" 
+                    d:DesignWidth="139" 
+                    d:DesignHeight="40" Padding="2,0,2,0" 
+                    Margin="1,1,1,1" 
+                    Background="{StaticResource MaterialDesignPaper}">
                 <Grid HorizontalAlignment="Left" Width="Auto" Cursor="Hand" MouseEnter="Image_MouseEnter" MouseLeave="Image_MouseLeave">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="0.79*"/>
@@ -50,6 +56,11 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="{x:Type ctr:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
+        <Style TargetType="ctr:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -63,7 +74,7 @@
         </Grid.ColumnDefinitions>
         <TabControl Grid.Row="1" Grid.Column="1" >
             <TabItem Header="Dados da Publicação">
-                <Grid >
+                <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="5"/>
                         <RowDefinition Height="Auto"/>
@@ -77,7 +88,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="5"/>
                     </Grid.ColumnDefinitions>
-                    <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5">
+                    <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,5" VerticalAlignment="Center">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -88,7 +99,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock               Grid.Row="0" Grid.Column="0" Margin="1"><Run Text="Título:"/></TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Margin="1"><Run Text="Título:"/></TextBlock>
                         <ctr:TextBoxTimered
                             x:Name="PublicationName"
                             Grid.Row="0" Grid.Column="1" Margin="1" 
@@ -98,31 +109,41 @@
                             LostFocus="PublicationName_LostFocus"
                             />
                         <TextBlock               Grid.Row="1" Grid.Column="0" Margin="1" VerticalAlignment="Center" ><Run Text="Autores:"/></TextBlock>
-                        <ctr:TokenizingControlEx 
-                            x:Name="TagAuthors"
-                            Grid.Row="1" Grid.Column="1" Margin="1" 
-                            TokenStringList="{Binding AuthorTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            TokenTemplate="{DynamicResource NameTokenTemplate}" 
-                            PropertyChanged="TagAuthors_PropertyChanged"
-                            />
+                        <Grid Grid.Row="1" Grid.Column="1" >
+                            <ctr:TokenizingControlEx 
+                                x:Name="TagAuthors"
+                                Grid.Row="0" Grid.Column="0" 
+                                Margin="1" 
+                                TokenStringList="{Binding AuthorTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                TokenTemplate="{DynamicResource NameTokenTemplate}" 
+                                PropertyChanged="TagAuthors_PropertyChanged"
+                                />
+                        </Grid>
                         <TextBlock               Grid.Row="2" Grid.Column="0" Margin="1" VerticalAlignment="Center"><Run Text="Tags:"/></TextBlock>
-                        <ctr:TokenizingControlEx 
-                            x:Name="TagTags"
-                            Grid.Row="2" Grid.Column="1" Margin="1" 
-                            TokenStringList="{Binding TagsTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            TokenTemplate="{DynamicResource NameTokenTemplate}"
-                            PropertyChanged="TagTags_PropertyChanged"
-                            />
+                        <Grid Grid.Row="2" Grid.Column="1" >
+                            <ctr:TokenizingControlEx 
+                                x:Name="TagTags"
+                                Grid.Row="0" Grid.Column="0" 
+                                Margin="1" 
+                                TokenStringList="{Binding TagsTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                TokenTemplate="{DynamicResource NameTokenTemplate}"
+                                PropertyChanged="TagTags_PropertyChanged"
+                                />
+                        </Grid>
                         <TextBlock               Grid.Row="3" Grid.Column="0" Margin="1"  VerticalAlignment="Center"><Run Text="Editor(es):"/></TextBlock>
-                        <ctr:TokenizingControlEx 
-                            x:Name="PublisherTags"
-                            Grid.Row="3" Grid.Column="1" Margin="1" 
-                            TokenStringList="{Binding PublisherTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            TokenTemplate="{DynamicResource NameTokenTemplate}"
-                            PropertyChanged="PublisherTags_PropertyChanged"
-                            />
+                        <Grid Grid.Row="3" Grid.Column="1" >
+                            <ctr:TokenizingControlEx 
+                                x:Name="PublisherTags"
+                                Grid.Row="0" Grid.Column="0" 
+                                Margin="1" 
+                                TokenStringList="{Binding PublisherTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                TokenTemplate="{DynamicResource NameTokenTemplate}"
+                                PropertyChanged="PublisherTags_PropertyChanged"
+                                />
+
+                        </Grid>
                     </Grid>
-                    <Grid Grid.Row="1" Grid.Column="3" Margin="5,0,0,5" >
+                    <Grid Grid.Row="1" Grid.Column="3" Margin="5,0,0,5">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -133,10 +154,10 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock               Grid.Row="0" Grid.Column="0" Margin="1"><Run Text="Apelido:"/></TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Margin="1" >Apelido:</TextBlock>
                         <ctr:TextBoxTimered                 
                             x:Name="PublicationNick"
-                            Grid.Row="0" Grid.Column="1" Margin="1"
+                            Grid.Row="0" Grid.Column="1" Margin="1" 
                             Text="{Binding PublicationNick, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             OnEndTimeTrigger="AutoSaveDatabaseData"
                             IntervalWaitTriggerEvent="00:00:00.7000"

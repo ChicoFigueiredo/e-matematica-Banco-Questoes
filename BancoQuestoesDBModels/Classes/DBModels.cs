@@ -7,11 +7,15 @@ using System.IO;
 
 namespace BancoQuestoesDBModels.Classes
 {
+    
     public static class DBModels
     {
-        private static string connQuestions      = @"Server=(LocalDB)\MSSQLLocalDB;Trusted_Connection=True;Database=BQData; AttachDbFilename=t:\e-matematica\banco-questoes.windows\Questoes\.data\BQData.mdf";
-        private static string connQuestionsAdmin = @"Server=(LocalDB)\MSSQLLocalDB;Trusted_Connection=True;Database=BQAdmin;AttachDbFilename=t:\e-matematica\banco-questoes.windows\Questoes\.data\BQAdmin.mdf";
-        private static string connCalibre        = @"T:\Livros\metadata.db";
+        public static string FolderLocationDBSQLServer = @"T:\Dados\Banco_Questoes";
+        public static string FolderLocationDBCalibre = @"T:\Livros";
+
+        private static string connQuestions      = @$"Server=(LocalDB)\MSSQLLocalDB;Trusted_Connection=True;Database=BQData; AttachDbFilename={FolderLocationDBSQLServer}\BQData.mdf";
+        private static string connQuestionsAdmin = @$"Server=(LocalDB)\MSSQLLocalDB;Trusted_Connection=True;Database=BQAdmin;AttachDbFilename={FolderLocationDBSQLServer}\BQAdmin.mdf";
+        private static string connCalibre        = @$"{FolderLocationDBCalibre}\metadata.db";
 
         public static void InitializeConnections(string AdminMDFName, string AdminMDFPath, string QuestoesMDFName, string QuestoesMDFPath, string PathCalibreFile, String PathRoot)
         {
