@@ -35,10 +35,10 @@ namespace BancoQuestoesWPFControls.Controls
 
         #region Constructor
         static List<LatexAutoCompletionData> parametersAutocomplete;
-        private static Popup ToolbarControlPopup = new Popup();
-        private static ToolBar ToolbarControl = new ToolBar();
-        private static Dictionary<string, Button> listToolBarShotCurts = new Dictionary<string, Button>();
-        private static object currentTextEditorArea = null;
+        private Popup ToolbarControlPopup = new Popup();
+        private ToolBar ToolbarControl = new ToolBar();
+        private Dictionary<string, Button> listToolBarShotCurts = new Dictionary<string, Button>();
+        private object currentTextEditorArea = null;
         //private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
 
         private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
@@ -57,11 +57,11 @@ namespace BancoQuestoesWPFControls.Controls
                     );
                 }
             }
-            LoadAutoCompleteList();
-            GenerateToolbar();
+            //LoadAutoCompleteList();
+            //GenerateToolbar();
         }
 
-        private static void LoadAutoCompleteList()
+        private void LoadAutoCompleteList()
         {
             try
             {
@@ -84,7 +84,7 @@ namespace BancoQuestoesWPFControls.Controls
             }
 
         }
-        private static void GenerateToolbar()
+        private void GenerateToolbar()
         {
             ToolbarControl.Padding = new Thickness(0, 0, 0, 0);
 
@@ -152,6 +152,9 @@ namespace BancoQuestoesWPFControls.Controls
 
         public TextEditorEx()
         {
+            LoadAutoCompleteList();
+            GenerateToolbar();
+
             TextArea.TextEntering += TexEditorEx_TextArea_TextEntering;
             TextArea.TextEntered += TexEditorEx_TextArea_TextEntered;
             TextArea.KeyDown += TexEditorEx_TextArea_KeyDown;
