@@ -1,6 +1,8 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,9 +36,9 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             })
         );
 
-        public List<Questao> ListaQuestoes
+        public ObservableCollection<Questao> ListaQuestoes
         {
-            get => (List<Questao>)GetValue(ListaQuestoesProperty);
+            get => (ObservableCollection<Questao>)GetValue(ListaQuestoesProperty);
             set {
                 SetValue(ListaQuestoesProperty, value);
                 gridQuestions.ItemsSource = value;
@@ -45,7 +47,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         
         public static readonly DependencyProperty ListaQuestoesProperty =
             DependencyProperty.Register(
-                nameof(ListaQuestoes), typeof(List<Questao>), typeof(QuestionSelect),
+                nameof(ListaQuestoes), typeof(ObservableCollection<Questao>), typeof(QuestionSelect),
                 new FrameworkPropertyMetadata(
                     null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
@@ -143,9 +145,13 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             Publication pub = this.DataContext as Publication;
             Questao q = new Questao();
             q.idPublication = pub.idPublication;
-            q.TipoQuestao = 1;
-            dbBancoQuestoesConn.Questao.Add(q);
+            q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas; //q.TipoQuestao = 1;
+            EntityEntry<Questao> eq = dbBancoQuestoesConn.Questao.Add(q);
+            pub.Questao.Add(q);
+            dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
             QuestaoSelecionada.DataContext = q;
+            ListaQuestoes.Add(q);
+            gridQuestions.SelectedItem = q;
         }
 
         private void btnSalve_Click(object sender, RoutedEventArgs e)

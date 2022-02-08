@@ -38,6 +38,7 @@ namespace BancoQuestoesWPFControls.Controls
         private static Popup ToolbarControlPopup = new Popup();
         private static ToolBar ToolbarControl = new ToolBar();
         private static Dictionary<string, Button> listToolBarShotCurts = new Dictionary<string, Button>();
+        private static object currentTextEditorArea = null;
         //private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
 
         private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
@@ -155,16 +156,24 @@ namespace BancoQuestoesWPFControls.Controls
             TextArea.TextEntered += TexEditorEx_TextArea_TextEntered;
             TextArea.KeyDown += TexEditorEx_TextArea_KeyDown;
             this.GotFocus += (s, e) => {
+                Debug.WriteLine("got");
                 Panel gridParent = UseContainerPanelContainer ? getParentGrid(((s as TextEditorEx).Parent as FrameworkElement)) : (s as TextEditorEx).Parent as Panel;
                 gridParent.Children.Add(ToolbarControlPopup);
                 ToolbarControl.Tag = this;
-                ToolbarControlPopup.IsOpen = true; 
+                ToolbarControlPopup.IsOpen = true;
+                currentTextEditorArea = this;
             };
             this.LostFocus += (s, e) => {
+                Debug.WriteLine("lost");
                 Panel gridParent = UseContainerPanelContainer ? getParentGrid(((s as TextEditorEx).Parent as FrameworkElement)) : (s as TextEditorEx).Parent as Panel;
                 gridParent.Children.Remove(ToolbarControlPopup);
-                ToolbarControl.Tag = null;
-                ToolbarControlPopup.IsOpen = false; 
+                if (currentTextEditorArea != null)
+                    if (currentTextEditorArea == this)
+                    {
+                        ToolbarControl.Tag = null;
+                        ToolbarControlPopup.IsOpen = false;
+                        currentTextEditorArea = null;
+                    }
             };
         }
 

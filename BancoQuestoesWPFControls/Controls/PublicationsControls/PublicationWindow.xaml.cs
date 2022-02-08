@@ -3,6 +3,7 @@ using BancoQuestoesDBModels.Models.BancoQuestoes;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -47,7 +48,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                         .FirstOrDefault();
             //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
             //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
-            FormEdit.ListaQuestoes.ListaQuestoes = pub.Questao.ToList();
+            FormEdit.ListaQuestoes.ListaQuestoes = new ObservableCollection<Questao>(pub.Questao.ToList());
                                                        /*dbBancoQuestoesConn
                                                             .Questao
                                                             .Where(w => w.idPublication == pub.idPublication)
