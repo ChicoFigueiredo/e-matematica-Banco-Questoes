@@ -1,0 +1,17 @@
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\BancoQuestoesDBModels.deps.json
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\BancoQuestoesDBModels.runtimeconfig.json
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\BancoQuestoesDBModels.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\BancoQuestoesDBModels.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\ChicoToolKit.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Release\net6.0\ChicoToolKit.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.csproj.AssemblyReference.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.GeneratedMSBuildEditorConfig.editorconfig
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.AssemblyInfoInputs.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.AssemblyInfo.cs
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.csproj.CoreCompileInputs.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.csproj.CopyComplete
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\refint\BancoQuestoesDBModels.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\BancoQuestoesDBModels.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Release\net6.0\ref\BancoQuestoesDBModels.dll

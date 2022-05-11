@@ -292,6 +292,11 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     .HasForeignKey(d => d.Editora)
                     .HasConstraintName("FK_Questao_Editor");
 
+                entity.HasOne(d => d.IdQuestao_PaiNavigation)
+                    .WithMany(p => p.InverseIdQuestao_PaiNavigation)
+                    .HasForeignKey(d => d.IdQuestao_Pai)
+                    .HasConstraintName("FK_Questao_Questao");
+
                 entity.HasOne(d => d.TipoQuestaoNavigation)
                     .WithMany(p => p.Questao)
                     .HasForeignKey(d => d.TipoQuestao)
@@ -332,11 +337,17 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     .IsUnicode(false)
                     .HasDefaultValueSql("('')");
 
-                entity.Property(e => e.latexItem).IsUnicode(false);
+                entity.Property(e => e.latexItem)
+                    .IsUnicode(false)
+                    .HasDefaultValueSql("('')");
 
-                entity.Property(e => e.latexOrigin).IsUnicode(false);
+                entity.Property(e => e.latexOrigin)
+                    .IsUnicode(false)
+                    .HasDefaultValueSql("('')");
 
-                entity.Property(e => e.latexResposta).IsUnicode(false);
+                entity.Property(e => e.latexResposta)
+                    .IsUnicode(false)
+                    .HasDefaultValueSql("('')");
 
                 entity.HasOne(d => d.IdQuestaoNavigation)
                     .WithMany(p => p.Questao_Itens)

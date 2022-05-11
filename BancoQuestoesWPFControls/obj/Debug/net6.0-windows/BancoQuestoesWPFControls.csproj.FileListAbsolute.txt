@@ -41,7 +41,6 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\Definitions\LatexAutoComplete.txt
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesWPFControls.deps.json
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesWPFControls.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\ref\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesWPFControls.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesDBModels.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\ChicoToolKit.dll
@@ -77,3 +76,4 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\ref\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\refint\BancoQuestoesWPFControls.dll

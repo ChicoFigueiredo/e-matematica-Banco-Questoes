@@ -1,7 +1,6 @@
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\BancoQuestoesDBModels.deps.json
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\BancoQuestoesDBModels.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\BancoQuestoesDBModels.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\ref\BancoQuestoesDBModels.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\BancoQuestoesDBModels.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\ChicoToolKit.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\bin\Debug\net6.0\ChicoToolKit.pdb
@@ -15,3 +14,4 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\Ba
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\ref\BancoQuestoesDBModels.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\refint\BancoQuestoesDBModels.dll

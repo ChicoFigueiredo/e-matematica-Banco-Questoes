@@ -23,7 +23,6 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\BancoQuestoesWPF.deps.json
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\BancoQuestoesWPF.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\BancoQuestoesWPF.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\ref\BancoQuestoesWPF.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\BancoQuestoesWPF.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\ICSharpCode.AvalonEdit.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\ControlzEx.dll
@@ -131,3 +130,4 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\ref\BancoQuestoesWPF.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\refint\BancoQuestoesWPF.dll

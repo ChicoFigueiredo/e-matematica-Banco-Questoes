@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30204.135
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32210.238
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "API_Banco_Questoes_Latex", "API_Banco_Questoes_Latex\API_Banco_Questoes_Latex.csproj", "{0366B7F3-92A3-4274-AB36-3B51A0C38FB4}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -21,6 +21,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BancoQuestoesDBModels", "BancoQuestoesDBModels\BancoQuestoesDBModels.csproj", "{589AC8E6-19AB-43F9-B65F-D7BAF272FB93}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ChicoToolKit", "ChicoToolKit\ChicoToolKit.csproj", "{9F2A861A-C24D-4B3E-9505-1A9E6DDB2AA6}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupBancoQuestoes", "SetupBancoQuestoes\SetupBancoQuestoes.vdproj", "{45C53B21-1F0B-4F94-811C-DA23E3D00626}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -92,6 +94,10 @@ Global
 		{9F2A861A-C24D-4B3E-9505-1A9E6DDB2AA6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9F2A861A-C24D-4B3E-9505-1A9E6DDB2AA6}.Release|x86.ActiveCfg = Release|Any CPU
 		{9F2A861A-C24D-4B3E-9505-1A9E6DDB2AA6}.Release|x86.Build.0 = Release|Any CPU
+		{45C53B21-1F0B-4F94-811C-DA23E3D00626}.Debug|Any CPU.ActiveCfg = Debug
+		{45C53B21-1F0B-4F94-811C-DA23E3D00626}.Debug|x86.ActiveCfg = Debug
+		{45C53B21-1F0B-4F94-811C-DA23E3D00626}.Release|Any CPU.ActiveCfg = Release
+		{45C53B21-1F0B-4F94-811C-DA23E3D00626}.Release|x86.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

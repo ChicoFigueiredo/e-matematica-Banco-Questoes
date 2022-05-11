@@ -9,11 +9,14 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
     {
         public Questao()
         {
+            InverseIdQuestao_PaiNavigation = new HashSet<Questao>();
             Questao_Imagens = new HashSet<Questao_Imagens>();
             Questao_Itens = new HashSet<Questao_Itens>();
         }
 
         public long IdQuestao { get; set; }
+        public long? IdQuestao_Pai { get; set; }
+        public byte Nivel { get; set; }
         public long? idPublication { get; set; }
         public int Ordem { get; set; }
         public string Apelido { get; set; }
@@ -30,8 +33,10 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         public byte[] imgOriginal { get; set; }
 
         public virtual Editor EditoraNavigation { get; set; }
+        public virtual Questao IdQuestao_PaiNavigation { get; set; }
         public virtual Questao_Tipo TipoQuestaoNavigation { get; set; }
         public virtual Publication idPublicationNavigation { get; set; }
+        public virtual ICollection<Questao> InverseIdQuestao_PaiNavigation { get; set; }
         public virtual ICollection<Questao_Imagens> Questao_Imagens { get; set; }
         public virtual ICollection<Questao_Itens> Questao_Itens { get; set; }
     }
