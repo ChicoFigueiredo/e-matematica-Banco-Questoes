@@ -11,7 +11,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\Ba
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.csproj.CoreCompileInputs.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.csproj.CopyComplete
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\ref\BancoQuestoesDBModels.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\refint\BancoQuestoesDBModels.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\BancoQuestoesDBModels.genruntimeconfig.cache
-T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\refint\BancoQuestoesDBModels.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesDBModels\obj\Debug\net6.0\ref\BancoQuestoesDBModels.dll

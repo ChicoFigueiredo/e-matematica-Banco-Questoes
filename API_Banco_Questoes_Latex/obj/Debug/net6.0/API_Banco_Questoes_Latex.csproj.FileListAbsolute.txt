@@ -5,7 +5,6 @@ T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\API_Banco_Questoes_Latex.deps.json
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\API_Banco_Questoes_Latex.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\API_Banco_Questoes_Latex.dll
-T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\ref\API_Banco_Questoes_Latex.dll
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\API_Banco_Questoes_Latex.pdb
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\Microsoft.OpenApi.dll
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0\Microsoft.Win32.SystemEvents.dll
@@ -30,6 +29,7 @@ T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\scopedcss\bundle\API_Banco_Questoes_Latex.styles.css
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\API_Banco_Questoes_Latex.csproj.CopyComplete
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\API_Banco_Questoes_Latex.dll
-T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\ref\API_Banco_Questoes_Latex.dll
+T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\refint\API_Banco_Questoes_Latex.dll
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\API_Banco_Questoes_Latex.pdb
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\API_Banco_Questoes_Latex.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0\ref\API_Banco_Questoes_Latex.dll

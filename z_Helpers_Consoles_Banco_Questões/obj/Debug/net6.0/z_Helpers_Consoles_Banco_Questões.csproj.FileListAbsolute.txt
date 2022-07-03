@@ -3,7 +3,6 @@ T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\De
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.deps.json
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.dll
-T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\ref\z_Helpers_Consoles_Banco_Questões.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.pdb
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\Microsoft.Data.SqlClient.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0\Microsoft.Data.Sqlite.dll
@@ -82,6 +81,7 @@ T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\De
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.csproj.CoreCompileInputs.cache
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.csproj.CopyComplete
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.dll
-T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\ref\z_Helpers_Consoles_Banco_Questões.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\refint\z_Helpers_Consoles_Banco_Questões.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.pdb
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\z_Helpers_Consoles_Banco_Questões.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0\ref\z_Helpers_Consoles_Banco_Questões.dll

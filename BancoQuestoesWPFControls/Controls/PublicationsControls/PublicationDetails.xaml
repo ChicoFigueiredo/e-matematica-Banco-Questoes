@@ -9,9 +9,11 @@
     xmlns:wb="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
     xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:CalibreBooksControls="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreBooksControls" 
+    xmlns:Data="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels"
     x:Class="BancoQuestoesWPFControls.Controls.PublicationsControls.PublicationDetails"
     x:Name="_this"
     mc:Ignorable="d" 
+    d:DataContext="{d:DesignInstance Type=Data:Publication, IsDesignTimeCreatable=True}" 
     d:DesignHeight="450" d:DesignWidth="800" Background="White" Initialized="_this_Initialized" FontFamily="Tw Cen MT" FontSize="14"
     >
     <UserControl.Resources>
