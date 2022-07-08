@@ -48,7 +48,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                         .FirstOrDefault();
             //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
             //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
-            FormEdit.ListaQuestoes.ListaQuestoes = new ObservableCollection<Questao>(pub.Questao.ToList());
+            //FormEdit.ListaQuestoes.ListaQuestoes = new ObservableCollection<Questao>(pub.Questao.ToList());
                                                        /*dbBancoQuestoesConn
                                                             .Questao
                                                             .Where(w => w.idPublication == pub.idPublication)

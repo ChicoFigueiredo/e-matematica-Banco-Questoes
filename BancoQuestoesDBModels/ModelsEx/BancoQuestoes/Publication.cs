@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.IO;
 using System.Linq;
@@ -14,6 +15,11 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
     {
         
         private string _AuthorTextList = null;
+
+
+        [NotMapped]
+        public ObservableCollection<Questao> Questoes_Level_0 => new ObservableCollection<Questao>(this.Questao.Where(w => w.Nivel == 0).ToList());
+
         [NotMapped]
         public string AuthorTextList 
         {  

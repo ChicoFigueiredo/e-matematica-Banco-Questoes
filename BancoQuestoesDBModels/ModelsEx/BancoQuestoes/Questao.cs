@@ -21,8 +21,18 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         private List<Questao_Itens> _Questao_Itens_Trash = new();
 
         [NotMapped]
+        public virtual bool IsExpanded { get; set; } = false;
+
+        [NotMapped]
+        public virtual bool IsSelected { get; set; } = false;
+
+        [NotMapped]
         public ObservableCollection<Questao_Itens> Itens => new ObservableCollection<Questao_Itens>(this.Questao_Itens);
-        
+
+
+        [NotMapped]
+        public ObservableCollection<Questao> FilhosWatch => new ObservableCollection<Questao>(this.InverseIdQuestao_PaiNavigation);
+
 
         [NotMapped]
         public TiposQuestoes Tipo_Questao { 

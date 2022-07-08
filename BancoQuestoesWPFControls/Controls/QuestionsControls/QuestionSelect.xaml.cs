@@ -25,7 +25,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
     {
 
 
-        public dbBancoQuestoes dbBancoQuestoesConn { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null, null); } }
+        public dbBancoQuestoes dbBancoQuestoesConn { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; /*_this_Initialized(null, null);*/ } }
         public static DependencyProperty dbBancoQuestoesConnProperty =
             DependencyProperty.Register("dbBancoQuestoesConn", typeof(dbBancoQuestoes), typeof(QuestionSelect),
             // binding changed callback: set value of underlying property
@@ -36,26 +36,26 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             })
         );
 
-        public ObservableCollection<Questao> ListaQuestoes
-        {
-            get => (ObservableCollection<Questao>)GetValue(ListaQuestoesProperty);
-            set {
-                SetValue(ListaQuestoesProperty, value);
-                gridQuestions.ItemsSource = value;
-            }
-        }
+        //public ObservableCollection<Questao> ListaQuestoes
+        //{
+        //    get => (ObservableCollection<Questao>)GetValue(ListaQuestoesProperty);
+        //    set {
+        //        SetValue(ListaQuestoesProperty, value);
+        //        treeQuestions.ItemsSource = value;
+        //    }
+        //}
         
-        public static readonly DependencyProperty ListaQuestoesProperty =
-            DependencyProperty.Register(
-                nameof(ListaQuestoes), typeof(ObservableCollection<Questao>), typeof(QuestionSelect),
-                new FrameworkPropertyMetadata(
-                    null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+        //public static readonly DependencyProperty ListaQuestoesProperty =
+        //    DependencyProperty.Register(
+        //        nameof(ListaQuestoes), typeof(ObservableCollection<Questao>), typeof(QuestionSelect),
+        //        new FrameworkPropertyMetadata(
+        //            null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
-        private void _this_Initialized(object sender, EventArgs e)
-        {
-            //MessageBox.Show("0");
-            QuestaoSelecionada.dbBancoQuestoesConn = dbBancoQuestoesConn;
-        }
+        //private void _this_Initialized(object sender, EventArgs e)
+        //{
+        //    //MessageBox.Show("0");
+        //    QuestaoSelecionada.dbBancoQuestoesConn = dbBancoQuestoesConn;
+        //}
 
         public QuestionSelect()
         {
@@ -120,10 +120,10 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             }*/
         }
 
-        private void gridPublication_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            QuestaoSelecionada.DataContext = gridQuestions.SelectedItem;
-        }
+        //private void gridPublication_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        //{
+        //    QuestaoSelecionada.DataContext = treeQuestions.SelectedItem;
+        //}
 
         private void gridPublication_PreviewKeyDown(object sender, KeyEventArgs e)
         {
@@ -150,8 +150,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             pub.Questao.Add(q);
             dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
             QuestaoSelecionada.DataContext = q;
-            ListaQuestoes.Add(q);
-            gridQuestions.SelectedItem = q;
+            //ListaQuestoes.Add(q);
+            //treeQuestions.SelectedItem = q;
         }
 
         private void btnSalve_Click(object sender, RoutedEventArgs e)
@@ -169,5 +169,9 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
 
         }
 
+        private void treeQuestions_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            QuestaoSelecionada.DataContext = treeQuestions.SelectedItem;
+        }
     }
 }

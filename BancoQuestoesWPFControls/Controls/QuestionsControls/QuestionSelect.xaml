@@ -19,8 +19,12 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="../../Assets/Styles/datagrid.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            
+            
+            
         </ResourceDictionary>
     </UserControl.Resources>
+
     <Grid Margin="0">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="20*"/>
@@ -68,7 +72,45 @@
                     <MaterialDesign:PackIcon Kind="Search" Padding="0" Margin="0" HorizontalAlignment="Left"/>
                 </Button>
             </Grid>
-            <DataGrid 
+            <TreeView 
+                Name="treeQuestions" 
+                Grid.Row="1" Grid.Column="0"
+                Margin="0" Padding="0"
+                ItemsSource="{Binding Questoes_Level_0}"
+                d:ItemsSource="{d:SampleData ItemCount=5}"
+                SelectedItemChanged="treeQuestions_SelectedItemChanged"
+                >
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
+                        <Grid Margin="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock 
+                                    Grid.Row="0" Grid.Column="0" 
+                                    FontFamily="Arial Narrow"
+                                    FontSize="10"
+                                    FontWeight="Bold" 
+                                    Margin="3,0,0,0"
+                                    Text="{Binding IdQuestao}" />
+                                <TextBlock 
+                                    Grid.Row="1" Grid.Column="0" 
+                                    FontFamily="Arial Narrow"
+                                    FontSize="14"
+                                    FontWeight="Bold" 
+                                    Margin="3,0,0,0"
+                                    Text="{Binding Apelido}" />
+
+                            </Grid>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+            <!--<DataGrid 
                 Name="gridQuestions" 
                 EnableRowVirtualization="True" 
                 RowDetailsVisibilityMode="VisibleWhenSelected" 
@@ -92,7 +134,7 @@
                     <DataGridTextColumn  Header="Apelido" Binding="{Binding Apelido,      Mode=OneWay}" Width="Auto" MinWidth="5"/>
                     <DataGridTextColumn  Header="Texto"   Binding="{Binding latexQuestao, Mode=OneWay}" Width="Auto" MinWidth="5"/>
                 </DataGrid.Columns>
-            </DataGrid>
+            </DataGrid>-->
         </Grid>
         <Grid Grid.Row="0" Grid.Column="2" Background="#FFFFFCF4">
           <local:QuestaoDetails x:Name="QuestaoSelecionada"
