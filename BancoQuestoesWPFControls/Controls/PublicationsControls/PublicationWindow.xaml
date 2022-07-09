@@ -21,7 +21,7 @@
         </Grid.ColumnDefinitions>
         <local:PublicationDetails
             x:Name="FormEdit"
-            dbBancoQuestoesConn="{Binding ElementName=_this,Path=dbBancoQuestoesConn}" Grid.ColumnSpan="2"
+            Grid.ColumnSpan="2"
             CallNext="Update_Title" CallPrevious="Update_Title" Loaded="FormEdit_Loaded"
             />
 

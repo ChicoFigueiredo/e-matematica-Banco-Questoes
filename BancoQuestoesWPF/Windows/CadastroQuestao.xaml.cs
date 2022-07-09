@@ -1,4 +1,6 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+using BancoQuestoesWPFControls;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace BancoQuestoesWPF.Windows
@@ -8,12 +10,11 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class CadastroQuestao : Window
     {
-        public dbBancoQuestoes db { get; set; }
+        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
         public Questao questaoAtual { get; set; }
 
-        public CadastroQuestao(dbBancoQuestoes _db = null, Questao _questaoAtual = null)
+        public CadastroQuestao(Questao _questaoAtual = null)
         {
-            db = _db;
             questaoAtual = _questaoAtual;
             DataContext = questaoAtual;
             InitializeComponent();

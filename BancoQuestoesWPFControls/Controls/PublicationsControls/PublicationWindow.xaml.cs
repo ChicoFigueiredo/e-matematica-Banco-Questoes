@@ -1,6 +1,7 @@
 ﻿using BancoQuestoesDBModels.Classes;
 using BancoQuestoesDBModels.Models.BancoQuestoes;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,14 +27,14 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         public PublicationWindow()
         {
             InitializeComponent();
-            FormEdit.dbBancoQuestoesConn = dbBancoQuestoesConn;
+            FormEdit.db = db;
         }
 
         public PublicationWindow(dbBancoQuestoes dbBancoQuestoesConn, PublicationSelect _LinkedPublicationsControl = null)
         {
-            this.dbBancoQuestoesConn = dbBancoQuestoesConn;
+            this.db = dbBancoQuestoesConn;
             InitializeComponent();
-            FormEdit.dbBancoQuestoesConn = dbBancoQuestoesConn;
+            FormEdit.db = dbBancoQuestoesConn;
             FormEdit.LinkedPublicationsControl= _LinkedPublicationsControl;
             FormEdit.LinkedDataGrid = _LinkedPublicationsControl.gridPublication;
             Publication pub = _LinkedPublicationsControl.gridPublication.SelectedItem as Publication;
@@ -41,32 +42,24 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             FormEdit.LinkedDataGrid.SelectionChanged += FormEdit.FormEditListenerGrid_SelectionChanged;
 
             // redundante, mas só consegui forcar o 'tracking' da publicação fazendo reload
-            //pub = dbBancoQuestoesConn.Publication.Find(pub.idPublication);
+            //pub = db.Publication.Find(pub.idPublication);
             pub = dbBancoQuestoesConn.Publication.Where(p => p.idPublication == pub.idPublication)
                         .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)
                         .Include(p => p.Questao).ThenInclude(q => q.Questao_Imagens)
                         .FirstOrDefault();
-            //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
-            //dbBancoQuestoesConn.Entry(pub).Collection(p => p.Questao).Load();
+            //db.Entry(pub).Collection(p => p.Questao).Load();
+            //db.Entry(pub).Collection(p => p.Questao).Load();
             //FormEdit.ListaQuestoes.ListaQuestoes = new ObservableCollection<Questao>(pub.Questao.ToList());
-                                                       /*dbBancoQuestoesConn
+                                                       /*db
                                                             .Questao
                                                             .Where(w => w.idPublication == pub.idPublication)
                                                             .ToList();      */
             Update_Title(null,null);
         }
 
-        public dbBancoQuestoes dbBancoQuestoesConn { get; set; } = DBModels.CreateBancoQuestoesContext();
-        public static DependencyProperty dbBancoQuestoesConnProperty =
-            DependencyProperty.Register("dbBancoQuestoesConn", typeof(dbBancoQuestoes), typeof(PublicationWindow),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                PublicationSelect target = (PublicationSelect)obj;
-                target.dbBancoQuestoesConn = (dbBancoQuestoes)args.NewValue;
-            })
-        );
+        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
 
+        
         private void Image_MouseEnter(object sender, MouseEventArgs e)
         {
 

@@ -1,6 +1,9 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,41 +25,39 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
     public partial class QuestaoDetails : UserControl
     {
 
-        public dbBancoQuestoes dbBancoQuestoesConn { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null, null); } }
-        public static DependencyProperty dbBancoQuestoesConnProperty =
-            DependencyProperty.Register("dbBancoQuestoesConn", typeof(dbBancoQuestoes), typeof(QuestaoDetails),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                QuestaoDetails target = (QuestaoDetails)obj;
-                target.dbBancoQuestoesConn = (dbBancoQuestoes)args.NewValue;
-            })
-        );
+        //public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; QuestaoDetailControl_Initialized(null, null); } }
+        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
 
-        public List<Questao_Tipo> QuestionsTypesList = new List<Questao_Tipo>();
-        private void _this_Initialized(object sender, EventArgs e)
+
+        public ObservableCollection<Questao_Tipo> QuestionsTypesList = new ObservableCollection<Questao_Tipo>();
+        public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
         {
-            QuestionsTypesList = dbBancoQuestoesConn?.Questao_Tipo.ToList<Questao_Tipo>();
-            TipoQuestao.ItemsSource = QuestionsTypesList;
-            TipoQuestao.SelectedValuePath = "TipoQuestao";
-            TipoQuestao.DisplayMemberPath = "Nome";
+            if (db != null)
+            {
+                QuestionsTypesList = new ObservableCollection<Questao_Tipo>(db?.Questao_Tipo.ToList<Questao_Tipo>());
+                TipoQuestao.ItemsSource = QuestionsTypesList;
+                TipoQuestao.SelectedValuePath = "TipoQuestao";
+                TipoQuestao.DisplayMemberPath = "Nome";
+            }
         }
 
         public QuestaoDetails()
         {
             InitializeComponent();
-            _this_Initialized(null,null);
+            QuestaoDetailControl_Initialized(null,null);
             //this.DataContext = (this.Parent as UserControl).DataContext;
         }
 
-        private void _this_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+
+        private void QuestaoDetailControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (DataContext is Questao)
             {
                 Questao questaoSel = (Questao)DataContext;
-                switch (questaoSel.Tipo_Questao) {
-                    case TiposQuestoes.Com_5_Alternativas: 
-                        dbBancoQuestoesConn.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                switch (questaoSel.Tipo_Questao)
+                {
+                    case TiposQuestoes.Com_5_Alternativas:
+                        db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
                         if (questaoSel.Questao_Itens.Count != 5)
                         {
                             if (questaoSel.Questao_Itens.Count < 5)
@@ -65,24 +66,23 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                                 {
                                     Questao_Itens qi = new();
                                     qi.IdQuestao = questaoSel.IdQuestao;
-                                    dbBancoQuestoesConn.Questao_Itens.Add(qi);
-                                    //dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
-                                    dbBancoQuestoesConn.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                                    db.Questao_Itens.Add(qi);
+                                    //db.SaveChangesAsync().GetAwaiter().GetResult();
+                                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
                                 }
-                                char marq = 'a';
+                                char marq = 'e';
                                 foreach (Questao_Itens qi in questaoSel.Questao_Itens)
                                 {
                                     qi.Marcacao = marq.ToString();
-                                    marq++;
+                                    marq--;
                                 }
                             }
                         }
-                        dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
+                        db.SaveChangesAsync().GetAwaiter().GetResult();
                         ScrolData.Content = new QuestaoType5Alternativas(questaoSel);
                         ScrolData.UpdateLayout();
                         break;
                 }
-                
             }
         }
     }

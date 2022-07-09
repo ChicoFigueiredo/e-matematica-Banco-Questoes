@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using BancoQuestoesDBModels.Classes;
 using System.Linq;
 using System.Windows.Data;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 {
@@ -30,6 +31,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         public event EventHandler CallPrevious;
         public event EventHandler OnTagSearchChanged;
 
+        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        //public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null,null); } }
 
         public PublicationDetails()
         {
@@ -43,10 +46,9 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 
         public void Initialize_Lists()
         {
-            AuthorLists = dbBancoQuestoesConn?.Author.Select(s => s.AuthorName).ToList<string>();
-            TagLists = dbBancoQuestoesConn?.Tag.Select(s => s.TagName).ToList<string>();
-            PublisherList = dbBancoQuestoesConn?.Publisher.Select(s => s.PublisherName).ToList<string>();
-            ListaQuestoes.dbBancoQuestoesConn = dbBancoQuestoesConn;
+            AuthorLists = db?.Author.Select(s => s.AuthorName).ToList<string>();
+            TagLists = db?.Tag.Select(s => s.TagName).ToList<string>();
+            PublisherList = db?.Publisher.Select(s => s.PublisherName).ToList<string>();
         }
 
         public DataGrid LinkedDataGrid { get; set; }
@@ -84,16 +86,6 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             })
         );
 
-        public dbBancoQuestoes dbBancoQuestoesConn { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null,null); } }
-        public static DependencyProperty dbBancoQuestoesConnProperty =
-            DependencyProperty.Register("dbBancoQuestoesConn", typeof(dbBancoQuestoes), typeof(PublicationDetails),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                PublicationDetails target = (PublicationDetails)obj;
-                target.dbBancoQuestoesConn = (dbBancoQuestoes)args.NewValue;
-            })
-        );
 
         public PublicationSelect LinkedPublicationsControl { get; set; }
         public static DependencyProperty LinkedPublicationsControlProperty =
@@ -200,7 +192,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             {
                 Publication p = (Publication)DataContext;
                 p.AuthorTextList = TagAuthors.TokenStringList;
-                this.AuthorLists = dbBancoQuestoesConn.Author.Select(s => s.AuthorName).ToList<string>();
+                this.AuthorLists = db.Author.Select(s => s.AuthorName).ToList<string>();
             }
         }
 
@@ -210,7 +202,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             {
                 Publication p = (Publication)DataContext;
                 p.TagsTextList = TagTags.TokenStringList;
-                this.TagLists = dbBancoQuestoesConn.Tag.Select(s => s.TagName).ToList<string>();
+                this.TagLists = db.Tag.Select(s => s.TagName).ToList<string>();
             }
         }
 
@@ -220,13 +212,13 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             {
                 Publication p = (Publication)DataContext;
                 p.PublisherTextList = PublisherTags.TokenStringList;
-                this.PublisherList = dbBancoQuestoesConn.Publisher.Select(s => s.PublisherName).ToList<string>();
+                this.PublisherList = db.Publisher.Select(s => s.PublisherName).ToList<string>();
             }
         }
 
         private void AutoSaveDatabaseData(object sender, EventArgs e)
         {   
-            dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
+            db.SaveChangesAsync().GetAwaiter().GetResult();
             if (((LinkedDataGrid.SelectedItem as Publication).FolderPath ?? "") == "")
                 MessageBox.Show("Pasta da publicação com erro");
             CallSaveChanges?.Invoke(sender, e);

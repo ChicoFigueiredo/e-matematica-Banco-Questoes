@@ -9,7 +9,7 @@ using System.Windows.Input;
 using System.Collections.ObjectModel;
 using BancoQuestoesDBModels.Models.Calibre;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 {
@@ -19,16 +19,9 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
     public partial class PublicationSelect : UserControl
     {
         #region DB
-        public dbBancoQuestoes dbBancoQuestoesConn { get; set; } = DBModels.CreateBancoQuestoesContext();
-        public static DependencyProperty dbBancoQuestoesConnProperty =
-            DependencyProperty.Register("db", typeof(dbBancoQuestoes), typeof(PublicationSelect),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                PublicationSelect target = (PublicationSelect)obj;
-                target.dbBancoQuestoesConn = (dbBancoQuestoes)args.NewValue;
-            })
-        );
+        //public dbBancoQuestoes db { get; set; } = DBModels.CreateBancoQuestoesContext();
+
+        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         #endregion
 
         private ObservableCollection<Publication> ListFull;
@@ -38,7 +31,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         {
             InitializeComponent();
             ListFull = new ObservableCollection<Publication>(
-                dbBancoQuestoesConn.Publication
+                db.Publication
                                    .Include(p => p.PublicationAuthor).ThenInclude(pa => pa.idAuthorNavigation)
                                    .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
                                    .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
@@ -75,9 +68,9 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                     int index = gridPublication.SelectedIndex;
                     foreach (Publication lac in e.OldItems)
                     {
-                        dbBancoQuestoesConn.ChangeTracker.Clear();
-                        dbBancoQuestoesConn.Remove(lac);
-                        dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
+                        db.ChangeTracker.Clear();
+                        db.Remove(lac);
+                        db.SaveChangesAsync().GetAwaiter().GetResult();
                         filteredList.Remove(lac);
                         //ListFull.Remove(lac);
                     }
@@ -174,8 +167,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         {
             if (DataContext is Publication)
             {
-                if (dbBancoQuestoesConn.ChangeTracker.HasChanges())
-                    dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
+                if (db.ChangeTracker.HasChanges())
+                    db.SaveChangesAsync().GetAwaiter().GetResult();
 
                 if (((gridPublication.SelectedItem as Publication)?.FolderPath ?? "") == "")
                     MessageBox.Show("Pasta da publicação com erro");
@@ -198,7 +191,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             /*Publication newLAC = new Publication()
             {
             };
-            newLAC = dbBancoQuestoesConn.Add<Publication>(newLAC).Entity;
+            newLAC = db.Add<Publication>(newLAC).Entity;
             DataContext = newLAC;
             ListFull.Add(newLAC);
             gridPublication.ItemsSource = ListFull;
@@ -218,8 +211,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                 /*
                 try
                 {
-                    dbBancoQuestoesConn.Publication.Remove(deleteRow);
-                    dbBancoQuestoesConn.SaveChangesAsync().GetAwaiter().GetResult();
+                    db.Publication.Remove(deleteRow);
+                    db.SaveChangesAsync().GetAwaiter().GetResult();
                     ObservableCollection<Publication> filteredList = (gridPublication.ItemsSource as ObservableCollection<Publication>);
                     int index = 0;
                     if (filteredList != ListFull)
@@ -270,7 +263,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             PublicationForm_CallSelect(sender, e);
             if (true)
             {
-                PublicationWindow ed = new PublicationWindow(dbBancoQuestoesConn, this);
+                PublicationWindow ed = new PublicationWindow(db, this);
                 ed.ShowDialog();
             }
             e.Handled = true;

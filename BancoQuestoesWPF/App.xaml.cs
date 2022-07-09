@@ -1,5 +1,12 @@
 ﻿using BancoQuestoesDBModels.Classes;
+using BancoQuestoesDBModels.Models.BancoQuestoes;
+using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
+using BancoQuestoesDBModels.Models.Calibre;
 using BancoQuestoesWPF.Properties;
+using BancoQuestoesWPF.Windows;
+using BancoQuestoesWPFControls;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -21,16 +28,32 @@ namespace BancoQuestoesWPF
         public static string ConfigurationFile { get => ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal).FilePath; }
         public App()
         {
+            ServiceCollection services = new ServiceCollection();
+            ConfigureServices(services);
+            GlobalVariables.serviceProvider = services.BuildServiceProvider();
+        }
+
+        private void ConfigureServices(ServiceCollection services)
+        {
+
             DBModels.InitializeConnections(
-                Settings.Default.AdminDBName, Settings.Default.AdminDBPath,
-                Settings.Default.QuestionsDBName, Settings.Default.QuestionsDBPath,
-                $@"{Settings.Default.SqliteCalibrePath}\{Settings.Default.SqliteCalibrePadrao}",
-                Settings.Default.PastaPadraoQuestoes
+                AdminMDFName   : Settings.Default.AdminDBName, 
+                AdminMDFPath   : Settings.Default.AdminDBPath, 
+                QuestoesMDFName: Settings.Default.QuestionsDBName, 
+                QuestoesMDFPath: Settings.Default.QuestionsDBPath,
+                PathCalibreFile: $@"{Settings.Default.SqliteCalibrePath}\{Settings.Default.SqliteCalibrePadrao}",
+                PathRoot       : Settings.Default.PastaPadraoQuestoes
             );
+
+            _ = services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
+            _ = services.AddDbContext<dbBancoQuestoesAdmin>(options => { options.UseSqlServer(DBModels.connQuestionsAdmin); });
+            _ = services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
+            
+            services.AddSingleton<MainWindow>();
 
         }
 
-        protected override void OnStartup(StartupEventArgs e)
+        private void Application_Startup(object sender, StartupEventArgs e)
         {
             var vCulture = new CultureInfo("pt-BR");
 
@@ -41,7 +64,8 @@ namespace BancoQuestoesWPF
 
             FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
 
-            base.OnStartup(e);
+            var mainWindow = GlobalVariables.serviceProvider.GetService<MainWindow>();
+            mainWindow.Show();
         }
     }
 }

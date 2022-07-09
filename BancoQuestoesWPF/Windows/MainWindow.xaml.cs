@@ -11,7 +11,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Ribbon;
 using System.Windows.Input;
-
+using BancoQuestoesWPFControls;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -20,24 +21,19 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class MainWindow : RibbonWindow
     {
-        dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        dbBancoQuestoes db = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>(); //. //DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();
 
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = this;
-            preencheTeste();
+            //DataContext = this;
             //listaQuestoes = db.Questaos.ToList<Questao>();
             //TesteGrid.ItemsSource = listaQuestoes;
         }
 
         private void preencheTeste()
-        {
-        }
-
-        private void TagInput_Loaded(object sender, RoutedEventArgs e)
         {
         }
 

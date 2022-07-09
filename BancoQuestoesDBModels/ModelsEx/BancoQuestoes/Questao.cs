@@ -9,11 +9,16 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
 {
     public enum TiposQuestoes
     {
+        Capitulo = -10,
+        Seção = -9,
+        Grupo_de_Questões = -1,
         Discursiva = 1 ,
         Com_5_Alternativas = 2,
         Classifique_em_Verdadeiro_Falso = 3,
         Resolva_itens_relacionados = 4,
         Padrão_CESPE = 5,
+        Múltiplas_Questões_Certas = 6,
+        Somatório_de_Itens_Certos = 7,
     }
 
     public partial class Questao
@@ -33,26 +38,22 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         [NotMapped]
         public ObservableCollection<Questao> FilhosWatch => new ObservableCollection<Questao>(this.InverseIdQuestao_PaiNavigation);
 
+        private int _Quantidade_Itens = 0;
+        [NotMapped]
+        public int Quantidade_Itens { get => _Quantidade_Itens; set => _Quantidade_Itens = value; }
 
         [NotMapped]
         public TiposQuestoes Tipo_Questao { 
             get => (TiposQuestoes)TipoQuestao;
             set { 
                 TipoQuestao = (short)value;
-                int quantidadePadraoItens = 0;
                 switch ((TiposQuestoes)TipoQuestao)
                 {
-                    case TiposQuestoes.Discursiva:
-                        quantidadePadraoItens = 0;
-                        break;
+                    case TiposQuestoes.Discursiva: _Quantidade_Itens = 0; break;
 
-                    case TiposQuestoes.Com_5_Alternativas:
-                        quantidadePadraoItens = 5;
-                        break;
+                    case TiposQuestoes.Com_5_Alternativas: _Quantidade_Itens = 5; break;
 
-                    case TiposQuestoes.Classifique_em_Verdadeiro_Falso:
-                        quantidadePadraoItens = 0;
-                        break;
+                    case TiposQuestoes.Classifique_em_Verdadeiro_Falso: _Quantidade_Itens = 0; break;
                 }
             }
         }
