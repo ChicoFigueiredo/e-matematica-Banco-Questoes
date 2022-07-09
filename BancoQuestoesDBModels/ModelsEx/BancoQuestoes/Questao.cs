@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 #nullable disable
 
@@ -26,10 +27,10 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         private List<Questao_Itens> _Questao_Itens_Trash = new();
 
         [NotMapped]
-        public virtual bool IsExpanded { get; set; } = false;
-
+        public virtual ICollection<Questao> Filhos { get => InverseIdQuestao_PaiNavigation; }
+        
         [NotMapped]
-        public virtual bool IsSelected { get; set; } = false;
+        public virtual Questao Pai { get => IdQuestao_PaiNavigation; }
 
         [NotMapped]
         public ObservableCollection<Questao_Itens> Itens => new ObservableCollection<Questao_Itens>(this.Questao_Itens);
@@ -57,6 +58,26 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                 }
             }
         }
-        
+
+
+
+        public List<Questao> AllFilhos(bool meInclude = true, bool retroagir = false)
+        {
+            if (this.Nivel > 0 && retroagir)
+            {
+                return this.Pai?.AllFilhos();
+            }
+            else
+            {
+                List<Questao> _resumo = new();
+                if (meInclude) 
+                    _resumo.Add(this);
+                this.Filhos.ToList().ForEach(e => {
+                    _resumo.AddRange(e.AllFilhos(true, false));
+                });
+                return _resumo;
+            }
+        }
+       
     }
 }

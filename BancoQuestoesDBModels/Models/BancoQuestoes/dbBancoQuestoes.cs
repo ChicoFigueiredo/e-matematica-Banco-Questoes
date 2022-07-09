@@ -29,9 +29,11 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         public virtual DbSet<PublicationTag> PublicationTag { get; set; }
         public virtual DbSet<Publisher> Publisher { get; set; }
         public virtual DbSet<Questao> Questao { get; set; }
+        public virtual DbSet<Questao_Dificuldade> Questao_Dificuldade { get; set; }
         public virtual DbSet<Questao_Imagens> Questao_Imagens { get; set; }
         public virtual DbSet<Questao_Itens> Questao_Itens { get; set; }
         public virtual DbSet<Questao_Tipo> Questao_Tipo { get; set; }
+        public virtual DbSet<Questoes_Numeracao> Questoes_Numeracao { get; set; }
         public virtual DbSet<Tag> Tag { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -266,11 +268,17 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     .HasName("PK_Questoes");
 
                 entity.Property(e => e.Apelido)
-                    .HasMaxLength(20)
+                    .HasMaxLength(50)
                     .IsUnicode(false);
+
+                entity.Property(e => e.Dificuldade).HasDefaultValueSql("((5))");
 
                 entity.Property(e => e.Editora)
                     .HasMaxLength(20)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Numeracao_Original)
+                    .HasMaxLength(10)
                     .IsUnicode(false);
 
                 entity.Property(e => e.Path).IsUnicode(false);
@@ -287,6 +295,12 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
 
                 entity.Property(e => e.latexResposta).IsUnicode(false);
 
+                entity.HasOne(d => d.DificuldadeNavigation)
+                    .WithMany(p => p.Questao)
+                    .HasForeignKey(d => d.Dificuldade)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_Questao_Questao_Dificuldade");
+
                 entity.HasOne(d => d.EditoraNavigation)
                     .WithMany(p => p.Questao)
                     .HasForeignKey(d => d.Editora)
@@ -296,6 +310,12 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     .WithMany(p => p.InverseIdQuestao_PaiNavigation)
                     .HasForeignKey(d => d.IdQuestao_Pai)
                     .HasConstraintName("FK_Questao_Questao");
+
+                entity.HasOne(d => d.NumeracaoNavigation)
+                    .WithMany(p => p.Questao)
+                    .HasForeignKey(d => d.Numeracao)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_Questao_Questoes_Numeracao");
 
                 entity.HasOne(d => d.TipoQuestaoNavigation)
                     .WithMany(p => p.Questao)
@@ -307,6 +327,19 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     .WithMany(p => p.Questao)
                     .HasForeignKey(d => d.idPublication)
                     .HasConstraintName("FK_Questao_Publication");
+            });
+
+            modelBuilder.Entity<Questao_Dificuldade>(entity =>
+            {
+                entity.HasKey(e => e.Dificuldade);
+
+                entity.Property(e => e.Apelido_Dificuldade)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Nome_Dificuldade)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<Questao_Imagens>(entity =>
@@ -361,11 +394,24 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
 
                 entity.Property(e => e.TipoQuestao).ValueGeneratedNever();
 
-                entity.Property(e => e.Apelido)
+                entity.Property(e => e.Apelido_TipoQuestao)
                     .HasMaxLength(10)
                     .IsFixedLength(true);
 
-                entity.Property(e => e.Nome)
+                entity.Property(e => e.Nome_TipoQuestao)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<Questoes_Numeracao>(entity =>
+            {
+                entity.HasKey(e => e.Numeracao);
+
+                entity.Property(e => e.Apelido_Numeracao)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Nome_Numeracao)
                     .HasMaxLength(50)
                     .IsUnicode(false);
             });

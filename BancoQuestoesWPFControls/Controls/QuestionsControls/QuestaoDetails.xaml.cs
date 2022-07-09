@@ -1,4 +1,5 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+using BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -28,17 +29,10 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         //public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; QuestaoDetailControl_Initialized(null, null); } }
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
 
-
-        public ObservableCollection<Questao_Tipo> QuestionsTypesList = new ObservableCollection<Questao_Tipo>();
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
         {
             if (db != null)
-            {
-                QuestionsTypesList = new ObservableCollection<Questao_Tipo>(db?.Questao_Tipo.ToList<Questao_Tipo>());
-                TipoQuestao.ItemsSource = QuestionsTypesList;
-                TipoQuestao.SelectedValuePath = "TipoQuestao";
-                TipoQuestao.DisplayMemberPath = "Nome";
-            }
+                Loading_Selects_Options();
         }
 
         public QuestaoDetails()
@@ -48,41 +42,77 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             //this.DataContext = (this.Parent as UserControl).DataContext;
         }
 
+        private void Loading_Selects_Options()
+        {
+            selTipoQuestao.ItemsSource = db?.Questao_Tipo.ToList<Questao_Tipo>();
+            selTipoQuestao.SelectedValuePath = "TipoQuestao";
+            selTipoQuestao.DisplayMemberPath = "Apelido_TipoQuestao";
+
+            selDificuldade.ItemsSource = db?.Questao_Dificuldade.ToList<Questao_Dificuldade>();
+            selDificuldade.SelectedValuePath = "Dificuldade";
+            selDificuldade.DisplayMemberPath = "Apelido_Dificuldade";
+
+            selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
+            selNumeracao.SelectedValuePath = "Numeracao";
+            selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
+        }
 
         private void QuestaoDetailControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (DataContext is Questao)
+                ChangeQuestionTypeContent();
+        }
+
+        private void selTipoQuestao_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is Questao)
+                ChangeQuestionTypeContent();
+        }
+
+        public void ChangeQuestionTypeContent()
+        {
+            Questao questaoSel = (Questao)DataContext;
+            switch (questaoSel.Tipo_Questao)
             {
-                Questao questaoSel = (Questao)DataContext;
-                switch (questaoSel.Tipo_Questao)
-                {
-                    case TiposQuestoes.Com_5_Alternativas:
-                        db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
-                        if (questaoSel.Questao_Itens.Count != 5)
+                case TiposQuestoes.Com_5_Alternativas:
+                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                    if (questaoSel.Questao_Itens.Count != 5)
+                    {
+                        if (questaoSel.Questao_Itens.Count < 5)
                         {
-                            if (questaoSel.Questao_Itens.Count < 5)
+                            while (questaoSel.Questao_Itens.Count < 5)
                             {
-                                while (questaoSel.Questao_Itens.Count < 5)
-                                {
-                                    Questao_Itens qi = new();
-                                    qi.IdQuestao = questaoSel.IdQuestao;
-                                    db.Questao_Itens.Add(qi);
-                                    //db.SaveChangesAsync().GetAwaiter().GetResult();
-                                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
-                                }
-                                char marq = 'e';
-                                foreach (Questao_Itens qi in questaoSel.Questao_Itens)
-                                {
-                                    qi.Marcacao = marq.ToString();
-                                    marq--;
-                                }
+                                Questao_Itens qi = new();
+                                qi.IdQuestao = questaoSel.IdQuestao;
+                                db.Questao_Itens.Add(qi);
+                                db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                            }
+                            char marq = 'e';
+                            foreach (Questao_Itens qi in questaoSel.Questao_Itens)
+                            {
+                                qi.Marcacao = marq.ToString();
+                                marq--;
                             }
                         }
-                        db.SaveChangesAsync().GetAwaiter().GetResult();
-                        ScrolData.Content = new QuestaoType5Alternativas(questaoSel);
-                        ScrolData.UpdateLayout();
-                        break;
-                }
+                    }
+                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    ScrolData.Content = new QuestaoType5Alternativas(questaoSel);
+                    ScrolData.UpdateLayout();
+                    break;
+
+
+                case TiposQuestoes.Discursiva:
+                case TiposQuestoes.Capitulo:
+                case TiposQuestoes.Seção:
+                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    ScrolData.Content = new QuestaoTypeDiscursiva(questaoSel);
+                    ScrolData.UpdateLayout();
+                    break;
+
+                default:
+                    ScrolData.Content = null;
+                    ScrolData.UpdateLayout();
+                    break;
             }
         }
     }

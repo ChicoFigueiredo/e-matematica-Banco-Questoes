@@ -31,9 +31,17 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         public string Path { get; set; }
         public byte[] imgGerada { get; set; }
         public byte[] imgOriginal { get; set; }
+        public bool Deleted { get; set; }
+        public byte Dificuldade { get; set; }
+        public string Numeracao_Original { get; set; }
+        public bool IsExpanded { get; set; }
+        public bool IsSelected { get; set; }
+        public byte Numeracao { get; set; }
 
+        public virtual Questao_Dificuldade DificuldadeNavigation { get; set; }
         public virtual Editor EditoraNavigation { get; set; }
         public virtual Questao IdQuestao_PaiNavigation { get; set; }
+        public virtual Questoes_Numeracao NumeracaoNavigation { get; set; }
         public virtual Questao_Tipo TipoQuestaoNavigation { get; set; }
         public virtual Publication idPublicationNavigation { get; set; }
         public virtual ICollection<Questao> InverseIdQuestao_PaiNavigation { get; set; }

@@ -13,8 +13,9 @@ FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\Public
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationSelect.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\PublicationsControls\PublicationWindow.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestaoDetails.xaml;;
-FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestaoType5Alternativas.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\QuestionSelect.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\TiposQuestao\QuestaoType5Alternativas.xaml;;
+FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TagInput.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TextBoxTimered.xaml;;
 FT:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\Controls\TokenizingControlEx.xaml;;

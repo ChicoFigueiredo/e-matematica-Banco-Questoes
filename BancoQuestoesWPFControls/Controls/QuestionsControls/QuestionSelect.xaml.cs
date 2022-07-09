@@ -119,20 +119,6 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             //throw new NotImplementedException();
         }
 
-        private void btnAddNew_Click(object sender, RoutedEventArgs e)
-        {
-            Publication pub = this.DataContext as Publication;
-            Questao q = new Questao();
-            q.idPublication = pub.idPublication;
-            q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas; //q.TipoQuestao = 1;
-            EntityEntry<Questao> eq = db.Questao.Add(q);
-            pub.Questao.Add(q);
-            db.SaveChangesAsync().GetAwaiter().GetResult();
-            QuestaoSelecionada.DataContext = q;
-            //ListaQuestoes.Add(q);
-            //treeQuestions.SelectedItem = q;
-        }
-
         private void btnSalve_Click(object sender, RoutedEventArgs e)
         {
             db.SaveChangesAsync().GetAwaiter().GetResult();    
@@ -151,6 +137,171 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         private void treeQuestions_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             QuestaoSelecionada.DataContext = treeQuestions.SelectedItem;
+        }
+
+        private void btnAddNewChild_Click(object sender, RoutedEventArgs e)
+        {
+            AdicionarItem(true);
+        }
+
+        private void btnAddNewBrother_Click(object sender, RoutedEventArgs e)
+        {
+            AdicionarItem(false);
+        }
+
+        private void AdicionarItem(bool eFilho = false)
+        {
+            Publication pub = this.DataContext as Publication;
+            Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
+
+            Questao q = new Questao();
+            q.idPublication = pub.idPublication;
+
+            if (questaoSelecionada != null)
+            {                
+                if (eFilho)
+                {
+                    q.IdQuestao_Pai = questaoSelecionada.IdQuestao;
+                    q.Nivel = (byte)(questaoSelecionada.Nivel + 1);
+                    questaoSelecionada.Filhos.Add(q);
+
+                    if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Capitulo)
+                        q.Tipo_Questao = TiposQuestoes.Seção;
+                    else
+                        q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas;
+                }
+                else
+                {
+                    q.IdQuestao_Pai = questaoSelecionada.IdQuestao_Pai;
+                    q.Nivel = questaoSelecionada.Nivel;
+                    questaoSelecionada.Pai.Filhos.Add(q);
+
+                    if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Capitulo)
+                        q.Tipo_Questao = TiposQuestoes.Capitulo;
+                    else if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Seção)
+                        q.Tipo_Questao = TiposQuestoes.Seção;
+                    else
+                        q.TipoQuestao = questaoSelecionada.TipoQuestao;
+                }
+
+            }
+            else
+            {
+                q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas;
+            }
+
+            questaoSelecionada.IsExpanded = true;
+            questaoSelecionada.IsSelected = false;
+            q.IsExpanded = true;
+            q.IsSelected = true;
+
+            //EntityEntry<Questao> eq = db.Questao.Add(q);
+            pub.Questao.Add(q);
+
+            if (q.Nivel == 0)
+            {
+                pub.Questao.Add(q);
+                pub.Questoes_Level_0.Add(q);
+                treeQuestions.ItemsSource = pub.Questoes_Level_0;
+            }
+            db.SaveChangesAsync().GetAwaiter().GetResult();
+
+            treeQuestions.Items.Refresh();
+            treeQuestions.UpdateLayout();
+
+            QuestaoSelecionada.DataContext = q;
+        }
+
+
+        public void RemoverItem(Questao questaoSelecionada, bool removeFilhos = false)
+        {
+            Publication pub = this.DataContext as Publication;
+            Questao eapPai = questaoSelecionada.Pai;
+
+            int posicao = -1;
+            Questao eapASerSelecionada = null;
+                
+            if (questaoSelecionada.Nivel > 0)
+            {
+                List<Questao> l = questaoSelecionada.Pai.Filhos.ToList();
+                if (l.Count == 1)
+                    eapASerSelecionada = eapPai;
+                else if (l.Count > 1)
+                {
+                    posicao = l.IndexOf(questaoSelecionada);
+                    eapASerSelecionada = l[posicao == l.Count -1 ? l.Count - 2 : posicao+1];
+                }
+                eapASerSelecionada.IsSelected = true;
+            }
+            else
+            {
+                posicao = treeQuestions.Items.IndexOf(questaoSelecionada);
+
+            }
+
+
+            if (removeFilhos)
+                questaoSelecionada.AllFilhos().ForEach(e => db.Questao.Remove(e));
+            else
+                questaoSelecionada.Filhos.ToList<Questao>().ForEach(e => e.IdQuestao_Pai = eapPai.IdQuestao);
+
+            //if (eapPai != null)
+            //{
+            //    eapPai.IsExpanded = true;
+            //    eapPai.IsSelected = true;
+            //}
+
+            if (questaoSelecionada.Nivel == 0)
+            {
+                pub.Questao.Remove(questaoSelecionada);
+                pub.Questoes_Level_0.Remove(questaoSelecionada);
+                treeQuestions.ItemsSource = pub.Questoes_Level_0;
+            }
+
+            db.SaveChangesAsync().GetAwaiter().GetResult();
+
+            treeQuestions.Items.Refresh();
+            //if (posicao>0 && posicao > treeQuestions.Items.Count)
+            //    (treeQuestions.Items[treeQuestions.Items.Count - 1] as Questao).IsSelected = true;
+            //else
+            //    (treeQuestions.Items[posicao] as Questao).IsSelected = true; 
+
+            treeQuestions.UpdateLayout();
+
+            QuestaoSelecionada.DataContext = eapPai;
+
+        }
+
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            Publication pub = this.DataContext as Publication;
+            Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
+
+            if (Keyboard.Modifiers == ModifierKeys.Shift)
+            {
+                RemoverItem(questaoSelecionada, true);
+            }
+            else if (MessageBox.Show($"Deseja realmente deletar essa {questaoSelecionada.TipoQuestaoNavigation.Nome_TipoQuestao} / {questaoSelecionada.Apelido} / {questaoSelecionada.IdQuestao} ? \n\nEssa operação é irreversível","Atenção",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No) == MessageBoxResult.Yes)
+            {
+                if (questaoSelecionada.Filhos.Count > 0)
+                {
+                    MessageBoxResult res = MessageBox.Show($"Essa questão tem filhos atrelados, o que deseja fazer?? \n\n[Sim] Move as questões filho para a questão Pai da questão deletada\n[Não] Apaga todos os filhos\n[Cancelar] Cancela a operação", "Atenção", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Yes);
+                    if (res == MessageBoxResult.Yes)
+                    {
+                        RemoverItem(questaoSelecionada, false);
+                    }
+                    else if (res == MessageBoxResult.No)
+                    {
+                        RemoverItem(questaoSelecionada, true);
+                    }
+                    else
+                    {
+                        //faz patavina nenhuma
+                    }
+                }
+                else
+                    RemoverItem(questaoSelecionada, true);
+            }
         }
     }
 }

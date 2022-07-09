@@ -13,8 +13,8 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         }
 
         public short TipoQuestao { get; set; }
-        public string Nome { get; set; }
-        public string Apelido { get; set; }
+        public string Nome_TipoQuestao { get; set; }
+        public string Apelido_TipoQuestao { get; set; }
 
         public virtual ICollection<Questao> Questao { get; set; }
     }

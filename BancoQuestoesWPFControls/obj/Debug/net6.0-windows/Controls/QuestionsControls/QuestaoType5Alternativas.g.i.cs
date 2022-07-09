@@ -93,8 +93,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/questionscontrols/questaotype5altern" +
-                    "ativas.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/questionscontrols/questaoty" +
+                    "pe5alternativas.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\QuestionsControls\QuestaoType5Alternativas.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

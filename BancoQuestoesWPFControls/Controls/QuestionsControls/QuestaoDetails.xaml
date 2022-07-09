@@ -15,17 +15,75 @@
     d:DataContext="{d:DesignInstance Type=local:Questao}"
     DataContextChanged="QuestaoDetailControl_DataContextChanged"
     >
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignTextBlock}">
+            <Setter Property="Margin" Value="3 5 3 5" />
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="Foreground" Value="Brown" />
+            <Setter Property="Margin" Value="3 5 3 5" />
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="2 0 2 0"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
+            <Setter Property="Foreground" Value="Brown" />
+            <Setter Property="Margin" Value="3 5 3 5" />
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition MinHeight="20" Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <WrapPanel Orientation="Horizontal">
+        <WrapPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal">
-                <TextBlock>Tipo:</TextBlock>
+                <TextBlock>ID:</TextBlock>
+                <TextBox 
+                    MinWidth="30"
+                    Text="{Binding IdQuestao, Mode=TwoWay}"
+                    TextAlignment="Center"  
+                    IsEnabled="False"
+                    />
+                <TextBlock>| ID Pai:</TextBlock>
+                <TextBox 
+                    MinWidth="30"
+                    Text="{Binding IdQuestao_Pai, Mode=TwoWay}"
+                    TextAlignment="Center"  
+                    />
+                <TextBlock>| Nivel:</TextBlock>
+                <TextBox 
+                    Text="{Binding Nivel, Mode=TwoWay}"
+                    TextAlignment="Center" FontWeight="Bold"
+                    />
+                <TextBlock  >| Tipo:</TextBlock>
                 <ComboBox 
-                    x:Name="TipoQuestao"
+                    x:Name="selTipoQuestao"
                     SelectedValue="{Binding TipoQuestao, Mode=TwoWay}"
+                    SelectionChanged="selTipoQuestao_SelectionChanged"
+                />
+                <TextBlock  >| Dificuldade:</TextBlock>
+                <ComboBox 
+                    x:Name="selDificuldade"
+                    SelectedValue="{Binding Dificuldade, Mode=TwoWay}"
+                />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock   >Apelido:</TextBlock>
+                <TextBox 
+                    MinWidth="200"
+                    Text="{Binding Apelido, Mode=TwoWay}"
+                    />
+                <TextBlock  >Num. Original:</TextBlock>
+                <TextBox 
+                    MinWidth="50"
+                    Text="{Binding Numeracao_Original, Mode=TwoWay}"
+                    />
+                <TextBlock  >| Numeração:</TextBlock>
+                <ComboBox 
+                    x:Name="selNumeracao"
+                    SelectedValue="{Binding Numeracao, Mode=TwoWay}"
                 />
             </StackPanel>
         </WrapPanel>

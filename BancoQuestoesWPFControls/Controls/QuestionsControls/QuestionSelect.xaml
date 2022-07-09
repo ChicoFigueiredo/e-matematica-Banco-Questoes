@@ -20,9 +20,17 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="../../Assets/Styles/datagrid.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            
-            
-            
+
+
+            <!-- TreeViewItem -->
+            <Style x:Key="{x:Type TreeViewItem}" TargetType="{x:Type TreeViewItem}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -83,31 +91,44 @@
                 >
                 <TreeView.ItemTemplate>
                     <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
-                        <Grid Margin="0">
+                        <Border 
+                            Padding="3"
+                            BorderBrush="Green" 
+                            BorderThickness="1 0 0 1" 
+                            SnapsToDevicePixels="True"
+                            CornerRadius="2"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                        >
+                            <Grid Margin="0" MinWidth="100">
                                 <Grid.RowDefinitions>
                                     <RowDefinition/>
                                     <RowDefinition/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock 
-                                    Grid.Row="0" Grid.Column="0" 
-                                    FontFamily="Arial Narrow"
-                                    FontSize="10"
-                                    FontWeight="Bold" 
-                                    Margin="3,0,0,0"
-                                    Text="{Binding IdQuestao}" />
-                                <TextBlock 
-                                    Grid.Row="1" Grid.Column="0" 
-                                    FontFamily="Arial Narrow"
-                                    FontSize="14"
-                                    FontWeight="Bold" 
-                                    Margin="3,0,0,0"
-                                    Text="{Binding Apelido}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock 
+                                            Grid.Row="1" Grid.Column="0" 
+                                            FontFamily="Arial Narrow"
+                                            FontSize="14"
+                                            FontWeight="Bold" 
+                                            Margin="3,0,0,0"
+                                            Text="{Binding Apelido}" />
+                                    <TextBlock Text=" | "/>
+                                    <TextBlock 
+                                        Grid.Row="0" Grid.Column="0" 
+                                        FontFamily="Arial Narrow"
+                                        FontSize="10"
+                                        FontWeight="Bold" 
+                                        Margin="3,0,0,0"
+                                        Text="{Binding IdQuestao}" />
+                                </StackPanel>
 
                             </Grid>
+                        </Border>
                     </HierarchicalDataTemplate>
                 </TreeView.ItemTemplate>
             </TreeView>
@@ -147,23 +168,33 @@
                 <StackPanel.Resources>
                     <Style TargetType="{x:Type Button}">
                         <Setter Property="Margin" Value="0,0,10,0"/>
-                        <Setter Property="Width" Value="80"/>
+                        <Setter Property="Width" Value="95"/>
+                        <Setter Property="Padding" Value="0"/>
                         <Setter Property="Height" Value="25"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  >
+                <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnDelete_Click">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <MaterialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnDeleteText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
                     </StackPanel>
                 </Button>
-                <Button x:Name="btnAddNew" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnAddNew_Click" >
+                
+                <Button x:Name="btnAddNewChild" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewChild_Click" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <MaterialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
-                        <TextBlock x:Name="btnAddNewText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo</TextBlock>
+                        <TextBlock x:Name="btnAddNewChildText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Filho</TextBlock>
                     </StackPanel>
                 </Button>
-                <Button x:Name="btnSalve" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnSalve_Click">
+
+                <Button x:Name="btnAddNewBrother" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewBrother_Click" >
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
+                        <MaterialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock x:Name="btnAddNewBrotherText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Irmão</TextBlock>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btnSalve" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnSalve_Click">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <MaterialDesign:PackIcon Kind="ContentSaveEdit" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnSalveText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" >Salvar</TextBlock>
@@ -175,13 +206,14 @@
                         <TextBlock x:Name="btnPreviousText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12"  >Anterior</TextBlock>
                     </StackPanel>
                 </Button>
-                <Button x:Name="btnNext" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnNext_Click" >
+                <Button x:Name="btnNext" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnNext_Click" >
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Stretch" Width="Auto">
                         <TextBlock x:Name="btnNextText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" >Seguinte</TextBlock>
                         <MaterialDesign:PackIcon Kind="ArrowRight" Padding="0" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="20" Height="20"/>
                     </StackPanel>
                 </Button>
-                <Button x:Name="btnSelect" Visibility="{Binding ElementName=_this, Path=SelectVisibility}" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  >
+                
+                <!--<Button x:Name="btnSelect" Visibility="{Binding ElementName=_this, Path=SelectVisibility}" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                         <MaterialDesign:PackIcon x:Name="IconSelect" Kind="{Binding ElementName=_this, Path=SelectVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
                         <TextBlock x:Name="btnSelectText" Text="{Binding ElementName=_this, Path=SelectText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" />
@@ -192,7 +224,8 @@
                         <MaterialDesign:PackIcon x:Name="IconCancel" Kind="{Binding ElementName=_this, Path=CancelVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
                         <TextBlock x:Name="btnCancelSalve" Text="{Binding ElementName=_this, Path=CancelText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" />
                     </StackPanel>
-                </Button>
+                </Button>-->
+                
             </StackPanel>
         </DockPanel>
     </Grid>

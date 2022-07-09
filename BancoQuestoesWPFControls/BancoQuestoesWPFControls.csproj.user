@@ -41,7 +41,7 @@
     <Compile Update="Controls\QuestionsControls\QuestionSelect.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Controls\QuestionsControls\QuestaoType5Alternativas.xaml.cs">
+    <Compile Update="Controls\QuestionsControls\TiposQuestao\QuestaoType5Alternativas.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Controls\QuestionsControls\QuestaoDetails.xaml.cs">
@@ -106,7 +106,10 @@
     <Page Update="Controls\QuestionsControls\QuestionSelect.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Controls\QuestionsControls\QuestaoType5Alternativas.xaml">
+    <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoType5Alternativas.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\QuestionsControls\QuestaoDetails.xaml">
