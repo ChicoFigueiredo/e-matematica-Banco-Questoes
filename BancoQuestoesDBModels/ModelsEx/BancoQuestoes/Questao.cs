@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ChicoToolKit.Helpers;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -12,8 +14,10 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
     {
         Capitulo = -10,
         Seção = -9,
+        SubSeção = -8,
+        SubSubSeção = -7,
         Grupo_de_Questões = -1,
-        Discursiva = 1 ,
+        Discursiva = 1,
         Com_5_Alternativas = 2,
         Classifique_em_Verdadeiro_Falso = 3,
         Resolva_itens_relacionados = 4,
@@ -21,6 +25,14 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         Múltiplas_Questões_Certas = 6,
         Somatório_de_Itens_Certos = 7,
     }
+
+    public enum TiposNumeracao
+    {
+        Normal = 0,
+        Romana = 13,
+        Letras = 27,
+    }
+
 
     public partial class Questao
     {
@@ -76,6 +88,29 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
                     _resumo.AddRange(e.AllFilhos(true, false));
                 });
                 return _resumo;
+            }
+        }
+        [NotMapped]
+        public TiposNumeracao Tipo_Numeracao { get => (TiposNumeracao)this.Numeracao; set => this.Numeracao = (byte)value; }
+
+        [NotMapped]
+        public string Numeracao_Next
+        {
+            get
+            {
+                if (Tipo_Numeracao == TiposNumeracao.Normal)
+                {
+                    long val = 0;
+                    long.TryParse(this.Numeracao_Original, out val);
+                    return (++val).ToString();
+                }
+                else if (Tipo_Numeracao == TiposNumeracao.Romana)
+                {
+                    long val = RomanNumbers.RomanToInt(this.Numeracao_Original ?? "I");
+                    return RomanNumbers.IntToRoman(++val);
+                }
+                else
+                    return this.Numeracao_Original;
             }
         }
        

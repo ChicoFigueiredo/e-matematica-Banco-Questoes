@@ -1,4 +1,5 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+using BancoQuestoesWPFControls.Helpers;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -25,7 +26,20 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
     /// </summary>
     public partial class QuestionSelect : UserControl
     {
+        public class tpQuestoes
+        {
+            public string apelido;
+            public TiposQuestoes nextTipo;
+            public TiposNumeracao numeracao;
+        }
 
+        public static Dictionary<TiposQuestoes, tpQuestoes> nomeTipo = new()
+            {
+                { TiposQuestoes.Capitulo, new tpQuestoes { apelido = "Capítulo", nextTipo = TiposQuestoes.Seção, numeracao = TiposNumeracao.Romana } },
+                { TiposQuestoes.Seção, new tpQuestoes { apelido = "Seção", nextTipo = TiposQuestoes.SubSeção, numeracao = TiposNumeracao.Romana } },
+                { TiposQuestoes.SubSeção, new tpQuestoes { apelido = "SubSeção", nextTipo = TiposQuestoes.SubSubSeção, numeracao = TiposNumeracao.Romana } },
+                { TiposQuestoes.SubSubSeção, new tpQuestoes { apelido = "SubSubSeção", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } }
+            };
 
         //        public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; /*QuestaoDetailControl_Initialized(null, null);*/ } }
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
@@ -158,45 +172,69 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             q.idPublication = pub.idPublication;
 
             if (questaoSelecionada != null)
-            {                
+            {
                 if (eFilho)
                 {
                     q.IdQuestao_Pai = questaoSelecionada.IdQuestao;
                     q.Nivel = (byte)(questaoSelecionada.Nivel + 1);
-                    questaoSelecionada.Filhos.Add(q);
 
-                    if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Capitulo)
-                        q.Tipo_Questao = TiposQuestoes.Seção;
+                    if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
+                    {
+                        tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
+                        q.Tipo_Questao = questaoSelecionada.Filhos.Count == 0 ? nv.nextTipo : questaoSelecionada.Filhos?.Last().Tipo_Questao ?? nv.nextTipo;
+                        q.Tipo_Numeracao = questaoSelecionada.Filhos.Count == 0 ? nv.numeracao : questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? nv.numeracao;
+                        q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : nomeTipo[nv.nextTipo].apelido;
+                        string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        apel = apel.Replace(num, "").Trim();
+                        q.Apelido = $"{apel} {(questaoSelecionada.Filhos.Count == 0 ? num : q.Numeracao_Original)}";
+                    }
                     else
-                        q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas;
+                    {
+                        q.Tipo_Questao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Questao ?? TiposQuestoes.Com_5_Alternativas : questaoSelecionada.Tipo_Questao;
+                        q.Tipo_Numeracao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal : questaoSelecionada.Tipo_Numeracao;
+                        q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : "1";
+                        string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : "Seção ";
+                        string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        apel = apel.Replace(num, "").Trim();
+                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+                    }
+                    questaoSelecionada.Filhos?.Add(q);
                 }
                 else
                 {
                     q.IdQuestao_Pai = questaoSelecionada.IdQuestao_Pai;
                     q.Nivel = questaoSelecionada.Nivel;
-                    questaoSelecionada.Pai.Filhos.Add(q);
+                    Questao questaoPai = questaoSelecionada.Nivel == 0 ? pub.Questoes_Level_0.Last() : questaoSelecionada.Pai;
 
-                    if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Capitulo)
-                        q.Tipo_Questao = TiposQuestoes.Capitulo;
-                    else if (questaoSelecionada.Tipo_Questao == TiposQuestoes.Seção)
-                        q.Tipo_Questao = TiposQuestoes.Seção;
+                    if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
+                    {
+                        tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
+                        q.Tipo_Questao = questaoPai.Nivel == 0 ? questaoPai.Tipo_Questao : questaoPai.Filhos.Count == 0 ? nv.nextTipo : questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
+                        q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoPai.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
+                        q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
+                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : ( questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
+                        apel = apel.Replace(num, "").Trim();
+                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+                    }
                     else
-                        q.TipoQuestao = questaoSelecionada.TipoQuestao;
+                    {
+                        q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                        q.Tipo_Numeracao = questaoPai.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal;
+                        q.Numeracao_Original = questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido;
+                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : "";
+                        apel = apel.Replace(num, "").Trim();
+                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+                    }
+                    questaoSelecionada.Pai?.Filhos.Add(q);
                 }
 
             }
             else
-            {
                 q.Tipo_Questao = TiposQuestoes.Com_5_Alternativas;
-            }
 
-            questaoSelecionada.IsExpanded = true;
-            questaoSelecionada.IsSelected = false;
-            q.IsExpanded = true;
-            q.IsSelected = true;
-
-            //EntityEntry<Questao> eq = db.Questao.Add(q);
-            pub.Questao.Add(q);
 
             if (q.Nivel == 0)
             {
@@ -204,12 +242,19 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                 pub.Questoes_Level_0.Add(q);
                 treeQuestions.ItemsSource = pub.Questoes_Level_0;
             }
+
             db.SaveChangesAsync().GetAwaiter().GetResult();
+
+            questaoSelecionada.IsExpanded = true;
+            q.IsExpanded = true;
 
             treeQuestions.Items.Refresh();
             treeQuestions.UpdateLayout();
 
-            QuestaoSelecionada.DataContext = q;
+            var tvi = treeQuestions.ItemContainerGenerator.ContainerFromItemRecursive(q) as TreeViewItem;
+            if (tvi != null)
+                tvi.IsSelected = true;
+
         }
 
 
@@ -231,12 +276,11 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                     posicao = l.IndexOf(questaoSelecionada);
                     eapASerSelecionada = l[posicao == l.Count -1 ? l.Count - 2 : posicao+1];
                 }
-                eapASerSelecionada.IsSelected = true;
             }
             else
             {
                 posicao = treeQuestions.Items.IndexOf(questaoSelecionada);
-
+                eapASerSelecionada = treeQuestions.Items[posicao == treeQuestions.Items.Count - 1 ? treeQuestions.Items.Count - 2 : posicao + 1] as Questao;
             }
 
 
@@ -244,12 +288,6 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                 questaoSelecionada.AllFilhos().ForEach(e => db.Questao.Remove(e));
             else
                 questaoSelecionada.Filhos.ToList<Questao>().ForEach(e => e.IdQuestao_Pai = eapPai.IdQuestao);
-
-            //if (eapPai != null)
-            //{
-            //    eapPai.IsExpanded = true;
-            //    eapPai.IsSelected = true;
-            //}
 
             if (questaoSelecionada.Nivel == 0)
             {
@@ -261,14 +299,11 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             db.SaveChangesAsync().GetAwaiter().GetResult();
 
             treeQuestions.Items.Refresh();
-            //if (posicao>0 && posicao > treeQuestions.Items.Count)
-            //    (treeQuestions.Items[treeQuestions.Items.Count - 1] as Questao).IsSelected = true;
-            //else
-            //    (treeQuestions.Items[posicao] as Questao).IsSelected = true; 
-
             treeQuestions.UpdateLayout();
 
-            QuestaoSelecionada.DataContext = eapPai;
+            var tvi = treeQuestions.ItemContainerGenerator.ContainerFromItemRecursive(eapASerSelecionada) as TreeViewItem;
+            if (tvi != null)
+                tvi.IsSelected = true;
 
         }
 

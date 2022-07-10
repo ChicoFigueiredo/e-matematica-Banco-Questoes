@@ -87,11 +87,14 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                                 db.Questao_Itens.Add(qi);
                                 db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
                             }
-                            char marq = 'e';
+                            char marq = 'a';
+                            short ordem = 1;
                             foreach (Questao_Itens qi in questaoSel.Questao_Itens)
                             {
                                 qi.Marcacao = marq.ToString();
-                                marq--;
+                                qi.Ordem = ordem;
+                                marq++;
+                                ordem++;
                             }
                         }
                     }
@@ -100,6 +103,12 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                     ScrolData.UpdateLayout();
                     break;
 
+                case TiposQuestoes.Grupo_de_Questões:
+                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    ScrolData.Content = new QuestaoTypeGrupos(questaoSel);
+                    ScrolData.UpdateLayout();
+                    break;
 
                 case TiposQuestoes.Discursiva:
                 case TiposQuestoes.Capitulo:

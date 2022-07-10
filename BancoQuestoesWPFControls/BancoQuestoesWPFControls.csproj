@@ -21,6 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -62,6 +65,10 @@
     </Page>
     <Page Update="Assets\Styles\datagrid.xaml">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
+    <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml">
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>

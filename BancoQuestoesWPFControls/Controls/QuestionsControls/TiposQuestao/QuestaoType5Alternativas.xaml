@@ -43,6 +43,7 @@
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
+                            
                             <edt:TextEditorEx 
                                 Grid.Row="0" Grid.Column="1" 
                                 xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
@@ -58,10 +59,6 @@
                                 VerticalScrollBarVisibility="Disabled"
                                 Loaded="EditItemQuestion_Loaded"
                             />
-                            <!--<TextBox 
-                                Grid.Row="0" Grid.Column="1" 
-                                Text="{Binding latexItem, Mode=TwoWay}"
-                                />-->
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
