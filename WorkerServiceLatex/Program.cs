@@ -1,21 +1,15 @@
 using LatexRender5.Queue;
+using System.Threading.Channels;
 using WorkerServiceLatex;
 
 IHost host = Host.CreateDefaultBuilder(args)
     .ConfigureServices((context, services) => {
         services.AddHostedService<Worker>();
-        services.AddSingleton<MonitorLoop>();
-        services.AddHostedService<QueuedHostedService>();
-        services.AddSingleton<IBackgroundTaskQueue>(_ =>
+        services.AddSingleton<Channel<LatexJob>>(_ =>
         {
-            if (!int.TryParse(context.Configuration["QueueCapacity"], out var queueCapacity))
-            {
-                queueCapacity = 100;
-            }
-
-            return new DefaultBackgroundTaskQueue(queueCapacity);
+            return Channel.CreateUnbounded<LatexJob>();
         });
-
+        services.AddSingleton<MonitorLoop>();
     }).Build();
 
 
@@ -23,6 +17,6 @@ MonitorLoop monitorLoop = host.Services.GetRequiredService<MonitorLoop>()!;
 monitorLoop.StartMonitorLoop();
 
 
-host.RunAsync();
+await host.RunAsync();
 
 while (true) { }
