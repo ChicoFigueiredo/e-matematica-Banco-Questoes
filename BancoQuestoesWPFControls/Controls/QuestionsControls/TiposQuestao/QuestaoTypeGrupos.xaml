@@ -24,7 +24,7 @@
                             FontFamily="Consolas"
                             TextSource="{Binding latexQuestao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             FontSize="09pt"
-                            MinHeight="90"
+                            MinHeight="20"
                             MaxHeight="1000"
                             Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                             UseContainerPanelContainer="True"
@@ -55,7 +55,7 @@
                                 FontFamily="Consolas" 
                                 TextSource="{Binding latexItem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 FontSize="9pt"
-                                MinHeight="30"
+                                MinHeight="20"
                                 MaxHeight="1000" Margin="0,3,0,3"
                                 UseContainerPanelContainer="True"
                                 WordWrap="True"
@@ -66,6 +66,7 @@
                                 x:Name="btnDeleteItem"
                                 Grid.Row="0" Grid.Column="2" 
                                 Margin="0" Padding="7"
+                                MinHeight="20"
                                 Style="{StaticResource MaterialDesignFlatSecondaryDarkButton}"
                                 ToolTip="MaterialDesignFlatButton"
                                 Content="{materialDesign:PackIcon Trash}"
@@ -95,7 +96,6 @@
             <Separator Margin="0,20,0,0"/>
             <Separator/>
             <TextBlock>Correção/Comentário:</TextBlock>
-            <TextBox Text="{Binding latexResposta, Mode=TwoWay}"/>
             <Grid>
             <edt:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
@@ -104,10 +104,10 @@
                         FontFamily="Consolas" 
                         TextSource="{Binding latexResposta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         FontSize="09pt"
-                        MinHeight="90"
+                        MinHeight="20"
                         MaxHeight="1000"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                        UseContainerPanelContainer="True"
+                        UseContainerPanelContainer="False"
                         WordWrap="True"
                         VerticalScrollBarVisibility="Disabled"
                     />
@@ -135,7 +135,7 @@
                                 FontFamily="Consolas" 
                                 TextSource="{Binding latexResposta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 FontSize="9pt"
-                                MinHeight="30"
+                                MinHeight="20"
                                 MaxHeight="1000" Margin="0,3,0,3"
                                 UseContainerPanelContainer="True"
                                 WordWrap="True"

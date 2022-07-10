@@ -338,5 +338,13 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                     RemoverItem(questaoSelecionada, true);
             }
         }
+
+        private void QuestionSelectControl_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.S && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                btnSalve_Click(sender, e);
+            }
+        }
     }
 }

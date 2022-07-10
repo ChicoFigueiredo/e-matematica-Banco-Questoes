@@ -107,7 +107,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
         {
             Questao questao = DataContext as Questao;
             Questao_Itens it = new() { IdQuestao = questao.IdQuestao };
-            string marcacao = (questao.Questao_Itens?.Last().Marcacao ?? "a").Trim();
+            string marcacao = (questao.Questao_Itens?.Count == 0 ? "`" : questao.Questao_Itens?.Last()?.Marcacao ?? "`").Trim();
             char marcacao_char = marcacao.ToCharArray(0, 1)[0];
             it.Marcacao = (++marcacao_char).ToString();
             questao.Questao_Itens.Add(it);

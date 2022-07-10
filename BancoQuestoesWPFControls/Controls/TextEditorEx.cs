@@ -185,8 +185,8 @@ namespace BancoQuestoesWPFControls.Controls
             FrameworkElement cc = c;
             while(cc != null)
             {
-                if (cc.Parent is Panel)
-                    return (cc.Parent as Panel);
+                if (cc.Parent is Grid)
+                    return (cc.Parent as Grid);
                 cc = cc.Parent as FrameworkElement;
             }
             return c as Panel ;
