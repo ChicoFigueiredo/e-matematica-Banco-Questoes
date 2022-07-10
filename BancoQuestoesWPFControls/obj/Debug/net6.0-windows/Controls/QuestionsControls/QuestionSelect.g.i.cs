@@ -203,8 +203,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/questionscontrols/questionselect.xam" +
-                    "l", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/questionscontrols/questions" +
+                    "elect.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\QuestionsControls\QuestionSelect.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
