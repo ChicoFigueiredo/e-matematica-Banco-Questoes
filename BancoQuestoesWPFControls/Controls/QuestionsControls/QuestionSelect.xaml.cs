@@ -1,13 +1,16 @@
 ﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
 using BancoQuestoesWPFControls.Helpers;
+using LatexRender5.Queue;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -41,9 +44,10 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                 { TiposQuestoes.SubSubSeção, new tpQuestoes { apelido = "SubSubSeção", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } }
             };
 
-        //        public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; /*QuestaoDetailControl_Initialized(null, null);*/ } }
+        
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
-
+        public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
+        FileSystemWatcher watcher = new FileSystemWatcher();
 
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
         {
@@ -53,6 +57,27 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         public QuestionSelect()
         {
             InitializeComponent();
+            watcher.NotifyFilter = NotifyFilters.Attributes
+                                 | NotifyFilters.CreationTime
+                                 | NotifyFilters.DirectoryName
+                                 | NotifyFilters.FileName
+                                 | NotifyFilters.LastAccess
+                                 | NotifyFilters.LastWrite
+                                 | NotifyFilters.Security
+                                 | NotifyFilters.Size;
+
+            watcher.Changed += OnWatchFile;
+            watcher.Created += OnWatchFile;
+            
+        }
+
+        private static void OnWatchFile(object sender, FileSystemEventArgs e)
+        {
+            if (e.ChangeType != WatcherChangeTypes.Changed)
+            {
+                return;
+            }
+            Console.WriteLine($"Changed: {e.FullPath}");
         }
 
         private void SearchBox_KeyDown(object sender, KeyEventArgs e)
@@ -133,9 +158,14 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             //throw new NotImplementedException();
         }
 
-        private void btnSalve_Click(object sender, RoutedEventArgs e)
+        private async void btnSalve_Click(object sender, RoutedEventArgs e)
         {
-            db.SaveChangesAsync().GetAwaiter().GetResult();    
+            Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
+
+            db.SaveChangesAsync().GetAwaiter().GetResult();
+
+            LatexJob lj = new() { Questao_a_Renderizar = questaoSelecionada };
+            await _channelQueue.Writer.WriteAsync(lj);
         }
 
         private void btnPrevious_Click(object sender, RoutedEventArgs e)

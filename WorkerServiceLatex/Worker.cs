@@ -35,7 +35,7 @@ namespace WorkerServiceLatex
         {
             _stoppingToken = stoppingToken;
 
-            const int parallel = 10;
+            const int parallel = 30;
             var tasks = new Task[parallel];
             
             for (int i = 0; i < parallel; i++)

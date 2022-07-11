@@ -81,3 +81,6 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\ref\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.baml
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\latex-includes.tex
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.pdb

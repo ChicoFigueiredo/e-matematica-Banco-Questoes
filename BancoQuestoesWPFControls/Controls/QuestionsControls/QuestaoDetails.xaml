@@ -104,6 +104,14 @@
                     />
                 -->
             </ScrollViewer>
+            <ScrollViewer Grid.Column="2" Grid.Row="0" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch" x:Name="ScrolImage"
+                Height="{Binding Path=ActualHeight, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UIElement}}">
+                <Image 
+                    x:Name="QuestionPNGPreview"
+                    Width="{Binding Path=ActualWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UIElement}}" 
+                    VerticalAlignment="Top"
+                    />
+            </ScrollViewer>
         </Grid>
     </Grid>
 </UserControl>

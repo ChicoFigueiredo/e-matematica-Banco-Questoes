@@ -5,8 +5,11 @@ using BancoQuestoesDBModels.Models.Calibre;
 using BancoQuestoesWPF.Properties;
 using BancoQuestoesWPF.Windows;
 using BancoQuestoesWPFControls;
+using Chico.Latex;
+using LatexRender5.Queue;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -14,6 +17,7 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Markup;
@@ -29,11 +33,17 @@ namespace BancoQuestoesWPF
         public App()
         {
             ServiceCollection services = new ServiceCollection();
-            ConfigureServices(services);
-            GlobalVariables.serviceProvider = services.BuildServiceProvider();
+            IHost host = ConfigureServices(services);
+
+            GlobalVariables.serviceProvider = (ServiceProvider)host.Services; //services.BuildServiceProvider();
+
+            MonitorLoop monitorLoop = host.Services.GetRequiredService<MonitorLoop>()!;
+            monitorLoop.StartMonitorLoop();
+
+            host.RunAsync();
         }
 
-        private void ConfigureServices(ServiceCollection services)
+        private IHost ConfigureServices(ServiceCollection services)
         {
 
             DBModels.InitializeConnections(
@@ -45,12 +55,19 @@ namespace BancoQuestoesWPF
                 PathRoot       : Settings.Default.PastaPadraoQuestoes
             );
 
-            _ = services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
-            _ = services.AddDbContext<dbBancoQuestoesAdmin>(options => { options.UseSqlServer(DBModels.connQuestionsAdmin); });
-            _ = services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
-            
-            services.AddSingleton<MainWindow>();
+            IHost host = Host.CreateDefaultBuilder(null)
+                .ConfigureServices((context, services) => {
+                    services.AddHostedService<Worker>();
+                    services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());
+                    services.AddSingleton<MonitorLoop>();
+                    services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
+                    services.AddDbContext<dbBancoQuestoesAdmin>(options => { options.UseSqlServer(DBModels.connQuestionsAdmin); });
+                    services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
+                    //services.AddSingleton<LatexRender>();
+                    services.AddSingleton<MainWindow>();
+                }).Build();
 
+            return host;
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

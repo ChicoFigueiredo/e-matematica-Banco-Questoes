@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -60,13 +61,26 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         private void QuestaoDetailControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (DataContext is Questao)
+            {
                 ChangeQuestionTypeContent();
+                Questao q = DataContext as Questao;
+                ChangeQuestionTypeContent();
+                if (File.Exists(q.PreviewPNGPath))
+                {
+                    QuestionPNGPreview.Source = new BitmapImage(new Uri(q.PreviewPNGPath));
+                }
+                else
+                    QuestionPNGPreview.Source = null;
+            }
         }
 
         private void selTipoQuestao_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is Questao)
-                ChangeQuestionTypeContent();
+            {
+                
+
+            }
         }
 
         public void ChangeQuestionTypeContent()

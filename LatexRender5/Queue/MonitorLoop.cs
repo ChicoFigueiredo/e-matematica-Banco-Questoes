@@ -5,24 +5,26 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 
 namespace LatexRender5.Queue
 {
     public class MonitorLoop
     {
-        private readonly IBackgroundTaskQueue _taskQueue;
         private readonly ILogger<MonitorLoop> _logger;
         private readonly CancellationToken _cancellationToken;
+        private readonly Channel<LatexJob> _queue;
 
         public MonitorLoop(
-            IBackgroundTaskQueue taskQueue,
             ILogger<MonitorLoop> logger,
-            IHostApplicationLifetime applicationLifetime)
+            IHostApplicationLifetime applicationLifetime,
+            Channel<LatexJob> queue
+            )
         {
-            _taskQueue = taskQueue;
             _logger = logger;
             _cancellationToken = applicationLifetime.ApplicationStopping;
+            _queue = queue;
         }
 
         public void StartMonitorLoop()
@@ -41,44 +43,21 @@ namespace LatexRender5.Queue
                 if (keyStroke.Key == ConsoleKey.W)
                 {
                     // Enqueue a background work item
-                    await _taskQueue.QueueBackgroundWorkItemAsync(BuildWorkItemAsync);
+                    for (int i = 0; i < 50; i++)
+                    {
+                        _logger.LogInformation($"queue.");
+                        try
+                        {
+                            await _queue.Writer.WriteAsync(new LatexJob());
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.LogInformation($"   Erro == {ex.Message}");
+                        }
+                    }
                 }
             }
         }
 
-        private async ValueTask BuildWorkItemAsync(CancellationToken token)
-        {
-            // Simulate three 5-second tasks to complete
-            // for each enqueued work item
-
-            int delayLoop = 0;
-            var guid = Guid.NewGuid();
-
-            _logger.LogInformation("Queued work item {Guid} is starting.", guid);
-
-            while (!token.IsCancellationRequested && delayLoop < 3)
-            {
-                try
-                {
-                    await Task.Delay(TimeSpan.FromSeconds(5), token);
-                }
-                catch (OperationCanceledException)
-                {
-                    // Prevent throwing if the Delay is cancelled
-                }
-
-                ++delayLoop;
-
-                _logger.LogInformation("Queued work item {Guid} is running. {DelayLoop}/3", guid, delayLoop);
-            }
-
-            string format = delayLoop switch
-            {
-                3 => "Queued Background Task {Guid} is complete.",
-                _ => "Queued Background Task {Guid} was cancelled."
-            };
-
-            _logger.LogInformation(format, guid);
-        }
     }
 }

@@ -47,9 +47,11 @@ namespace BancoQuestoesDBModels.Models.BancoQuestoes
         [NotMapped]
         public ObservableCollection<Questao_Itens> Itens => new ObservableCollection<Questao_Itens>(this.Questao_Itens);
 
-
         [NotMapped]
         public ObservableCollection<Questao> FilhosWatch => new ObservableCollection<Questao>(this.InverseIdQuestao_PaiNavigation);
+
+        [NotMapped]
+        public string PreviewPNGPath { get => System.IO.Path.Combine(this.idPublicationNavigation.FolderPath, $"idQuestion{this.IdQuestao}","preview.png"); }
 
         private int _Quantidade_Itens = 0;
         [NotMapped]
