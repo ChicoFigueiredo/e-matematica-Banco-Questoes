@@ -3,8 +3,6 @@ using BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,66 +20,94 @@ using System.Windows.Shapes;
 namespace BancoQuestoesWPFControls.Controls.QuestionsControls
 {
     /// <summary>
-    /// Interação lógica para QuestionsMainWindow.xam
+    /// Interação lógica para QuestaoDetails.xam
     /// </summary>
     public partial class QuestaoDetails : UserControl
     {
-
-        //public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; QuestaoDetailControl_Initialized(null, null); } }
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
-
-        public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
-        {
-            if (db != null)
-                Loading_Selects_Options();
-        }
+        FileSystemWatcher watcher = new FileSystemWatcher();
 
         public QuestaoDetails()
         {
             InitializeComponent();
-            QuestaoDetailControl_Initialized(null,null);
-            //this.DataContext = (this.Parent as UserControl).DataContext;
+            Loading_Selects_Options();
+            
+            watcher.NotifyFilter = NotifyFilters.Attributes
+                                     | NotifyFilters.CreationTime
+                                     | NotifyFilters.DirectoryName
+                                     | NotifyFilters.FileName
+                                     | NotifyFilters.LastAccess
+                                     | NotifyFilters.LastWrite
+                                     | NotifyFilters.Security
+                                     | NotifyFilters.Size;
+
+            watcher.Changed += OnWatchFile;
+            watcher.Created += OnWatchFile;
         }
 
-        private void Loading_Selects_Options()
+
+        private void OnWatchFile(object sender, FileSystemEventArgs e)
         {
-            selTipoQuestao.ItemsSource = db?.Questao_Tipo.ToList<Questao_Tipo>();
-            selTipoQuestao.SelectedValuePath = "TipoQuestao";
-            selTipoQuestao.DisplayMemberPath = "Apelido_TipoQuestao";
-
-            selDificuldade.ItemsSource = db?.Questao_Dificuldade.ToList<Questao_Dificuldade>();
-            selDificuldade.SelectedValuePath = "Dificuldade";
-            selDificuldade.DisplayMemberPath = "Apelido_Dificuldade";
-
-            selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
-            selNumeracao.SelectedValuePath = "Numeracao";
-            selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
+            if (e.ChangeType == WatcherChangeTypes.Changed)
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    Questao q = DataContext as Questao;
+                    if (e.FullPath.Replace('/','\\').ToUpper() == q.PreviewPNGPath.Replace('/', '\\').ToUpper())
+                    {
+                        if (File.Exists(q.PreviewPNGPath))
+                        { 
+                            QuestionPNGPreview.Source = GetFromFile(q.PreviewPNGPath);
+                            QuestionPNGPreview.UpdateLayout();
+                        }
+                    }
+                });
+            }
+            Console.WriteLine($"Changed: {e.FullPath}");
         }
 
-        private void QuestaoDetailControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+
+        private BitmapImage GetFromFile(string fileName)
+        {
+            try
+            {
+                BitmapImage bitmap = new BitmapImage();
+                var stream = File.OpenRead(fileName);
+
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.StreamSource = stream;
+                bitmap.EndInit();
+                stream.Close();
+                stream.Dispose();
+                return bitmap;
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            return null;
+        }
+
+    private void QuestaoDetailControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (DataContext is Questao)
             {
-                ChangeQuestionTypeContent();
                 Questao q = DataContext as Questao;
                 ChangeQuestionTypeContent();
                 if (File.Exists(q.PreviewPNGPath))
                 {
-                    QuestionPNGPreview.Source = new BitmapImage(new Uri(q.PreviewPNGPath));
+                    watcher.Path = System.IO.Path.GetDirectoryName(q.PreviewPNGPath);
+                    watcher.Filter = "*.png";
+                    watcher.IncludeSubdirectories = true;
+                    watcher.EnableRaisingEvents = true;
+                    QuestionPNGPreview.Source = GetFromFile(q.PreviewPNGPath);
                 }
                 else
                     QuestionPNGPreview.Source = null;
             }
         }
 
-        private void selTipoQuestao_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (DataContext is Questao)
-            {
-                
-
-            }
-        }
 
         public void ChangeQuestionTypeContent()
         {
@@ -137,6 +163,28 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
                     ScrolData.UpdateLayout();
                     break;
             }
+        }
+
+        private void selTipoQuestao_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is Questao)
+                ChangeQuestionTypeContent();
+        }
+
+
+        private void Loading_Selects_Options()
+        {
+            selTipoQuestao.ItemsSource = db?.Questao_Tipo.ToList<Questao_Tipo>();
+            selTipoQuestao.SelectedValuePath = "TipoQuestao";
+            selTipoQuestao.DisplayMemberPath = "Apelido_TipoQuestao";
+
+            selDificuldade.ItemsSource = db?.Questao_Dificuldade.ToList<Questao_Dificuldade>();
+            selDificuldade.SelectedValuePath = "Dificuldade";
+            selDificuldade.DisplayMemberPath = "Apelido_Dificuldade";
+
+            selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
+            selNumeracao.SelectedValuePath = "Numeracao";
+            selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
         }
     }
 }

@@ -87,7 +87,14 @@ namespace Chico.Latex
                 Directory.CreateDirectory(questionPath);
 
             string questionPreview = Path.Combine(questionPath, $"preview.png");
-            File.Move($"{__PNGFileRendered}.png", questionPreview,true);
+            try
+            {
+                File.Move($"{__PNGFileRendered}.png", questionPreview,true);
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
         }
 
         private void __generateTempFolder()

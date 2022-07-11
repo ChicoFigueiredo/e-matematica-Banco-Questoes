@@ -5,6 +5,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\x86\tesseract41.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\x64\leptonica-1.80.0.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\x64\tesseract41.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\latex-includes.tex
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\Assets\tessdata\eng.traineddata
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\Assets\tessdata\pdf.ttf
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\Assets\tessdata\por.traineddata
@@ -17,8 +18,10 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesWPFControls.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesDBModels.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\ChicoToolKit.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\BancoQuestoesDBModels.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\ChicoToolKit.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Assets\Styles\combobox.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Assets\Styles\datagrid-azul.baml
@@ -39,6 +42,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestionSelect.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoType5Alternativas.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.g.cs
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TagInput.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TextBoxTimered.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TokenizingControlEx.g.cs
@@ -63,6 +67,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestionSelect.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoType5Alternativas.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.baml
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TagInput.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TextBoxTimered.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TokenizingControlEx.baml
@@ -79,8 +84,5 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\refint\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\ref\BancoQuestoesWPFControls.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.g.cs
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.baml
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\latex-includes.tex
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\LatexRender5.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestaoDetails2.g.cs
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestaoDetails2.baml

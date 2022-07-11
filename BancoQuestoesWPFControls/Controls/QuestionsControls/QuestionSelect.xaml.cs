@@ -47,38 +47,16 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
-        FileSystemWatcher watcher = new FileSystemWatcher();
 
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
         {
-            QuestaoSelecionada.db = db;
         }
 
         public QuestionSelect()
         {
             InitializeComponent();
-            watcher.NotifyFilter = NotifyFilters.Attributes
-                                 | NotifyFilters.CreationTime
-                                 | NotifyFilters.DirectoryName
-                                 | NotifyFilters.FileName
-                                 | NotifyFilters.LastAccess
-                                 | NotifyFilters.LastWrite
-                                 | NotifyFilters.Security
-                                 | NotifyFilters.Size;
-
-            watcher.Changed += OnWatchFile;
-            watcher.Created += OnWatchFile;
-            
         }
 
-        private static void OnWatchFile(object sender, FileSystemEventArgs e)
-        {
-            if (e.ChangeType != WatcherChangeTypes.Changed)
-            {
-                return;
-            }
-            Console.WriteLine($"Changed: {e.FullPath}");
-        }
 
         private void SearchBox_KeyDown(object sender, KeyEventArgs e)
         {
@@ -165,6 +143,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             db.SaveChangesAsync().GetAwaiter().GetResult();
 
             LatexJob lj = new() { Questao_a_Renderizar = questaoSelecionada };
+            lj.largura = 80;
             await _channelQueue.Writer.WriteAsync(lj);
         }
 
