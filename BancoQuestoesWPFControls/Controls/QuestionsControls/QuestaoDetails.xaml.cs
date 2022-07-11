@@ -32,7 +32,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             InitializeComponent();
             Loading_Selects_Options();
             
-            watcher.NotifyFilter = NotifyFilters.Attributes
+            watcher.NotifyFilter =     NotifyFilters.Attributes
                                      | NotifyFilters.CreationTime
                                      | NotifyFilters.DirectoryName
                                      | NotifyFilters.FileName
