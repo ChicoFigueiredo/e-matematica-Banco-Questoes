@@ -77,8 +77,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/questionscontrols/tiposquestao/quest" +
-                    "aotypediscursiva.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/questionscontrols/tiposques" +
+                    "tao/questaotypediscursiva.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\..\Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

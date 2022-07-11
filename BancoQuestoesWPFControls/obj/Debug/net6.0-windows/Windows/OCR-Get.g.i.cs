@@ -162,7 +162,7 @@ namespace BancoQuestoesWPFControls.Windows {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/windows/ocr-get.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/windows/ocr-get.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Windows\OCR-Get.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
