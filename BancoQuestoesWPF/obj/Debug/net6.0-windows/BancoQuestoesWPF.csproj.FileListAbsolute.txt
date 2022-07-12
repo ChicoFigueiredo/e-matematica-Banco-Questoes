@@ -153,3 +153,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\ref\BancoQuestoesWPF.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\KnowChico.OCR.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\KnowChico.OCR.pdb

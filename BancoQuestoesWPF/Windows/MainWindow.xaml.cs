@@ -3,7 +3,6 @@ using BancoQuestoesDBModels.Classes;
 using BancoQuestoesDBModels.Models.BancoQuestoes;
 using BancoQuestoesDBModels.Models.Calibre;
 using BancoQuestoesWPFControls.Controls.CalibreBooksControls;
-using BancoQuestoesWPFControls.Windows;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +12,9 @@ using System.Windows.Controls.Ribbon;
 using System.Windows.Input;
 using BancoQuestoesWPFControls;
 using Microsoft.Extensions.DependencyInjection;
+using KnowChico.Screenshot;
+using KnowChico.OCR.Windows;
+using KnowChico.OCR.Classes;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -64,6 +66,10 @@ namespace BancoQuestoesWPF.Windows
             OCR_Get ocr = new OCR_Get();
             MessageBox.Show(ocr.GetOCRString());
         }
+        private void EA_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(GetTextFromCapture.GetText());
+        }
 
         private void RibbonWin_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -114,5 +120,6 @@ namespace BancoQuestoesWPF.Windows
             db.SaveChangesAsync().GetAwaiter().GetResult();
             Tab0.AddNewPublication(pub);
         }
+
     }
 }

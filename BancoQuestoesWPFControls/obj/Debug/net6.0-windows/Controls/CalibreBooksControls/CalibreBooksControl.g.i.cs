@@ -91,8 +91,8 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/calibrebookscontrols/calibr" +
-                    "ebookscontrol.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/calibrebookscontrols/calibrebookscon" +
+                    "trol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\CalibreBooksControls\CalibreBooksControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

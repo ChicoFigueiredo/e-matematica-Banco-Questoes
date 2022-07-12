@@ -139,6 +139,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
         private async void btnSalve_Click(object sender, RoutedEventArgs e)
         {
             Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
+            questaoSelecionada.idPublicationNavigation.LastModified = DateTime.Now;
 
             db.SaveChangesAsync().GetAwaiter().GetResult();
 

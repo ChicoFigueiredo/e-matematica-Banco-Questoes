@@ -85,10 +85,11 @@
                     </Style>
                 </DataGrid.ColumnHeaderStyle>
                 <DataGrid.Columns>
-                    <DataGridTextColumn  Header="ID"      Binding="{Binding idPublication      , Mode=OneWay}" Width="Auto" MinWidth="40"/>
-                    <DataGridTextColumn  Header="Título"  Binding="{Binding PublicationName    , Mode=OneWay}" Width="Auto" />
-                    <DataGridTextColumn  Header="Autores" Binding="{Binding AuthorTextList     , Mode=OneWay}" Width="Auto" />
-                    <DataGridTextColumn  Header="Tags"    Binding="{Binding TagsTextList       , Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="ID"          Binding="{Binding idPublication   , Mode=OneWay}" Width="Auto" MinWidth="40"/>
+                    <DataGridTextColumn  Header="Título"      Binding="{Binding PublicationName , Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="Alterado em" Binding="{Binding LastModified    , Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="Autores"     Binding="{Binding AuthorTextList  , Mode=OneWay}" Width="Auto" />
+                    <DataGridTextColumn  Header="Tags"        Binding="{Binding TagsTextList    , Mode=OneWay}" Width="Auto" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>

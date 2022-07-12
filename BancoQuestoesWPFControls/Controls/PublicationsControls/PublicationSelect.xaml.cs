@@ -36,6 +36,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                                    .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
                                    .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
                                    .Include(p => p.PublicationFormats).ThenInclude(pf => pf.FormatNavigation)
+                                   .OrderByDescending(o => o.LastModified)
                                    .ToList<Publication>()
                                    /*                                    
                                         .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)

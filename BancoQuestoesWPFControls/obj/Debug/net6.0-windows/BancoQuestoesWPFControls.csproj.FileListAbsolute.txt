@@ -47,7 +47,6 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TextBoxTimered.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TokenizingControlEx.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TrueFalseControl\TrueFalseRadioControl.g.cs
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Windows\OCR-Get.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\GeneratedInternalTypeHelper.g.cs
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls_MarkupCompile.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls_MarkupCompile.lref
@@ -73,7 +72,6 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TokenizingControlEx.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\TrueFalseControl\TrueFalseRadioControl.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\RecursosPadroes.baml
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Windows\OCR-Get.baml
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.g.resources
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.GeneratedMSBuildEditorConfig.editorconfig
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.AssemblyInfoInputs.cache
@@ -84,5 +82,7 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\refint\BancoQuestoesWPFControls.dll
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\BancoQuestoesWPFControls.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\ref\BancoQuestoesWPFControls.dll
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestaoDetails2.g.cs
-T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\obj\Debug\net6.0-windows\Controls\QuestionsControls\QuestaoDetails2.baml
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\KnowChico.OCR.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\KnowChico.OCR.pdb
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPFControls\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb

@@ -86,7 +86,7 @@
                         <RibbonMenuItem ImageSource="/assets/images/paste.png" Header="Paste Special..." KeyTip="S"/>
                     </RibbonMenuButton>
                     <RibbonButton SmallImageSource="/assets/images/save.png" Label="Save" KeyTip="X" Click="RibbonButton_Click" />
-                    <RibbonButton SmallImageSource="/assets/images/add.png" Label="Add" KeyTip="C" />
+                    <RibbonButton SmallImageSource="/assets/images/add.png" Label="Add" KeyTip="C" x:Name="EA" Click="EA_Click" />
 
                 </RibbonGroup>
 

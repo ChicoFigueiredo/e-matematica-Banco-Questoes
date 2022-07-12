@@ -83,8 +83,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/calibrecontrols/calibrecont" +
-                    "rol.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/calibrecontrols/calibrecontrol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\CalibreControls\CalibreControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

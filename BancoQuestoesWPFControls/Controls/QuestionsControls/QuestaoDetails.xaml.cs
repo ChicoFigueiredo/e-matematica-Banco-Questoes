@@ -48,7 +48,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
 
         private void OnWatchFile(object sender, FileSystemEventArgs e)
         {
-            if (e.ChangeType == WatcherChangeTypes.Changed)
+            if (e.ChangeType == WatcherChangeTypes.Changed || e.ChangeType == WatcherChangeTypes.Created)
             {
                 Dispatcher.Invoke(() =>
                 {

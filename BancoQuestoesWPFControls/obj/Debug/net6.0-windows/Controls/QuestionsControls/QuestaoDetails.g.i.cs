@@ -107,8 +107,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/questionscontrols/questaode" +
-                    "tails.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/questionscontrols/questaodetails.xam" +
+                    "l", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\QuestionsControls\QuestaoDetails.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

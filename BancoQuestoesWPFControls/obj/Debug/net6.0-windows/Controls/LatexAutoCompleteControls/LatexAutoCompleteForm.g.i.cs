@@ -120,8 +120,8 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/latexautocompletecontrols/l" +
-                    "atexautocompleteform.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/latexautocompletecontrols/latexautoc" +
+                    "ompleteform.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\LatexAutoCompleteControls\LatexAutoCompleteForm.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

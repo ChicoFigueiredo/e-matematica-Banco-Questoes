@@ -61,6 +61,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BancoQuestoesWPFControls\BancoQuestoesWPFControls.csproj" />
+    <ProjectReference Include="..\KnowChico.OCR\KnowChico.OCR.csproj" />
+    <ProjectReference Include="..\KnowChico.ScreenShot\KnowChico.ScreenShot.csproj" />
     <ProjectReference Include="..\LatexRender5\LatexRender5.csproj" />
   </ItemGroup>
 

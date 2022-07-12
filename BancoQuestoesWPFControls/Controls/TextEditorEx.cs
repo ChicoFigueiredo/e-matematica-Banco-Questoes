@@ -25,7 +25,8 @@ using BancoQuestoesDBModels.Classes;
 using ChicoToolKit.Helpers;
 using System.Windows.Media.Imaging;
 using System.Diagnostics;
-using BancoQuestoesWPFControls.Windows;
+using KnowChico.OCR.Windows;
+using KnowChico.OCR.Classes;
 
 namespace BancoQuestoesWPFControls.Controls
 {
@@ -349,6 +350,17 @@ namespace BancoQuestoesWPFControls.Controls
                 {
                     OCR_Get ocr = new OCR_Get();
                     string textOCR = ocr.GetOCRString();
+                    if ((textOCR??"").Trim() != "")
+                    {
+                        TextArea ta = (TextArea)sender;
+                        ta.Selection.ReplaceSelectionWithText(textOCR);
+                    }
+                }
+                //else if (e.Key == Key.PrintScreen && ((Keyboard.Modifiers & ModifierKeys.Windows) == ModifierKeys.Windows))
+                else if (e.Key == Key.F12)
+                {
+                    e.Handled = true;
+                    string textOCR = GetTextFromCapture.GetText();
                     if ((textOCR??"").Trim() != "")
                     {
                         TextArea ta = (TextArea)sender;

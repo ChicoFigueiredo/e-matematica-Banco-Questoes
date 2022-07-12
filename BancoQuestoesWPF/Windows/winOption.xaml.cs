@@ -1,7 +1,7 @@
 ﻿using BancoQuestoesDBModels.Classes;
 using BancoQuestoesDBModels.Models.BancoQuestoes;
 using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
-using BancoQuestoesWPFControls.Windows;
+using KnowChico.OCR.Windows;
 using System;
 using System.Collections.Generic;
 using System.Windows;
