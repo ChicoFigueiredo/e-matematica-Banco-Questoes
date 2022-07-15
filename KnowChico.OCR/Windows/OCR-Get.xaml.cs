@@ -1,4 +1,4 @@
-﻿using KnowChico.OCR.Helpers;
+﻿using KnowChico.ToolKit.Helpers;
 using System;
 using System.Collections.Generic;
 using System.IO;

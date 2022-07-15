@@ -108,6 +108,22 @@
         "frameworkReferences": [
           "Microsoft.WindowsDesktop.App.WPF"
         ]
+      },
+      "KnowChico.ToolKit/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v6.0",
+        "dependencies": {
+          "System.Drawing.Common": "6.0.0"
+        },
+        "compile": {
+          "bin/placeholder/KnowChico.ToolKit.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/KnowChico.ToolKit.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
       }
     }
   },
@@ -313,12 +329,19 @@
       "type": "project",
       "path": "../KnowChico.ScreenShot/KnowChico.ScreenShot.csproj",
       "msbuildProject": "../KnowChico.ScreenShot/KnowChico.ScreenShot.csproj"
+    },
+    "KnowChico.ToolKit/1.0.0": {
+      "type": "project",
+      "path": "../KnowChico.ToolKit/KnowChico.ToolKit.csproj",
+      "msbuildProject": "../KnowChico.ToolKit/KnowChico.ToolKit.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net6.0-windows7.0": [
       "KnowChico.ScreenShot >= 1.0.0",
+      "KnowChico.ToolKit >= 1.0.0",
       "MaterialDesignThemes >= 4.3.0",
+      "System.Drawing.Common >= 6.0.0",
       "Tesseract >= 4.1.1"
     ]
   },
@@ -359,6 +382,9 @@
           "projectReferences": {
             "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj": {
               "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj"
+            },
+            "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
             }
           }
         }
@@ -376,6 +402,10 @@
           "MaterialDesignThemes": {
             "target": "Package",
             "version": "[4.3.0, )"
+          },
+          "System.Drawing.Common": {
+            "target": "Package",
+            "version": "[6.0.0, )"
           },
           "Tesseract": {
             "target": "Package",
@@ -400,7 +430,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.301\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.302\\RuntimeIdentifierGraph.json"
       }
     }
   }

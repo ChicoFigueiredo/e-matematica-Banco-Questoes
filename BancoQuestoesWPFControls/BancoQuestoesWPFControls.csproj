@@ -39,6 +39,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Assets\LatexSimbols\LatexSimbolsMetadata.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Definitions\Latex.xshd">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 using KnowChico.Screenshot;
-using KnowChico.OCR.Helpers;
+using KnowChico.ToolKit.Helpers;
 using System.Drawing;
 using Tesseract;
 using System.IO;

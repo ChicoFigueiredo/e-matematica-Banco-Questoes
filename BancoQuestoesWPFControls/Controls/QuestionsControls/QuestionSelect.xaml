@@ -6,7 +6,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.QuestionsControls"
     xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
-    xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:simbs="clr-namespace:BancoQuestoesWPFControls.Controls.LatexSimbols" 
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     mc:Ignorable="d" 
     x:Name="QuestionSelectControl"
     d:DesignHeight="450" d:DesignWidth="800" d:Background="White"
@@ -75,23 +76,30 @@
                 />
 
                 <Button x:Name="ClearSearchBox" Grid.Row="0" Grid.Column="1" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FF838383" Margin="0,0,3,0" Visibility="Collapsed" Click="ClearSearchBox_Click">
-                    <MaterialDesign:PackIcon Kind="Backspace" Padding="0" Margin="0" HorizontalAlignment="Left"/>
+                    <materialDesign:PackIcon Kind="Backspace" Padding="0" Margin="0" HorizontalAlignment="Left"/>
                 </Button>
                 <Button Grid.Row="0" Grid.Column="2" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FF838383" Click="Button_Click" >
-                    <MaterialDesign:PackIcon Kind="Search" Padding="0" Margin="0" HorizontalAlignment="Left"/>
+                    <materialDesign:PackIcon Kind="Search" Padding="0" Margin="0" HorizontalAlignment="Left"/>
                 </Button>
             </Grid>
-            <TreeView 
-                Name="treeQuestions" 
+            <TabControl
                 Grid.Row="1" Grid.Column="0"
-                Margin="0" Padding="0"
-                ItemsSource="{Binding Questoes_Level_0}"
-                d:ItemsSource="{d:SampleData ItemCount=5}"
-                SelectedItemChanged="treeQuestions_SelectedItemChanged"
                 >
-                <TreeView.ItemTemplate>
-                    <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
-                        <Border 
+                <TabItem>
+                    <TabItem.Header>
+                        <materialDesign:PackIcon Kind="FormatListChecks" />
+                    </TabItem.Header>
+                    <TreeView 
+                        Name="treeQuestions" 
+                        Grid.Row="1" Grid.Column="0"
+                        Margin="0" Padding="0"
+                        ItemsSource="{Binding Questoes_Level_0}"
+                        d:ItemsSource="{d:SampleData ItemCount=5}"
+                        SelectedItemChanged="treeQuestions_SelectedItemChanged"
+                        >
+                        <TreeView.ItemTemplate>
+                            <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
+                                <Border 
                             Padding="3"
                             BorderBrush="Green" 
                             BorderThickness="1 0 0 1" 
@@ -100,38 +108,47 @@
                             VerticalAlignment="Stretch"
                             HorizontalAlignment="Stretch"
                         >
-                            <Grid Margin="0" MinWidth="100">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock 
+                                    <Grid Margin="0" MinWidth="100">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock 
                                             Grid.Row="1" Grid.Column="0" 
                                             FontFamily="Arial Narrow"
                                             FontSize="14"
                                             FontWeight="Bold" 
                                             Margin="3,0,0,0"
                                             Text="{Binding Apelido}" />
-                                    <TextBlock Text=" | "/>
-                                    <TextBlock 
+                                            <TextBlock Text=" | "/>
+                                            <TextBlock 
                                         Grid.Row="0" Grid.Column="0" 
                                         FontFamily="Arial Narrow"
                                         FontSize="10"
                                         FontWeight="Bold" 
                                         Margin="3,0,0,0"
                                         Text="{Binding IdQuestao}" />
-                                </StackPanel>
+                                        </StackPanel>
 
-                            </Grid>
-                        </Border>
-                    </HierarchicalDataTemplate>
-                </TreeView.ItemTemplate>
-            </TreeView>
+                                    </Grid>
+                                </Border>
+                            </HierarchicalDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <materialDesign:PackIcon Kind="MathIntegral" />
+                    </TabItem.Header>
+                    <simbs:LatexSimbolsControl />
+                </TabItem>
+            </TabControl>
+            
             <!--<DataGrid 
                 Name="gridQuestions" 
                 EnableRowVirtualization="True" 
@@ -175,41 +192,41 @@
                 </StackPanel.Resources>
                 <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnDelete_Click">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnDeleteText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
                     </StackPanel>
                 </Button>
                 
                 <Button x:Name="btnAddNewChild" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewChild_Click" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnAddNewChildText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Filho</TextBlock>
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="btnAddNewBrother" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewBrother_Click" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnAddNewBrotherText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Irmão</TextBlock>
                     </StackPanel>
                 </Button>
 
                 <Button x:Name="btnSalve" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnSalve_Click">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="ContentSaveEdit" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="ContentSaveEdit" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnSalveText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" >Salvar</TextBlock>
                     </StackPanel>
                 </Button>
                 <Button x:Name="btnPrevious" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnPrevious_Click" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="ArrowLeft" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="ArrowLeft" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnPreviousText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12"  >Anterior</TextBlock>
                     </StackPanel>
                 </Button>
                 <Button x:Name="btnNext" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnNext_Click" >
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Stretch" Width="Auto">
                         <TextBlock x:Name="btnNextText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12" >Seguinte</TextBlock>
-                        <MaterialDesign:PackIcon Kind="ArrowRight" Padding="0" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="20" Height="20"/>
+                        <materialDesign:PackIcon Kind="ArrowRight" Padding="0" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="20" Height="20"/>
                     </StackPanel>
                 </Button>
                 

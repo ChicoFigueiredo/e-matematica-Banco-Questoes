@@ -1463,9 +1463,11 @@
       "BancoQuestoesDBModels/1.0.0": {
         "dependencies": {
           "ChicoToolKit": "1.0.0",
+          "KnowChico.ToolKit": "1.0.0",
           "Microsoft.EntityFrameworkCore": "5.0.5",
           "Microsoft.EntityFrameworkCore.SqlServer": "5.0.5",
-          "Microsoft.EntityFrameworkCore.Sqlite": "5.0.5"
+          "Microsoft.EntityFrameworkCore.Sqlite": "5.0.5",
+          "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
           "BancoQuestoesDBModels.dll": {}
@@ -1482,7 +1484,9 @@
       "KnowChico.OCR/1.0.0": {
         "dependencies": {
           "KnowChico.ScreenShot": "1.0.0",
+          "KnowChico.ToolKit": "1.0.0",
           "MaterialDesignThemes": "4.3.0",
+          "System.Drawing.Common": "6.0.0",
           "Tesseract": "4.1.1"
         },
         "runtime": {
@@ -1495,6 +1499,14 @@
         },
         "runtime": {
           "KnowChico.ScreenShot.dll": {}
+        }
+      },
+      "KnowChico.ToolKit/1.0.0": {
+        "dependencies": {
+          "System.Drawing.Common": "6.0.0"
+        },
+        "runtime": {
+          "KnowChico.ToolKit.dll": {}
         }
       },
       "LatexRender5/1.0.0": {
@@ -2518,6 +2530,11 @@
       "sha512": ""
     },
     "KnowChico.ScreenShot/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "KnowChico.ToolKit/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

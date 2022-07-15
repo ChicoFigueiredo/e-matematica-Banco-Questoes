@@ -1,3 +1,6 @@
+T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.deps.json
+T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\RegionSelectionWindow.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\RegionSelectionWindow.g.cs
@@ -7,9 +10,6 @@ T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-win
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.AssemblyInfoInputs.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.AssemblyInfo.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.csproj.CoreCompileInputs.cache
-T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.deps.json
-T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
-T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\refint\KnowChico.ScreenShot.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.pdb

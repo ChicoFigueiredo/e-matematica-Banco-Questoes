@@ -179,6 +179,10 @@ namespace BancoQuestoesWPFControls.Controls
                         currentTextEditorArea = null;
                     }
             };
+
+            this.GotFocus += (s, e) =>{
+                GlobalVariables.LatexEditorAtual = this;
+            };
         }
 
         Panel getParentGrid(FrameworkElement c)

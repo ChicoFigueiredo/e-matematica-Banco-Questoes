@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using BancoQuestoesWPFControls.Controls;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,7 @@ namespace BancoQuestoesWPFControls
 {
     public static class GlobalVariables
     {
-        public static ServiceProvider serviceProvider;
+        public static ServiceProvider serviceProvider { get; set; }
+        public static TextEditorEx LatexEditorAtual { get; set; }
     }
 }

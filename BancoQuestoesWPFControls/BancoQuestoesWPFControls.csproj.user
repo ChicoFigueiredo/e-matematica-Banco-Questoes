@@ -26,6 +26,9 @@
     <Compile Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Controls\LatexSimbols\LatexSimbolsControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Controls\PublicationsControls\PublicationWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -89,6 +92,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\LatexAutoCompleteControls\LatexAutoCompleteControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Controls\LatexSimbols\LatexSimbolsControl.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\PublicationsControls\PublicationWindow.xaml">
