@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+
+#nullable disable
+
+namespace KnowChico.DB.Calibre
+{
+    public partial class tags
+    {
+        public long id { get; set; }
+        public string name { get; set; }
+    }
+}

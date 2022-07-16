@@ -1,5 +1,5 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
+﻿using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.BancoQuestoesAdmin;
 using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
 using System;

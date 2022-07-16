@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.Calibre
+namespace KnowChico.DB.Models.Calibre
 {
     public partial class tag_browser_filtered_tags
     {

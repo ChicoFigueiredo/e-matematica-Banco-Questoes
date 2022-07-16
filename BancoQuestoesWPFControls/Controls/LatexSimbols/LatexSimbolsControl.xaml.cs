@@ -1,4 +1,4 @@
-﻿using BancoQuestoesDBModels.Model.LatexSimbols;
+﻿using KnowChico.DB.LatexSimbols;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,9 +31,13 @@ namespace BancoQuestoesWPFControls.Controls.LatexSimbols
 
         private void btnSimbol_Click(object sender, RoutedEventArgs e)
         {
-            LatexSimbol ls = (sender as Control).DataContext as LatexSimbol;
-            GlobalVariables.LatexEditorAtual.TextArea.Selection.ReplaceSelectionWithText(ls.LatexCommand);
-            GlobalVariables.LatexEditorAtual.Focus();
+            if (GlobalVariables.LatexEditorAtual != null)
+            {
+                LatexSimbol ls = (sender as Control).DataContext as LatexSimbol;
+                GlobalVariables.LatexEditorAtual.TextArea.Selection.ReplaceSelectionWithText(ls.LatexCommand);
+                GlobalVariables.LatexEditorAtual.Focus();
+            }
+            
         }
 
         private void cbGrupo_SelectionChanged(object sender, SelectionChangedEventArgs e)

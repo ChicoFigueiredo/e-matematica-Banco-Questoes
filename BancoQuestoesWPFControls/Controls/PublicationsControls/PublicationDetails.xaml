@@ -9,7 +9,7 @@
     xmlns:wb="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
     xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:CalibreBooksControls="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreBooksControls" 
-    xmlns:Data="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels"
+    xmlns:Data="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB"
     x:Class="BancoQuestoesWPFControls.Controls.PublicationsControls.PublicationDetails"
     x:Name="_this"
     mc:Ignorable="d" 

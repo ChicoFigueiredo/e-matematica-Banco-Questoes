@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.BancoQuestoesAdmin
+namespace KnowChico.DB.Models.BancoQuestoesAdmin
 {
     public partial class LatexAutoComplete
     {

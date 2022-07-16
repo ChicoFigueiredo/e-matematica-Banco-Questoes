@@ -1,4 +1,4 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.BancoQuestoes;
 using BancoQuestoesWPFControls.Helpers;
 using LatexRender5.Queue;
 using Microsoft.EntityFrameworkCore.ChangeTracking;

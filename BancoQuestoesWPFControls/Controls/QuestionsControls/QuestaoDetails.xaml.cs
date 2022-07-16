@@ -1,4 +1,4 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.BancoQuestoes;
 using BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao;
 using Microsoft.Extensions.DependencyInjection;
 using System;

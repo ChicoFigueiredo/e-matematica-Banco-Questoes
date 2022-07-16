@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BancoQuestoesDBModels.Model.LatexSimbols
+namespace KnowChico.DB.Model.LatexSimbols
 {
     public class dbLatexMetadata : DbContext
     {

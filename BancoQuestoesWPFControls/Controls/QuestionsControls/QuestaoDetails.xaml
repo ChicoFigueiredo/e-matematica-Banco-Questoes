@@ -6,7 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.QuestionsControls"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
-    xmlns:db="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels" 
+    xmlns:db="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB" 
     mc:Ignorable="d" 
     d:DesignHeight="450"  d:DesignWidth="800" 
     d:Background="AliceBlue"
@@ -14,20 +14,19 @@
     DataContextChanged="QuestaoDetailControl_DataContextChanged"
     >
     <UserControl.Resources>
-        <Style TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignTextBlock}">
-            <Setter Property="Margin" Value="3 5 3 5" />
-        </Style>
-        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
-            <Setter Property="Foreground" Value="Brown" />
-            <Setter Property="Margin" Value="3 5 3 5" />
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="2 0 2 0"/>
-        </Style>
-        <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
-            <Setter Property="Foreground" Value="Brown" />
-            <Setter Property="Margin" Value="3 5 3 5" />
-            <Setter Property="FontWeight" Value="Bold"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/BancoQuestoesWPFControls;component/Styles/ChicoKnow.Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="TextBox" BasedOn="{StaticResource KnowChico.TextBox}">
+                <Setter Property="Foreground" Value="Brown" />
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+            <Style TargetType="ComboBox" BasedOn="{StaticResource KnowChico.ComboBox}">
+                <Setter Property="Foreground" Value="Brown" />
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>

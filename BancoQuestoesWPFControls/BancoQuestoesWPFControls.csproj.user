@@ -139,5 +139,8 @@
     <Page Update="RecursosPadroes.xaml">
       <SubType>Designer</SubType>
     </Page>
+    <Page Update="Styles\ChicoKnow.Styles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
 </Project>

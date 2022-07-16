@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 using KnowChico.ToolKit.Helpers;
 
-namespace BancoQuestoesDBModels.Model.LatexSimbols
+namespace KnowChico.DB.Model.LatexSimbols
 {
     public class LatexSimbol
     {

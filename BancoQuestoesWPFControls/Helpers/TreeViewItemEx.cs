@@ -1,4 +1,4 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.BancoQuestoes;
 using System;
 using System.Collections.Generic;
 using System.Linq;

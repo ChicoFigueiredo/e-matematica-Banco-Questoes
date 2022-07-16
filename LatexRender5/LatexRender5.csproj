@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BancoQuestoesDBModels\BancoQuestoesDBModels.csproj" />
+    <ProjectReference Include="..\KnowChico.DB\KnowChico.DB.csproj" />
   </ItemGroup>
 
   <ItemGroup>

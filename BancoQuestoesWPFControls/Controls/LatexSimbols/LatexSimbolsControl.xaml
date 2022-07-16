@@ -9,6 +9,15 @@
     d:DesignHeight="450" d:DesignWidth="275"
     d:DataContext="{d:DesignInstance Type=local:LatexSimbolsMVVM}"
 >
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/BancoQuestoesWPFControls;component/Styles/ChicoKnow.Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="TextBox" BasedOn="{StaticResource KnowChico.TextBox}"/>
+            <Style TargetType="ComboBox" BasedOn="{StaticResource KnowChico.ComboBox}" />
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -21,23 +30,28 @@
             <TextBlock Grid.Row="0" Grid.Column="0" Text="Grupo:" />
             <ComboBox
                 x:Name="cbGrupo"
+                Margin="5 0 0 0" Padding="2"
                 ItemsSource="{Binding Grupos}"
                 SelectedIndex="{Binding GrupoSelecionadoIndex, Mode=TwoWay}"
                 DisplayMemberPath="SimbolGroup"
                 SelectedValuePath="IdSimbolGroup"
                 SelectionChanged="cbGrupo_SelectionChanged"
-                />
+                >
+            </ComboBox>
         </StackPanel>
         <ItemsControl x:Name="Items_Imagens" Grid.Column="0" Grid.Row="1" ItemsSource="{Binding Simbols}" d:ItemsSource="{d:SampleData ItemCount=50}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel/>
+                    <WrapPanel ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button  x:Name="btnSimbol" Width="25" Height="25" Padding="0" Margin="0" Style="{StaticResource MaterialDesignFlatButton}" Click="btnSimbol_Click">
-                            <Image Source="{Binding Image}" Width="24" Height="24"/>
+                            <Image 
+                                Source="{Binding Image}" 
+                                Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             />
                             <!--<StackPanel Orientation="Horizontal">
                                 <TextBlock Text="A"/>
                                 <TextBlock Text="{Binding UnicodeSimbol, UpdateSourceTrigger=PropertyChanged}"/>

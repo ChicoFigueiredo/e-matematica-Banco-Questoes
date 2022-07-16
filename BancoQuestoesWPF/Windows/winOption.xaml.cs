@@ -1,6 +1,6 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.BancoQuestoesAdmin;
 using KnowChico.OCR.Windows;
 using System;
 using System.Collections.Generic;

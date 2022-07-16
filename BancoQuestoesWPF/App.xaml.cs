@@ -1,7 +1,7 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
-using BancoQuestoesDBModels.Models.Calibre;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.DB.Calibre;
 using BancoQuestoesWPF.Properties;
 using BancoQuestoesWPF.Windows;
 using BancoQuestoesWPFControls;

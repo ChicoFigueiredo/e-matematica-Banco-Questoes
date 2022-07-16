@@ -1,15 +1,15 @@
-﻿using BancoQuestoesDBModels.Classes;
+﻿using KnowChico.DB.Classes;
 using System;
 using System.Collections.Generic;
-using BancoQuestoesDBModels.Models.Calibre;
+using KnowChico.DB.Models.Calibre;
 using System.Linq;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
+using KnowChico.DB.Models.BancoQuestoes;
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.Calibre
+namespace KnowChico.DB.Models.Calibre
 {
     public partial class books
     {

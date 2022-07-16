@@ -19,10 +19,11 @@ using System.Text.Json;
 using System.Windows.Controls.Primitives;
 using System.Windows.Controls;
 using System.Windows.Media;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
-using BancoQuestoesDBModels.Classes;
-using ChicoToolKit.Helpers;
+using KnowChico.DB.BancoQuestoes;
+//using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.DB.Classes;
+using KnowChico.DB.LatexSimbols;
+using KnowChico.ToolKit.Helpers;
 using System.Windows.Media.Imaging;
 using System.Diagnostics;
 using KnowChico.OCR.Windows;
@@ -42,14 +43,14 @@ namespace BancoQuestoesWPFControls.Controls
         private object currentTextEditorArea = null;
         //private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
 
-        private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
+        private static dbLatexMetadata dbAdmin = new dbLatexMetadata("./assets/latex/latexMetadata.db");
 
         static TextEditorEx()
         {
             AvalonEditCommands.IndentSelection.InputGestures.Clear();
-            if (File.Exists("./definitions/latex.xshd"))
+            if (File.Exists("./assets/latex/latex.xshd"))
             {
-                using (XmlTextReader reader = new XmlTextReader("./definitions/latex.xshd"))
+                using (XmlTextReader reader = new XmlTextReader("./assets/latex/latex.xshd"))
                 {
                     HighlightingManager.Instance.RegisterHighlighting(
                         "LaTeX", 
@@ -58,6 +59,7 @@ namespace BancoQuestoesWPFControls.Controls
                     );
                 }
             }
+
             //LoadAutoCompleteList();
             //GenerateToolbar();
         }
@@ -66,20 +68,20 @@ namespace BancoQuestoesWPFControls.Controls
         {
             try
             {
-                parametersAutocomplete = dbAdmin.LatexAutoComplete.Select(s => new LatexAutoCompletionData()
+                parametersAutocomplete = dbAdmin.LatexAutoCompletes.Select(s => new LatexAutoCompletionData()
                 {
                     Content = s.Content,
                     Text = s.Text,
                     AutoComplete = s.AutoComplete,
                     Description = s.AutoComplete,
-                    PrimaryPriority = s.PrimaryPriority??0
+                    PrimaryPriority = s.PrimaryPriority
                 }).ToList<LatexAutoCompletionData>();
             }
             catch (Exception ex)
             {
-                if (File.Exists("../Definitions/LatexAutoComplete.JSON"))
+                if (File.Exists("../assets/latex/LatexAutoComplete.JSON"))
                 {
-                    string jsonString = File.ReadAllText("../Definitions/LatexAutoComplete.JSON");
+                    string jsonString = File.ReadAllText("../assets/latex/LatexAutoComplete.JSON");
                     parametersAutocomplete = JsonSerializer.Deserialize<List<LatexAutoCompletionData>>(jsonString);
                 }
             }
@@ -89,7 +91,7 @@ namespace BancoQuestoesWPFControls.Controls
         {
             ToolbarControl.Padding = new Thickness(0, 0, 0, 0);
 
-            List<LatexIconMenu> iconesMenu = dbAdmin.LatexIconMenu.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
+            List<LatexIconMenu> iconesMenu = dbAdmin.LatexIconMenus.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
             iconesMenu
                 .ForEach(i =>
                 {

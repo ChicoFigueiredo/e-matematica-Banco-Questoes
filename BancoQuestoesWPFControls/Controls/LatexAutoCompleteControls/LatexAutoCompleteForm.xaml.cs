@@ -1,4 +1,4 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
+﻿using KnowChico.DB.BancoQuestoesAdmin;
 using MaterialDesignThemes.Wpf;
 using System;
 using System.Windows;

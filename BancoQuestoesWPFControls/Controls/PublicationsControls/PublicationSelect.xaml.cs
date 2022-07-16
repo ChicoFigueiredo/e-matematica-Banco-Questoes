@@ -1,5 +1,5 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Collections.ObjectModel;
-using BancoQuestoesDBModels.Models.Calibre;
+using KnowChico.DB.Calibre;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

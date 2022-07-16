@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BancoQuestoesDBModels.Classes
+namespace KnowChico.DB.Classes
 {
     public static class BancoQuestoesConstants
     {

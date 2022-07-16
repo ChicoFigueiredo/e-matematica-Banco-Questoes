@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.Calibre
+namespace KnowChico.DB.Models.Calibre
 {
     public partial class annotations_fts_stemmed_config
     {

@@ -4,8 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Collections.ObjectModel;
-using BancoQuestoesDBModels.Models.Calibre;
-using BancoQuestoesDBModels.Classes;
+using KnowChico.DB.Calibre;
+using KnowChico.DB.Classes;
 
 namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
 {

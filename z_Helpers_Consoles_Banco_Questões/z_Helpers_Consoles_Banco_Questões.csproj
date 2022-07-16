@@ -6,12 +6,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="5.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.7" />
     <PackageReference Include="Svg" Version="3.4.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BancoQuestoesDBModels\BancoQuestoesDBModels.csproj" />
+    <ProjectReference Include="..\KnowChico.DB\KnowChico.DB.csproj" />
     <ProjectReference Include="..\KnowChico.ToolKit\KnowChico.ToolKit.csproj" />
   </ItemGroup>
 

@@ -1,5 +1,5 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;

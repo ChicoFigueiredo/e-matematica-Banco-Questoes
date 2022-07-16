@@ -4,106 +4,6 @@
     "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesWPFControls\\BancoQuestoesWPFControls.csproj": {}
   },
   "projects": {
-    "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj",
-        "projectName": "BancoQuestoesDBModels",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\obj\\",
-        "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
-        ],
-        "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
-        ],
-        "originalTargetFrameworks": [
-          "net6.0-windows7.0"
-        ],
-        "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "https://api.nuget.org/v3/index.json": {}
-        },
-        "frameworks": {
-          "net6.0-windows7.0": {
-            "targetAlias": "net6.0-windows",
-            "projectReferences": {
-              "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj"
-              },
-              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
-              }
-            }
-          }
-        },
-        "warningProperties": {
-          "warnAsError": [
-            "NU1605"
-          ]
-        }
-      },
-      "frameworks": {
-        "net6.0-windows7.0": {
-          "targetAlias": "net6.0-windows",
-          "dependencies": {
-            "Microsoft.EntityFrameworkCore": {
-              "target": "Package",
-              "version": "[5.0.5, )"
-            },
-            "Microsoft.EntityFrameworkCore.Design": {
-              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[5.0.5, )"
-            },
-            "Microsoft.EntityFrameworkCore.SqlServer": {
-              "target": "Package",
-              "version": "[5.0.5, )"
-            },
-            "Microsoft.EntityFrameworkCore.Sqlite": {
-              "target": "Package",
-              "version": "[5.0.5, )"
-            },
-            "Microsoft.EntityFrameworkCore.Tools": {
-              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[5.0.5, )"
-            },
-            "System.Drawing.Common": {
-              "target": "Package",
-              "version": "[6.0.0, )"
-            }
-          },
-          "imports": [
-            "net461",
-            "net462",
-            "net47",
-            "net471",
-            "net472",
-            "net48"
-          ],
-          "assetTargetFallback": true,
-          "warn": true,
-          "frameworkReferences": {
-            "Microsoft.NETCore.App": {
-              "privateAssets": "all"
-            },
-            "Microsoft.WindowsDesktop.App.WPF": {
-              "privateAssets": "none"
-            }
-          },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.302\\RuntimeIdentifierGraph.json"
-        }
-      }
-    },
     "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesWPFControls\\BancoQuestoesWPFControls.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -134,11 +34,8 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
-              "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj"
-              },
-              "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj"
+              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
               },
               "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj": {
                 "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj"
@@ -206,14 +103,14 @@
         }
       }
     },
-    "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj": {
+    "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj",
-        "projectName": "ChicoToolKit",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\ChicoToolKit.csproj",
+        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
+        "projectName": "KnowChico.DB",
+        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\ChicoToolKit\\obj\\",
+        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
@@ -235,7 +132,11 @@
         "frameworks": {
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
-            "projectReferences": {}
+            "projectReferences": {
+              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
+              }
+            }
           }
         },
         "warningProperties": {
@@ -248,9 +149,29 @@
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
           "dependencies": {
-            "System.Drawing.Common": {
+            "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[5.0.2, )"
+              "version": "[6.0.7, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[6.0.7, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[6.0.7, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[6.0.7, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[6.0.7, )"
             }
           },
           "imports": [
@@ -266,6 +187,9 @@
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.302\\RuntimeIdentifierGraph.json"
@@ -524,8 +448,8 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
-              "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesDBModels\\BancoQuestoesDBModels.csproj"
+              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
               }
             }
           }

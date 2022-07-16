@@ -1,11 +1,11 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
+﻿using KnowChico.DB.BancoQuestoes;
 using MaterialDesignThemes.Wpf;
 using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.ComponentModel;
 using System.Collections.Generic;
-using BancoQuestoesDBModels.Classes;
+using KnowChico.DB.Classes;
 using System.Linq;
 using System.Windows.Data;
 using Microsoft.Extensions.DependencyInjection;

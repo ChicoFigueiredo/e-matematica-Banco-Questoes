@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
+using KnowChico.DB.Models.BancoQuestoes;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.Calibre
+namespace KnowChico.DB.Models.Calibre
 {
     public partial class tags
     {

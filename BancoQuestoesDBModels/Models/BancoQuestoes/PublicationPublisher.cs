@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.BancoQuestoes
+namespace KnowChico.DB.Models.BancoQuestoes
 {
     public partial class PublicationPublisher
     {

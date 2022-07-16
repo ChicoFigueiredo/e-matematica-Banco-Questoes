@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
 
-namespace BancoQuestoesDBModels.Model.LatexSimbols
+namespace KnowChico.DB.Model.LatexSimbols
 {
 	// https://xmltocsharp.azurewebsites.net
 	// https://github.com/msyoung/XmlToCSharp.git

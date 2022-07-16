@@ -163,7 +163,8 @@ namespace BancoQuestoesWPFControls.Controls
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                //MessageBox.Show(ex.Message);
+                Console.WriteLine(ex.Message);
             }
             //}
         }

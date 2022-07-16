@@ -1,0 +1,17 @@
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.DB.deps.json
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.DB.runtimeconfig.json
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.DB.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.DB.pdb
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.ToolKit.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.csproj.AssemblyReference.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.GeneratedMSBuildEditorConfig.editorconfig
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.AssemblyInfoInputs.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.AssemblyInfo.cs
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.csproj.CoreCompileInputs.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.csproj.CopyComplete
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\refint\KnowChico.DB.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.pdb
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\KnowChico.DB.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.DB\obj\Debug\net6.0-windows\ref\KnowChico.DB.dll

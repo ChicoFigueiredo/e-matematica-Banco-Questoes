@@ -1,4 +1,4 @@
-﻿using ChicoToolKit.Helpers;
+﻿using KnowChico.ToolKit.Helpers;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -9,7 +9,7 @@ using System.Linq;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.BancoQuestoes
+namespace KnowChico.DB.Models.BancoQuestoes
 {
     public partial class Publication
     {

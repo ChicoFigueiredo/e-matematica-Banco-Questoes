@@ -1,4 +1,4 @@
-﻿using ChicoToolKit.Helpers;
+﻿using KnowChico.ToolKit.Helpers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Linq;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.BancoQuestoes
+namespace KnowChico.DB.Models.BancoQuestoes
 {
     public enum TiposQuestoes
     {

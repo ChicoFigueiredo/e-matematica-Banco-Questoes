@@ -1,11 +1,11 @@
-﻿using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
-using BancoQuestoesDBModels.Models.Calibre;
+﻿using KnowChico.DB.Models.BancoQuestoes;
+using KnowChico.DB.Models.BancoQuestoesAdmin;
+using KnowChico.DB.Models.Calibre;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.IO;
 
-namespace BancoQuestoesDBModels.Classes
+namespace KnowChico.DB.Classes
 {
     
     public static class DBModels

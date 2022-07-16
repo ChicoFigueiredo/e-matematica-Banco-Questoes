@@ -7,7 +7,7 @@ using System.IO;
 using System.Diagnostics;
 using System.Threading.Channels;
 using LatexRender5.Queue;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
+using KnowChico.DB.BancoQuestoes;
 
 namespace Chico.Latex
 {

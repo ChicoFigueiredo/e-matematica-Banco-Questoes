@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.Calibre;
+using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.Calibre;
 using BancoQuestoesWPFControls.Controls.CalibreBooksControls;
 using System;
 using System.Collections.Generic;

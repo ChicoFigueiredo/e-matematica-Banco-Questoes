@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-    xmlns:local="clr-namespace:BancoQuestoesDBModels.Models.BancoQuestoes;assembly=BancoQuestoesDBModels" 
+    xmlns:local="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB" 
     xmlns:edt="clr-namespace:BancoQuestoesWPFControls.Controls" 
     mc:Ignorable="d" 
     d:DesignHeight="600" d:DesignWidth="400"
@@ -14,7 +14,7 @@
     >
     <Grid VerticalAlignment="Top" HorizontalAlignment="Stretch">
         <StackPanel>
-            <TextBlock>Questão:</TextBlock>
+            <TextBlock  Margin="5">Questão:</TextBlock>
             <edt:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorpo"
@@ -22,8 +22,7 @@
                         FontFamily="Consolas"
                         TextSource="{Binding latexQuestao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         FontSize="09pt"
-                        MinHeight="90"
-                        MaxHeight="1000"
+                        MinHeight="90" MaxHeight="1000" Margin="5"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                         UseContainerPanelContainer="True"
                         WordWrap="True"
@@ -32,8 +31,7 @@
 
             <Separator Margin="0,20,0,0"/>
             <Separator/>
-            <TextBlock>Correção/Comentário:</TextBlock>
-            <TextBox Text="{Binding latexResposta, Mode=TwoWay}"/>
+            <TextBlock Margin="5">Correção/Comentário:</TextBlock>
             <edt:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorrecao"
@@ -41,8 +39,7 @@
                         FontFamily="Consolas" 
                         TextSource="{Binding latexResposta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         FontSize="09pt"
-                        MinHeight="90"
-                        MaxHeight="1000"
+                        MinHeight="90" MaxHeight="1000" Margin="5"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                         UseContainerPanelContainer="True"
                         WordWrap="True"

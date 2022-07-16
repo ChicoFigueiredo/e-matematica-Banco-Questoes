@@ -19,8 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BancoQuestoesDBModels\BancoQuestoesDBModels.csproj" />
-    <ProjectReference Include="..\ChicoToolKit\ChicoToolKit.csproj" />
+    <ProjectReference Include="..\KnowChico.DB\KnowChico.DB.csproj" />
     <ProjectReference Include="..\KnowChico.OCR\KnowChico.OCR.csproj" />
     <ProjectReference Include="..\LatexRender5\LatexRender5.csproj" />
   </ItemGroup>
@@ -39,16 +38,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Assets\LatexSimbols\LatexSimbolsMetadata.db">
+    <None Update="Assets\Latex\LatexMetadata.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Definitions\Latex.xshd">
+    <None Update="Assets\Latex\Latex.xshd">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Definitions\LatexAutoComplete.JSON">
+    <None Update="Assets\Latex\LatexAutoComplete.JSON">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Definitions\LatexAutoComplete.txt">
+    <None Update="Assets\Latex\LatexAutoComplete.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -71,6 +70,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\ChicoKnow.Styles.xaml">
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
       <SubType>Designer</SubType>
     </Page>

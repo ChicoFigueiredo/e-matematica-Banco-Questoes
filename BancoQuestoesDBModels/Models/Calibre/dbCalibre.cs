@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
-namespace BancoQuestoesDBModels.Models.Calibre
+namespace KnowChico.DB.Models.Calibre
 {
     public partial class dbCalibre : DbContext
     {
