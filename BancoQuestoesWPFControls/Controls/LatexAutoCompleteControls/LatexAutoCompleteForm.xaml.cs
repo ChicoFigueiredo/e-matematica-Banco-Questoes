@@ -1,4 +1,5 @@
 ﻿using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.DB.LatexSimbols;
 using MaterialDesignThemes.Wpf;
 using System;
 using System.Windows;

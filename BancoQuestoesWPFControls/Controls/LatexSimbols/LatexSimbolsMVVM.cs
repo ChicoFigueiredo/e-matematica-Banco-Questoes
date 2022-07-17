@@ -6,12 +6,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls.LatexSimbols
 {
     public class LatexSimbolsMVVM
     {
-        dbLatexMetadata db = new("./Assets/Latex/LatexMetadata.db");
+        dbLatexMetadata db = GlobalVariables.serviceProvider.GetService<dbLatexMetadata>();
         
         List<LatexSimbol> ListSimbols;
         public ObservableCollection <LatexSimbol> Simbols { get; set; }

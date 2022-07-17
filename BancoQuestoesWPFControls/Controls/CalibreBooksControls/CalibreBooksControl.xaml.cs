@@ -150,8 +150,8 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
             else
             {
                 //books newRow = (books)gridbooks.SelectedItem;
-                //dbAdm.Entry<books>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                //dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                //dbLatexMetadata.Entry<books>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                //dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
             }
         }
 

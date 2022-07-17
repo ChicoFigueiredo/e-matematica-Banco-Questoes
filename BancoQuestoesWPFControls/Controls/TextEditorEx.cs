@@ -28,6 +28,7 @@ using System.Windows.Media.Imaging;
 using System.Diagnostics;
 using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls
 {
@@ -41,16 +42,16 @@ namespace BancoQuestoesWPFControls.Controls
         private ToolBar ToolbarControl = new ToolBar();
         private Dictionary<string, Button> listToolBarShotCurts = new Dictionary<string, Button>();
         private object currentTextEditorArea = null;
-        //private static dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext();
+        //private static dbBancoQuestoesAdmin dbAdminConfigs = DBModels.CreateBancoQuestoesAdminContext();
 
-        private static dbLatexMetadata dbAdmin = new dbLatexMetadata("./assets/latex/latexMetadata.db");
+        private static dbLatexMetadata dbLatex = GlobalVariables.serviceProvider.GetService<dbLatexMetadata>();
 
         static TextEditorEx()
         {
             AvalonEditCommands.IndentSelection.InputGestures.Clear();
-            if (File.Exists("./assets/latex/latex.xshd"))
+            if (File.Exists("./Assets/Latex/latex.xshd"))
             {
-                using (XmlTextReader reader = new XmlTextReader("./assets/latex/latex.xshd"))
+                using (XmlTextReader reader = new XmlTextReader("./Assets/Latex/latex.xshd"))
                 {
                     HighlightingManager.Instance.RegisterHighlighting(
                         "LaTeX", 
@@ -68,7 +69,7 @@ namespace BancoQuestoesWPFControls.Controls
         {
             try
             {
-                parametersAutocomplete = dbAdmin.LatexAutoCompletes.Select(s => new LatexAutoCompletionData()
+                parametersAutocomplete = dbLatex.LatexAutoCompletes.Select(s => new LatexAutoCompletionData()
                 {
                     Content = s.Content,
                     Text = s.Text,
@@ -91,7 +92,7 @@ namespace BancoQuestoesWPFControls.Controls
         {
             ToolbarControl.Padding = new Thickness(0, 0, 0, 0);
 
-            List<LatexIconMenu> iconesMenu = dbAdmin.LatexIconMenus.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
+            List<LatexIconMenu> iconesMenu = dbLatex.LatexIconMenus.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
             iconesMenu
                 .ForEach(i =>
                 {

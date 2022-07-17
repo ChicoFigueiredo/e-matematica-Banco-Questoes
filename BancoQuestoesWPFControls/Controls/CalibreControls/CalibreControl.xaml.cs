@@ -7,6 +7,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using KnowChico.DB.BancoQuestoesAdmin;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls.CalibreControls
 {
@@ -17,6 +19,8 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
     {
 
         private dbBancoQuestoes db { get; set; } = DBModels.CreateBancoQuestoesContext();
+        private dbAdminConfigs dbAdminConfigs { get; set; } = GlobalVariables.serviceProvider?.GetService<dbAdminConfigs>();
+
         public static DependencyProperty CancelTextProperty =
             DependencyProperty.Register("db", typeof(dbBancoQuestoes), typeof(CalibreControl),
             // binding changed callback: set value of underlying property
@@ -27,13 +31,13 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
             })
         );
 
-        private ObservableCollection<CalibreDB> ListFull;
+        private ObservableCollection<BibliotecasCalibre> ListFull;
         public event EventHandler CallClose;
 
         public CalibreControl()
         {
             InitializeComponent();
-            ListFull = new ObservableCollection<CalibreDB>(db.CalibreDB.ToList<CalibreDB>());
+            ListFull = new ObservableCollection<BibliotecasCalibre>(dbAdminConfigs.BibliotecasCalibres.ToList<BibliotecasCalibre>());
             ListFull.CollectionChanged += ListFull_CollectionChanged;
             gridCalibreDB.ItemsSource = ListFull;
             if (ListFull.Count > 0)
@@ -57,8 +61,8 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
                 {
                     if (MessageBox.Show("Deseja realmente deletar esse registro? Essa ação é irreversível!", "Atenção para deleção de registro", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes)
                     {
-                        ObservableCollection<CalibreDB> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<CalibreDB>);
-                        foreach (CalibreDB lac in e.OldItems)
+                        ObservableCollection<BibliotecasCalibre> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>);
+                        foreach (BibliotecasCalibre lac in e.OldItems)
                         {
                             db.Remove(lac);
                             db.SaveChangesAsync().GetAwaiter().GetResult();
@@ -84,10 +88,10 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
         private void SearchBox_OnWriteEvent(object sender, EventArgs e)
         {
             string query = SearchBox.Text.Trim().ToUpper();
-            CalibreDB currentItem = (CalibreDB)gridCalibreDB.SelectedItem;
+            BibliotecasCalibre currentItem = (BibliotecasCalibre)gridCalibreDB.SelectedItem;
             if (query != "")
             {
-                ObservableCollection<CalibreDB> filteredList = new ObservableCollection<CalibreDB>(ListFull.Where(w => w.CalibeName.ToUpper().Contains(query) || w.Path.ToUpper().Contains(query)));
+                ObservableCollection<BibliotecasCalibre> filteredList = new ObservableCollection<BibliotecasCalibre>(ListFull.Where(w => w.CalibeName.ToUpper().Contains(query) || w.Path.ToUpper().Contains(query)));
                 gridCalibreDB.ItemsSource = filteredList;
                 if (filteredList.Contains(currentItem))
                     gridCalibreDB.ScrollIntoView(currentItem);
@@ -121,16 +125,16 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
 
         private void SaveChanges()
         {
-            if (DataContext is CalibreDB)
+            if (DataContext is BibliotecasCalibre)
             {
                 if (db.ChangeTracker.HasChanges())
                     db.SaveChangesAsync().GetAwaiter().GetResult();
             }
             else
             {
-                //CalibreDB newRow = (CalibreDB)gridCalibreDB.SelectedItem;
-                //dbAdm.Entry<CalibreDB>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                //dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                //BibliotecasCalibre newRow = (BibliotecasCalibre)gridCalibreDB.SelectedItem;
+                //dbLatexMetadata.Entry<BibliotecasCalibre>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                //dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
             }
         }
 
@@ -141,16 +145,16 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
 
         private void CalibreDBForm_CallAddNew(object sender, EventArgs e)
         {
-            CalibreDB newLAC = new CalibreDB()
+            BibliotecasCalibre newLAC = new BibliotecasCalibre()
             {
             };
-            newLAC = db.Add<CalibreDB>(newLAC).Entity;
+            newLAC = db.Add<BibliotecasCalibre>(newLAC).Entity;
             DataContext = newLAC;
             ListFull.Add(newLAC);
             gridCalibreDB.ItemsSource = ListFull;
-            ObservableCollection<CalibreDB> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<CalibreDB>);
+            ObservableCollection<BibliotecasCalibre> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>);
             if (filteredList != ListFull)
-                (gridCalibreDB.ItemsSource as ObservableCollection<CalibreDB>).Add(newLAC);
+                (gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>).Add(newLAC);
             gridCalibreDB.SelectedItem = newLAC;
             gridCalibreDB.ScrollIntoView(gridCalibreDB.SelectedItem);
         }
@@ -159,12 +163,12 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
         {
             if (MessageBox.Show("Deseja realmente deletar esse registro? Essa ação é irreversível!", "Atenção para deleção de registro", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes)
             {
-                CalibreDB deleteRow = (CalibreDB)DataContext;
+                BibliotecasCalibre deleteRow = (BibliotecasCalibre)DataContext;
                 try
                 {
-                    db.CalibreDB.Remove(deleteRow);
+                    dbAdminConfigs.BibliotecasCalibres.Remove(deleteRow);
                     db.SaveChangesAsync().GetAwaiter().GetResult();
-                    ObservableCollection<CalibreDB> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<CalibreDB>);
+                    ObservableCollection<BibliotecasCalibre> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>);
                     int index = filteredList.IndexOf(deleteRow);
                     ListFull.Remove(deleteRow);
                     filteredList.Remove(deleteRow);

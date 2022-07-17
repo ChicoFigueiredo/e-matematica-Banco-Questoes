@@ -1,4 +1,5 @@
-﻿using System;
+﻿using KnowChico.DB.BancoQuestoesAdmin;
+using System;
 using System.Collections.Generic;
 
 #nullable disable
@@ -11,7 +12,7 @@ namespace KnowChico.DB.BancoQuestoes
         public long idPublication { get; set; }
         public int idCalibreDB { get; set; }
 
-        public virtual CalibreDB idCalibreDBNavigation { get; set; }
+        public virtual BibliotecasCalibre idCalibreDBNavigation { get; set; }
         public virtual Publication idPublicationNavigation { get; set; }
     }
 }

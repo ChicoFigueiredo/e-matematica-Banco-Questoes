@@ -17,14 +17,15 @@ namespace KnowChico.DB.LatexSimbols
         public DbSet<LatexIconMenu> LatexIconMenus { get; set; }
 
 
-        public dbLatexMetadata(DbContextOptions opt) : base(opt) { }
-        public dbLatexMetadata() : base() { }
-        public dbLatexMetadata(string fileName) : base((new DbContextOptionsBuilder<dbLatexMetadata>()).UseSqlite(@$"DataSource={fileName};").Options) { }
+        public dbLatexMetadata(DbContextOptions opt) : base(opt) { this.Database.EnsureCreated(); }
+        public dbLatexMetadata() : base() { this.Database.EnsureCreated(); }
+        public dbLatexMetadata(string fileName) : base((new DbContextOptionsBuilder<dbLatexMetadata>()).UseSqlite(@$"DataSource={fileName};").Options) { this.Database.EnsureCreated(); }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    optionsBuilder.UseSqlite(@"DataSource=LatexMetadata.db;");
-        //}
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+                optionsBuilder.UseSqlite(@"DataSource=./assets/latex/LatexMetadata.db;");
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

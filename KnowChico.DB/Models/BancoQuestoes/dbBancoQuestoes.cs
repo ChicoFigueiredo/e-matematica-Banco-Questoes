@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
@@ -8,17 +9,12 @@ namespace KnowChico.DB.BancoQuestoes
 {
     public partial class dbBancoQuestoes : DbContext
     {
-        public dbBancoQuestoes()
-        {
-        }
+        public dbBancoQuestoes() { this.Database.EnsureCreated(); }
+        public dbBancoQuestoes(DbContextOptions<dbBancoQuestoes> options) : base(options) { this.Database.EnsureCreated(); }
+        public dbBancoQuestoes(string fileName) : base((new DbContextOptionsBuilder<dbBancoQuestoes>()).UseSqlite(@$"Data Source={fileName};").Options) { this.Database.EnsureCreated(); }
 
-        public dbBancoQuestoes(DbContextOptions<dbBancoQuestoes> options)
-            : base(options)
-        {
-        }
 
         public virtual DbSet<Author> Author { get; set; }
-        public virtual DbSet<CalibreDB> CalibreDB { get; set; }
         public virtual DbSet<Editor> Editor { get; set; }
         public virtual DbSet<Format> Format { get; set; }
         public virtual DbSet<Publication> Publication { get; set; }
@@ -41,7 +37,7 @@ namespace KnowChico.DB.BancoQuestoes
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseSqlServer("Server=(LocalDB)\\MSSQLLocalDB;Database=BQData;Trusted_Connection=True;");
+                //optionsBuilder.UseSqlServer("Server=(LocalDB)\\MSSQLLocalDB;Database=BQData;Trusted_Connection=True;");
             }
         }
 
@@ -59,24 +55,11 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.AuthorName)
                     .HasMaxLength(200)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.SortAuthorName)
                     .HasMaxLength(220)
-                    .IsUnicode(false);
-            });
-
-            modelBuilder.Entity<CalibreDB>(entity =>
-            {
-                entity.HasKey(e => e.idCalibreDB);
-
-                entity.Property(e => e.idCalibreDB).ValueGeneratedNever();
-
-                entity.Property(e => e.CalibeName).IsUnicode(false);
-
-                entity.Property(e => e.FullPath).IsUnicode(false);
-
-                entity.Property(e => e.Path).IsUnicode(false);
+                    .IsUnicode(true);
             });
 
             modelBuilder.Entity<Editor>(entity =>
@@ -86,11 +69,11 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.Editora)
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.Nome)
                     .HasMaxLength(100)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
             });
 
             modelBuilder.Entity<Format>(entity =>
@@ -99,12 +82,14 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.Format1)
                     .HasMaxLength(10)
-                    .IsUnicode(false)
+                    .IsUnicode(true)
                     .HasColumnName("Format");
 
                 entity.Property(e => e.FormatName)
                     .HasMaxLength(100)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
+
+                entity.HasData(DefaultFormatList());
             });
 
             modelBuilder.Entity<Publication>(entity =>
@@ -112,37 +97,37 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.HasKey(e => e.idPublication)
                     .HasName("PK_Publicacao");
 
-                entity.Property(e => e.AuthorSort).IsUnicode(false);
+                entity.Property(e => e.AuthorSort).IsUnicode(true);
 
-                entity.Property(e => e.CoverPath).IsUnicode(false);
+                entity.Property(e => e.CoverPath).IsUnicode(true);
 
                 entity.Property(e => e.HasCover).HasDefaultValueSql("((0))");
 
-                entity.Property(e => e.ICCN).IsUnicode(false);
+                entity.Property(e => e.ICCN).IsUnicode(true);
 
-                entity.Property(e => e.ISBN).IsUnicode(false);
+                entity.Property(e => e.ISBN).IsUnicode(true);
 
                 entity.Property(e => e.IncludeDate).HasColumnType("date");
 
                 entity.Property(e => e.LastModified)
                     .HasColumnType("datetime")
-                    .HasDefaultValueSql("(getdate())");
+                    .HasDefaultValueSql("DATE('now')");
 
-                entity.Property(e => e.Notes).IsUnicode(false);
+                entity.Property(e => e.Notes).IsUnicode(true);
 
-                entity.Property(e => e.Path).IsUnicode(false);
+                entity.Property(e => e.Path).IsUnicode(true);
 
                 entity.Property(e => e.PublicationDate).HasColumnType("date");
 
-                entity.Property(e => e.PublicationName).IsUnicode(false);
+                entity.Property(e => e.PublicationName).IsUnicode(true);
 
                 entity.Property(e => e.PublicationNick)
                     .HasMaxLength(40)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
-                entity.Property(e => e.SortPublicationName).IsUnicode(false);
+                entity.Property(e => e.SortPublicationName).IsUnicode(true);
 
-                entity.Property(e => e.UUID).HasDefaultValueSql("(newid())");
+                //entity.Property(e => e.UUID).HasDefaultValueSql("(newid())");
             });
 
             modelBuilder.Entity<PublicationAuthor>(entity =>
@@ -173,12 +158,6 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.HasIndex(e => new { e.idCalibreDB, e.idPublication }, "IX_PublicacaoCalibreDB")
                     .IsUnique();
 
-                entity.HasOne(d => d.idCalibreDBNavigation)
-                    .WithMany(p => p.PublicationCalibreDB)
-                    .HasForeignKey(d => d.idCalibreDB)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_PublicacaoCalibreDB_CalibreDB");
-
                 entity.HasOne(d => d.idPublicationNavigation)
                     .WithMany(p => p.PublicationCalibreDB)
                     .HasForeignKey(d => d.idPublication)
@@ -195,9 +174,9 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.Property(e => e.Format)
                     .IsRequired()
                     .HasMaxLength(10)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
-                entity.Property(e => e.FullPathDocument).IsUnicode(false);
+                entity.Property(e => e.FullPathDocument).IsUnicode(true);
 
                 entity.HasOne(d => d.FormatNavigation)
                     .WithMany(p => p.PublicationFormats)
@@ -255,11 +234,11 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.PublisherName)
                     .HasMaxLength(200)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.PublisherSortName)
                     .HasMaxLength(220)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
             });
 
             modelBuilder.Entity<Questao>(entity =>
@@ -269,31 +248,31 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.Apelido)
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.Dificuldade).HasDefaultValueSql("((5))");
 
                 entity.Property(e => e.Editora)
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.Numeracao_Original)
                     .HasMaxLength(10)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
-                entity.Property(e => e.Path).IsUnicode(false);
+                entity.Property(e => e.Path).IsUnicode(true);
 
                 entity.Property(e => e.Publicacao)
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.TipoQuestao).HasDefaultValueSql("((1))");
 
-                entity.Property(e => e.latexOrigin).IsUnicode(false);
+                entity.Property(e => e.latexOrigin).IsUnicode(true);
 
-                entity.Property(e => e.latexQuestao).IsUnicode(false);
+                entity.Property(e => e.latexQuestao).IsUnicode(true);
 
-                entity.Property(e => e.latexResposta).IsUnicode(false);
+                entity.Property(e => e.latexResposta).IsUnicode(true);
 
                 entity.HasOne(d => d.DificuldadeNavigation)
                     .WithMany(p => p.Questao)
@@ -335,11 +314,13 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.Apelido_Dificuldade)
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.Nome_Dificuldade)
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
+
+                entity.HasData(DefaultDificuldadeList());
             });
 
             modelBuilder.Entity<Questao_Imagens>(entity =>
@@ -348,9 +329,9 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.HashTagLabel)
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
-                entity.Property(e => e.Path).IsUnicode(false);
+                entity.Property(e => e.Path).IsUnicode(true);
 
                 entity.HasOne(d => d.IdQuestaoNavigation)
                     .WithMany(p => p.Questao_Imagens)
@@ -367,19 +348,19 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.Property(e => e.Marcacao)
                     .IsRequired()
                     .HasMaxLength(5)
-                    .IsUnicode(false)
+                    .IsUnicode(true)
                     .HasDefaultValueSql("('')");
 
                 entity.Property(e => e.latexItem)
-                    .IsUnicode(false)
+                    .IsUnicode(true)
                     .HasDefaultValueSql("('')");
 
                 entity.Property(e => e.latexOrigin)
-                    .IsUnicode(false)
+                    .IsUnicode(true)
                     .HasDefaultValueSql("('')");
 
                 entity.Property(e => e.latexResposta)
-                    .IsUnicode(false)
+                    .IsUnicode(true)
                     .HasDefaultValueSql("('')");
 
                 entity.HasOne(d => d.IdQuestaoNavigation)
@@ -395,12 +376,14 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.Property(e => e.TipoQuestao).ValueGeneratedNever();
 
                 entity.Property(e => e.Apelido_TipoQuestao)
-                    .HasMaxLength(10)
+                    .HasMaxLength(12)
                     .IsFixedLength(true);
 
                 entity.Property(e => e.Nome_TipoQuestao)
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
+
+                entity.HasData(DefaultTiposQuestoesList());
             });
 
             modelBuilder.Entity<Questoes_Numeracao>(entity =>
@@ -409,11 +392,13 @@ namespace KnowChico.DB.BancoQuestoes
 
                 entity.Property(e => e.Apelido_Numeracao)
                     .HasMaxLength(20)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
 
                 entity.Property(e => e.Nome_Numeracao)
                     .HasMaxLength(50)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
+
+                entity.HasData(DefaultNumeracaoList());
             });
 
             modelBuilder.Entity<Tag>(entity =>
@@ -426,12 +411,97 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.Property(e => e.TagName)
                     .IsRequired()
                     .HasMaxLength(200)
-                    .IsUnicode(false);
+                    .IsUnicode(true);
             });
 
             OnModelCreatingPartial(modelBuilder);
         }
 
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+        private List<Format> DefaultFormatList()
+        {
+            return new List<Format>()
+            {
+                new Format() { Format1 = "azw3", FormatName="Kindle AZW3" },
+                new Format() { Format1 = "azw4", FormatName="Kindle AZW4" },
+                new Format() { Format1 = "cbr", FormatName="Gibi CBR" },
+                new Format() { Format1 = "chm", FormatName="Help CHM" },
+                new Format() { Format1 = "epub", FormatName="E-Pub" },
+                new Format() { Format1 = "kfx", FormatName="Kindle FX" },
+                new Format() { Format1 = "mobi", FormatName="Kindle Mobi" },
+                new Format() { Format1 = "pdf", FormatName="PDF" },
+            };
+        }
+
+        private List<Questao_Dificuldade> DefaultDificuldadeList()
+        {
+            return new List<Questao_Dificuldade>()
+            {
+                new Questao_Dificuldade() {  Dificuldade= 0 , Apelido_Dificuldade="Muito Fácil"  , Nome_Dificuldade="Muito Fácil"   },
+                new Questao_Dificuldade() {  Dificuldade= 2 , Apelido_Dificuldade="Fácil"        , Nome_Dificuldade="Fácil"         },
+                new Questao_Dificuldade() {  Dificuldade= 5 , Apelido_Dificuldade="Médio"        , Nome_Dificuldade="Médio"         },
+                new Questao_Dificuldade() {  Dificuldade= 7 , Apelido_Dificuldade="Difícil"      , Nome_Dificuldade="Difícil"       },
+                new Questao_Dificuldade() {  Dificuldade= 10, Apelido_Dificuldade="Muito Difícil", Nome_Dificuldade="Muito Difícil" },
+            };
+        }
+
+        private List<Questoes_Numeracao> DefaultNumeracaoList()
+        {
+            return new List<Questoes_Numeracao>()
+            {
+                new Questoes_Numeracao() { Numeracao =  0 , Nome_Numeracao = "Numeração Indo Arábica", Apelido_Numeracao = "Normal" },
+                new Questoes_Numeracao() { Numeracao = 13 , Nome_Numeracao = "Numeração Romana"      , Apelido_Numeracao = "Romano" },
+                new Questoes_Numeracao() { Numeracao = 27 , Nome_Numeracao = "Letras"                , Apelido_Numeracao = "Letras" },
+            };
+        }
+
+        private List<Questao_Tipo> DefaultTiposQuestoesList()
+        {
+            return new List<Questao_Tipo>()
+            {
+                new Questao_Tipo() { TipoQuestao = -10, Nome_TipoQuestao = "Capitulo"                       , Apelido_TipoQuestao = "Capítulo   "  },
+                new Questao_Tipo() { TipoQuestao = - 9, Nome_TipoQuestao = "Seção"                          , Apelido_TipoQuestao = "Seção      "  },
+                new Questao_Tipo() { TipoQuestao = - 8, Nome_TipoQuestao = "SubSeção"                       , Apelido_TipoQuestao = "SubSeção   "  },
+                new Questao_Tipo() { TipoQuestao = - 7, Nome_TipoQuestao = "SubSubSeção"                    , Apelido_TipoQuestao = "SubSubSeçã0"  },
+                new Questao_Tipo() { TipoQuestao = - 1, Nome_TipoQuestao = "Grupo de Questões"              , Apelido_TipoQuestao = "Grupo      "  },
+                new Questao_Tipo() { TipoQuestao =   1, Nome_TipoQuestao = "Discursiva"                     , Apelido_TipoQuestao = "Discursiva "  },
+                new Questao_Tipo() { TipoQuestao =   2, Nome_TipoQuestao = "5 Alternativas"                 , Apelido_TipoQuestao = "5 itens    "  },
+                new Questao_Tipo() { TipoQuestao =   3, Nome_TipoQuestao = "Classifique em Verdadeiro/Falso", Apelido_TipoQuestao = "V/F        "  },
+                new Questao_Tipo() { TipoQuestao =   4, Nome_TipoQuestao = "Resolva os itens"               , Apelido_TipoQuestao = "Resolva    "  },
+                new Questao_Tipo() { TipoQuestao =   5, Nome_TipoQuestao = "Padrão CESPE"                   , Apelido_TipoQuestao = "CESPE      "  },
+                new Questao_Tipo() { TipoQuestao =   6, Nome_TipoQuestao = "Múltiplas Questões Certas"      , Apelido_TipoQuestao = "Múltipla   "  },
+                new Questao_Tipo() { TipoQuestao =   7, Nome_TipoQuestao = "Somatório de Itens Certos"      , Apelido_TipoQuestao = "Somatório  "  },
+
+            };
+        }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -15,6 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 using KnowChico.Screenshot;
 using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
+using KnowChico.DB.BancoQuestoesAdmin;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -23,7 +24,9 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class MainWindow : RibbonWindow
     {
-        dbBancoQuestoes db = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>(); //. //DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        private dbBancoQuestoes db = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>(); //. //DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        private dbAdminConfigs dbAdminConfigs = GlobalVariables.serviceProvider?.GetService<dbAdminConfigs>();
+
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();
 
@@ -106,19 +109,22 @@ namespace BancoQuestoesWPF.Windows
         {
             CalibreBooksWindow cbw = new CalibreBooksWindow();
             books b = cbw.SelecionarBook();
-            Publication pub = b.GeneratePublication(db);
-            CalibreDB cdb = db.CalibreDB.FirstOrDefault();
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            if (b != null)
+            {
+                Publication pub = b.GeneratePublication(db);
+                BibliotecasCalibre cdb = dbAdminConfigs.BibliotecasCalibres.FirstOrDefault();
+                db.SaveChangesAsync().GetAwaiter().GetResult();
             
 
-            PublicationCalibreDB pcdb = new PublicationCalibreDB()
-            {
-                idCalibreDB = cdb.idCalibreDB,
-                idPublication = pub.idPublication
-            };
-            db.Entry(pcdb).State = EntityState.Added;
-            db.SaveChangesAsync().GetAwaiter().GetResult();
-            Tab0.AddNewPublication(pub);
+                PublicationCalibreDB pcdb = new PublicationCalibreDB()
+                {
+                    idCalibreDB = cdb.idCalibreDB,
+                    idPublication = pub.idPublication
+                };
+                db.Entry(pcdb).State = EntityState.Added;
+                db.SaveChangesAsync().GetAwaiter().GetResult();
+                Tab0.AddNewPublication(pub);
+            }
         }
 
     }

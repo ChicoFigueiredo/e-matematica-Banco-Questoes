@@ -6,6 +6,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using KnowChico.DB.LatexSimbols;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
 {
@@ -14,16 +16,7 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
     /// </summary>
     public partial class LatexAutoCompleteControl : UserControl
     {
-        private dbBancoQuestoesAdmin dbAdm { get; set; } = DBModels.CreateBancoQuestoesAdminContext();
-        public static DependencyProperty CancelTextProperty =
-            DependencyProperty.Register("dbAdm", typeof(dbBancoQuestoesAdmin), typeof(LatexAutoCompleteControl),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                LatexAutoCompleteControl target = (LatexAutoCompleteControl)obj;
-                target.dbAdm = (dbBancoQuestoesAdmin)args.NewValue;
-            })
-        );
+        private dbLatexMetadata dbLatexMetadata { get; set; } = GlobalVariables.serviceProvider.GetService<dbLatexMetadata>(); //DBModels.CreateBancoQuestoesAdminContext();
 
         private ObservableCollection<LatexAutoComplete> ListFull;
         public event EventHandler CallClose;
@@ -31,7 +24,7 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
         public LatexAutoCompleteControl()
         {
             InitializeComponent();
-            ListFull = new ObservableCollection<LatexAutoComplete>(dbAdm.LatexAutoComplete.ToList<LatexAutoComplete>());
+            ListFull = new ObservableCollection<LatexAutoComplete>(dbLatexMetadata.LatexAutoCompletes.ToList<LatexAutoComplete>());
             ListFull.CollectionChanged += ListFull_CollectionChanged;
             gridLatexAutoComplete.ItemsSource = ListFull;
             if (ListFull.Count > 0)
@@ -53,8 +46,8 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
                         ObservableCollection<LatexAutoComplete> filteredList = (gridLatexAutoComplete.ItemsSource as ObservableCollection<LatexAutoComplete>);
                         foreach (LatexAutoComplete lac in e.OldItems)
                         {
-                            dbAdm.Remove(lac);
-                            dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbLatexMetadata.Remove(lac);
+                            dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
                             filteredList.Remove(lac);
                             ListFull.Remove(lac);
                         }
@@ -116,13 +109,13 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
         {
             if (DataContext is LatexAutoComplete)
             {
-                if (dbAdm.ChangeTracker.HasChanges())
-                    dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                if (dbLatexMetadata.ChangeTracker.HasChanges())
+                    dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
             } else
             {
                 //LatexAutoComplete newRow = (LatexAutoComplete)gridLatexAutoComplete.SelectedItem;
-                //dbAdm.Entry<LatexAutoComplete>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                //dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                //dbLatexMetadata.Entry<LatexAutoComplete>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                //dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
             }
         }
 
@@ -140,7 +133,7 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
                 PrimaryPriority = 0,
                 Text = ""
             };
-            newLAC = dbAdm.Add<LatexAutoComplete>(newLAC).Entity;
+            newLAC = dbLatexMetadata.Add<LatexAutoComplete>(newLAC).Entity;
             DataContext = newLAC;
             ListFull.Add(newLAC);
             //gridLatexAutoComplete.ItemsSource = ListFull;
@@ -158,8 +151,8 @@ namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
                 LatexAutoComplete deleteRow = (LatexAutoComplete)DataContext;
                 try
                 {
-                    dbAdm.LatexAutoComplete.Remove(deleteRow);
-                    dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                    dbLatexMetadata.LatexAutoCompletes.Remove(deleteRow);
+                    dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
                     ObservableCollection<LatexAutoComplete> filteredList = (gridLatexAutoComplete.ItemsSource as ObservableCollection<LatexAutoComplete>);
                     int index = filteredList.IndexOf(deleteRow);
                     ListFull.Remove(deleteRow);

@@ -33,85 +33,86 @@ namespace z_Helpers_Consoles_Banco_Questões
             using (var db = new dbLatexMetadata(databaseName))
             {
                 db.Database.EnsureCreated();
-                CaptureFromTexEditorImages(db);
-                CaptureAutocomplete(db);
-                CaptureIcons(db);
+                // Evitar usar por aciende
+                //CaptureFromTexEditorImages(db);
+                //CaptureAutocomplete(db);
+                //CaptureIcons(db);
                 return;
 
             }
         }
 
 
-        private static void CaptureIcons(dbLatexMetadata db)
-        {
-            dbBancoQuestoesAdmin ori = new dbBancoQuestoesAdmin(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
-            ori.LatexIconMenu_Group.ToList().ForEach(g =>
-            {
-                var lg = new KnowChico.DB.LatexSimbols.LatexIconMenu_Group()
-                {
-                    idLatexIconMenu_Group = g.idLatexIconMenu_Group,
-                    iOrdem = g.iOrdem,
-                    vGrupo = g.vGrupo,
-                };
-                db.LatexIconMenu_Groups.Add(lg);
-                Console.WriteLine(@$" Group >> {lg.vGrupo}");
-            });
+        //private static void CaptureIcons(dbLatexMetadata db)
+        //{
+        //    dbAdminConfigs ori = new dbAdminConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
+        //    ori.LatexIconMenu_Group.ToList().ForEach(g =>
+        //    {
+        //        var lg = new KnowChico.DB.LatexSimbols.LatexIconMenu_Group()
+        //        {
+        //            idLatexIconMenu_Group = g.idLatexIconMenu_Group,
+        //            iOrdem = g.iOrdem,
+        //            vGrupo = g.vGrupo,
+        //        };
+        //        db.LatexIconMenu_Groups.Add(lg);
+        //        Console.WriteLine(@$" Group >> {lg.vGrupo}");
+        //    });
 
-            ori.LatexIconMenu_SubGroup.ToList().ForEach(sg =>
-            {
-                var lsg = new KnowChico.DB.LatexSimbols.LatexIconMenu_SubGroup()
-                {
-                    idLatexIconMenu_SubGroup = sg.idLatexIconMenu_SubGroup,
-                    idLatexIconMenu_Group = sg.idLatexIconMenu_Group,
-                    vSubGrupo = sg.vSubGrupo,
-                    iOrdem = sg.iOrdem
-                };
-                db.LatexIconMenu_SubGroups.Add(lsg);
-                Console.WriteLine(@$" SubGroup >> {lsg.vSubGrupo}");
-            });
+        //    ori.LatexIconMenu_SubGroup.ToList().ForEach(sg =>
+        //    {
+        //        var lsg = new KnowChico.DB.LatexSimbols.LatexIconMenu_SubGroup()
+        //        {
+        //            idLatexIconMenu_SubGroup = sg.idLatexIconMenu_SubGroup,
+        //            idLatexIconMenu_Group = sg.idLatexIconMenu_Group,
+        //            vSubGrupo = sg.vSubGrupo,
+        //            iOrdem = sg.iOrdem
+        //        };
+        //        db.LatexIconMenu_SubGroups.Add(lsg);
+        //        Console.WriteLine(@$" SubGroup >> {lsg.vSubGrupo}");
+        //    });
 
-            ori.LatexIconMenu.ToList().ForEach(i =>
-            {
-                var li = new KnowChico.DB.LatexSimbols.LatexIconMenu()
-                {
-                    idLatexIcon_Menu = i.idLatexIcon_Menu,
-                    idLatexIconMenu_SubGroup = i.idLatexIconMenu_SubGroup,
-                    vNome = i.vNome,
-                    iOrdem = i.iOrdem,
-                    vImagemBase64 = i.vImagemBase64,
-                    vKeyShortcut = i.vKeyShortcut,
-                    vTemplateLatex = i.vTemplateLatex
-                };
-                db.LatexIconMenus.Add(li);
-                Console.WriteLine(@$" Icon >> {li.vNome}");
-            });
-
-
-            db.SaveChangesAsync().GetAwaiter().GetResult();
-        }
+        //    ori.LatexIconMenu.ToList().ForEach(i =>
+        //    {
+        //        var li = new KnowChico.DB.LatexSimbols.LatexIconMenu()
+        //        {
+        //            idLatexIcon_Menu = i.idLatexIcon_Menu,
+        //            idLatexIconMenu_SubGroup = i.idLatexIconMenu_SubGroup,
+        //            vNome = i.vNome,
+        //            iOrdem = i.iOrdem,
+        //            vImagemBase64 = i.vImagemBase64,
+        //            vKeyShortcut = i.vKeyShortcut,
+        //            vTemplateLatex = i.vTemplateLatex
+        //        };
+        //        db.LatexIconMenus.Add(li);
+        //        Console.WriteLine(@$" Icon >> {li.vNome}");
+        //    });
 
 
+        //    db.SaveChangesAsync().GetAwaiter().GetResult();
+        //}
 
-        private static void CaptureAutocomplete(dbLatexMetadata db)
-        {
-            dbBancoQuestoesAdmin ori = new dbBancoQuestoesAdmin(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
-            ori.LatexAutoComplete.ToList().ForEach(a =>
-            {
-                var ac = new KnowChico.DB.LatexSimbols.LatexAutoComplete()
-                {
-                    //idLatexAutoComplete = a.idLatexAutoComplete,
-                    AutoComplete = a.AutoComplete,
-                    Content = a.Content,
-                    Description = a.Description,
-                    PrimaryPriority = (double) (a.PrimaryPriority ?? 0),
-                    Text = a.Text,
-                    UseCount = 0
-                };
-                db.LatexAutoCompletes.Add(ac);
-                Console.WriteLine(@$" AutoComplete >> {ac.AutoComplete} = {ac.Content.Replace('\n', ' ').Replace('\r', ' ')}");
-            });
-            db.SaveChangesAsync().GetAwaiter().GetResult();
-        }
+
+
+        //private static void CaptureAutocomplete(dbLatexMetadata db)
+        //{
+        //    dbAdminConfigs ori = new dbAdminConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
+        //    ori.LatexAutoComplete.ToList().ForEach(a =>
+        //    {
+        //        var ac = new KnowChico.DB.LatexSimbols.LatexAutoComplete()
+        //        {
+        //            //idLatexAutoComplete = a.idLatexAutoComplete,
+        //            AutoComplete = a.AutoComplete,
+        //            Content = a.Content,
+        //            Description = a.Description,
+        //            PrimaryPriority = (double) (a.PrimaryPriority ?? 0),
+        //            Text = a.Text,
+        //            UseCount = 0
+        //        };
+        //        db.LatexAutoCompletes.Add(ac);
+        //        Console.WriteLine(@$" AutoComplete >> {ac.AutoComplete} = {ac.Content.Replace('\n', ' ').Replace('\r', ' ')}");
+        //    });
+        //    db.SaveChangesAsync().GetAwaiter().GetResult();
+        //}
 
 
 

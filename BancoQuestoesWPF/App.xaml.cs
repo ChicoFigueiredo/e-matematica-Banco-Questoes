@@ -21,6 +21,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Markup;
+using KnowChico.DB.LatexSimbols;
 
 namespace BancoQuestoesWPF
 {
@@ -60,9 +61,15 @@ namespace BancoQuestoesWPF
                     services.AddHostedService<Worker>();
                     services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());
                     services.AddSingleton<MonitorLoop>();
-                    services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
-                    services.AddDbContext<dbBancoQuestoesAdmin>(options => { options.UseSqlServer(DBModels.connQuestionsAdmin); });
+                    //services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
                     services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
+                    
+                    services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlite("DataSource=default.knowchico"); });
+                    services.AddDbContext<dbAdminConfigs>(options => { options.UseSqlite("DataSource=config_knowchico.db"); });
+                    
+                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.db")).FullName;
+                    services.AddDbContext<dbLatexMetadata>(options => { options.UseSqlite($"DataSource={strLatexMetadataFile}"); });
+
                     //services.AddSingleton<LatexRender>();
                     services.AddSingleton<MainWindow>();
                 }).Build();
@@ -80,6 +87,8 @@ namespace BancoQuestoesWPF
             CultureInfo.DefaultThreadCurrentUICulture = vCulture;
 
             FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
+
+            dbAdminConfigs dbAdminConfigs = GlobalVariables.serviceProvider.GetService<dbAdminConfigs>();
 
             var mainWindow = GlobalVariables.serviceProvider.GetService<MainWindow>();
             mainWindow.Show();

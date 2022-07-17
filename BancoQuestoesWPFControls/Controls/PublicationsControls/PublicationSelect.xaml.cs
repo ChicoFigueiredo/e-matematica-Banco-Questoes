@@ -177,8 +177,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             else
             {
                 //Publication newRow = (Publication)gridPublication.SelectedItem;
-                //dbAdm.Entry<Publication>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
-                //dbAdm.SaveChangesAsync().GetAwaiter().GetResult();
+                //dbLatexMetadata.Entry<Publication>(newRow).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                //dbLatexMetadata.SaveChangesAsync().GetAwaiter().GetResult();
             }
         }
 

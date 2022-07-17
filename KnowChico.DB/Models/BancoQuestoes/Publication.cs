@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 #nullable disable
 
@@ -27,7 +28,9 @@ namespace KnowChico.DB.BancoQuestoes
         public string ICCN { get; set; }
         public string Path { get; set; }
         public long? Flags { get; set; }
-        public Guid UUID { get; set; }
+        
+        public Guid UUID { get; set; } = Guid.NewGuid();
+
         public bool? HasCover { get; set; }
         public DateTime LastModified { get; set; }
         public string Notes { get; set; }

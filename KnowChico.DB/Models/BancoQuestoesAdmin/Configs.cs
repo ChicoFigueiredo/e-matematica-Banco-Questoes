@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 #nullable disable
 
@@ -7,7 +9,10 @@ namespace KnowChico.DB.BancoQuestoesAdmin
 {
     public partial class Configs
     {
-        public byte idConfigs { get; set; }
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public byte IdConfig { get; set; }
+
         public string PastaPadraoQuestoes { get; set; }
         public int DPIPadraoOCR { get; set; }
         public string SqliteCalibrePadrao { get; set; }

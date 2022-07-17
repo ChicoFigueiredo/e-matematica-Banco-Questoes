@@ -17,7 +17,7 @@ namespace BancoQuestoesWPF.Windows
     public partial class WinOptions : RibbonWindow
     {
         dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
-        dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
+        dbAdminConfigs dbAdmin = DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
 
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();

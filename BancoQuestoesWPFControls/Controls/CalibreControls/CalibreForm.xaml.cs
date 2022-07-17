@@ -1,5 +1,4 @@
-﻿using KnowChico.DB.BancoQuestoes;
-using KnowChico.DB.BancoQuestoesAdmin;
+﻿using KnowChico.DB.BancoQuestoesAdmin;
 using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
 using System;
@@ -60,7 +59,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
         private void AutoSaveDatabaseData(object sender, EventArgs e)
         {
             //this.InputBindings.Count;
-            if (DataContext is CalibreDB)
+            if (DataContext is BibliotecasCalibre)
             {
                 CallSaveChanges?.Invoke(sender, e);
             }
@@ -106,7 +105,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
                 if (fi.Length>0 && fi.Name.ToLower() == "metadata.db")
                 {
                     this.txtFolder.Text = fi.DirectoryName;
-                    (DataContext as CalibreDB).Path = fi.DirectoryName;
+                    (DataContext as BibliotecasCalibre).Path = fi.DirectoryName;
                     CallSaveChanges?.Invoke(sender, e);
                 }
                 else

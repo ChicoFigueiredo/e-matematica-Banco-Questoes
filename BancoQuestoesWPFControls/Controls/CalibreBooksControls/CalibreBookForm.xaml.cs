@@ -1,5 +1,4 @@
-﻿using KnowChico.DB.BancoQuestoes;
-using KnowChico.DB.BancoQuestoesAdmin;
+﻿using KnowChico.DB.BancoQuestoesAdmin;
 using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
 using System;
@@ -98,7 +97,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
         private void AutoSaveDatabaseData(object sender, EventArgs e)
         {
             //this.InputBindings.Count;
-            if (DataContext is CalibreDB)
+            if (DataContext is BibliotecasCalibre)
             {
                 CallSaveChanges?.Invoke(sender, e);
             }

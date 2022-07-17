@@ -14,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using KnowChico.DB.BancoQuestoesAdmin;
 
 namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
 {
@@ -22,16 +23,16 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
     /// </summary>
     public partial class CalibreBooksWindow : Window
     {
-        dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext();
-        CalibreDB CalibreLibrary;
+        dbAdminConfigs db = new("configs.db"); //DBModels.CreateBancoQuestoesContext();
+        BibliotecasCalibre CalibreLibrary;
 
-        public CalibreBooksWindow(CalibreDB calibre=null)
+        public CalibreBooksWindow(BibliotecasCalibre calibre =null)
         {
             InitializeComponent();
             if (calibre != null)
                 CalibreLibrary = calibre;
             else
-                CalibreLibrary = db.CalibreDB.FirstOrDefault();
+                CalibreLibrary = db.BibliotecasCalibres.FirstOrDefault();
 
             dbCalibre CalibreConn = DBModels.CreatedbCalibreContext(CalibreLibrary.FullPath);
 

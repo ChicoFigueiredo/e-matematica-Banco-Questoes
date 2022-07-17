@@ -37,16 +37,16 @@ namespace KnowChico.DB.Classes
             return new dbBancoQuestoes(optionsBuilder.Options);
         }
 
-        public static dbBancoQuestoesAdmin CreateBancoQuestoesAdminContext(string AdminMDFName="", string AdminMDFPath="")
+        public static dbAdminConfigs CreateBancoQuestoesAdminContext(string AdminMDFName="", string AdminMDFPath="")
         {
-            var optionsBuilder = new DbContextOptionsBuilder<dbBancoQuestoesAdmin>();
+            var optionsBuilder = new DbContextOptionsBuilder<dbAdminConfigs>();
         
             if (AdminMDFName.Trim() != "" && AdminMDFPath.Trim() != "")
                 optionsBuilder.UseSqlServer(@$"Server=(LocalDB)\MSSQLLocalDB;Trusted_Connection=Yes;Database={AdminMDFName};AttachDbFilename={AdminMDFPath}");
             else
                 optionsBuilder.UseSqlServer(connQuestionsAdmin);
 
-            return new dbBancoQuestoesAdmin(optionsBuilder.Options);
+            return new dbAdminConfigs(optionsBuilder.Options);
 
         }
 

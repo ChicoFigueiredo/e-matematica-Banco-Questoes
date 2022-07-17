@@ -254,8 +254,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls
             }
 
             db.SaveChangesAsync().GetAwaiter().GetResult();
-
-            questaoSelecionada.IsExpanded = true;
+            if (questaoSelecionada != null)
+                questaoSelecionada.IsExpanded = true;
             q.IsExpanded = true;
 
             treeQuestions.Items.Refresh();
