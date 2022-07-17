@@ -10,3 +10,5 @@ T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\obj\Debug\net6.0-window
 T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\obj\Debug\net6.0-windows\refint\KnowChico.ToolKit.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\obj\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\obj\Debug\net6.0-windows\ref\KnowChico.ToolKit.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\bin\Debug\net6.0-windows\KnowChico.ToolKit.runtimeconfig.json
+T:\e-matematica\banco-questoes.windows\KnowChico.ToolKit\obj\Debug\net6.0-windows\KnowChico.ToolKit.genruntimeconfig.cache

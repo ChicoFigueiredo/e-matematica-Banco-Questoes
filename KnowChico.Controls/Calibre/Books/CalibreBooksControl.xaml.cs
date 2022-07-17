@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Collections.ObjectModel;
 using KnowChico.DB.Calibre;
 using KnowChico.DB.Classes;
+using System.Data.Entity;
 
 namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
 {
@@ -31,7 +32,8 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
         public CalibreBooksControl()
         {
             InitializeComponent();
-            ListFull = new ObservableCollection<books>(dbCalibreConn.books.ToList<books>());
+            var listbooks = dbCalibreConn.books.ToList<books>();
+            ListFull = new ObservableCollection<books>(listbooks);
             ListFull.CollectionChanged += ListFull_CollectionChanged;
             gridbooks.ItemsSource = ListFull;
             if (ListFull.Count > 0)
@@ -162,18 +164,18 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
 
         private void booksForm_CallAddNew(object sender, EventArgs e)
         {
-            books newLAC = new books()
-            {
-            };
-            newLAC = dbCalibreConn.Add<books>(newLAC).Entity;
-            DataContext = newLAC;
-            ListFull.Add(newLAC);
-            gridbooks.ItemsSource = ListFull;
-            ObservableCollection<books> filteredList = (gridbooks.ItemsSource as ObservableCollection<books>);
-            if (filteredList != ListFull)
-                (gridbooks.ItemsSource as ObservableCollection<books>).Add(newLAC);
-            gridbooks.SelectedItem = newLAC;
-            gridbooks.ScrollIntoView(gridbooks.SelectedItem);
+            //books newLAC = new books()
+            //{
+            //};
+            //newLAC = dbCalibreConn.Add<books>(newLAC).Entity;
+            //DataContext = newLAC;
+            //ListFull.Add(newLAC);
+            //gridbooks.ItemsSource = ListFull;
+            //ObservableCollection<books> filteredList = (gridbooks.ItemsSource as ObservableCollection<books>);
+            //if (filteredList != ListFull)
+            //    (gridbooks.ItemsSource as ObservableCollection<books>).Add(newLAC);
+            //gridbooks.SelectedItem = newLAC;
+            //gridbooks.ScrollIntoView(gridbooks.SelectedItem);
         }
 
         private void booksForm_CallDelete(object sender, EventArgs e)

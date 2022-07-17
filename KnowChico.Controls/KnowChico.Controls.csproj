@@ -110,6 +110,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Assets\Latex\Latex.xshd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Latex\LatexAutoComplete.JSON">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Latex\LatexAutoComplete.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Latex\LatexMetadata.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <Page Update="Bibliotecas\BibliotecaListSelect.xaml">
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
       <SubType>Designer</SubType>
@@ -194,6 +209,11 @@
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Update="Styles\datagrid-purple.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
     </Page>
     <Page Update="Styles\datagrid-azul.xaml">
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>

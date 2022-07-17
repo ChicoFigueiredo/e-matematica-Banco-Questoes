@@ -67,7 +67,7 @@
     <SolidColorBrush x:Key="GlyphBrush" Color="#FF527DB5"/>
 
 
-    <SolidColorBrush x:Key="AlternateBackgroundBrush" Color="#FFBFDBFF"/>
+    <SolidColorBrush x:Key="AlternateBackgroundBrush" Color="#FFE1CCEC"/>
     <SolidColorBrush x:Key="ControlContentBrush" Color="#FFE0EAF6"/>
 
 

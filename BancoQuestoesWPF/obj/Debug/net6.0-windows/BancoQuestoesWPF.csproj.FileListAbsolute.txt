@@ -142,3 +142,13 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\ref\BancoQuestoesWPF.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\EntityFramework.SqlServer.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\EntityFramework.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\System.Data.SqlClient.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-arm64\native\sni.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x64\native\sni.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x86\native\sni.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\Castle.Core.dll
+T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\Microsoft.EntityFrameworkCore.Proxies.dll

@@ -90,3 +90,8 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\ref\KnowChico.Controls.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\Latex.xshd
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.JSON
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.txt
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexMetadata.db
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\datagrid-purple.baml

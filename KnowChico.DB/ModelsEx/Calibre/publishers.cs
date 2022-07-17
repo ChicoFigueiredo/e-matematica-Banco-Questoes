@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using KnowChico.DB.BancoQuestoes;
+using System.ComponentModel.DataAnnotations.Schema;
 
 
 #nullable disable
@@ -11,6 +12,18 @@ namespace KnowChico.DB.Calibre
 {
     public partial class publishers
     {
+
+        public publishers()
+        {
+            this.Books = new List<books>();
+        }
+
+        [NotMapped]
+        public virtual ICollection<books> Books { get; set; }
+
+        [NotMapped]
+        public virtual ICollection<books_publishers_link> BookPublishers { get; set; }
+
         public Publisher GeneratePublisher(dbBancoQuestoes dbQuestion = null, bool SaveDatabase = true)
         {
             Publisher pu;

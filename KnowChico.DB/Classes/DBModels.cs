@@ -2,6 +2,7 @@
 using KnowChico.DB.BancoQuestoesAdmin;
 using KnowChico.DB.Calibre;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Proxies;
 using System;
 using System.IO;
 
@@ -54,6 +55,7 @@ namespace KnowChico.DB.Classes
         public static dbCalibre CreatedbCalibreContext(string PathCalibreFile="") {
             dbCalibre dbC;
             var optionsBuilder = new DbContextOptionsBuilder<dbCalibre>();
+            optionsBuilder.UseLazyLoadingProxies();
             if (PathCalibreFile.Trim() != "")
             {
                 if (File.Exists(PathCalibreFile))

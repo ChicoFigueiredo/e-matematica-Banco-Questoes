@@ -6,6 +6,12 @@ using System.Linq;
 using KnowChico.DB.BancoQuestoes;
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
+using KnowChico.ToolKit.Helpers;
+using System.Data.Entity.Core.Objects.DataClasses;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore.Infrastructure.Internal;
+using Microsoft.EntityFrameworkCore.Proxies.Internal;
+using System.IO;
 
 #nullable disable
 
@@ -13,78 +19,54 @@ namespace KnowChico.DB.Calibre
 {
     public partial class books
     {
-        private static dbCalibre db = DBModels.CreatedbCalibreContext();
+        //private static dbCalibre db = DBModels.CreatedbCalibreContext();
 
+        private dbCalibre db;
         private bool _unlockExtensions = false;
         public bool getUnlockExtensions => _unlockExtensions;
         public bool setUnlockExtensions(bool u) => _unlockExtensions = u;
 
-        private string _authors_string_list = null;
-        public string authors_string_list
-        {
-            get
-            {
-                if (_authors_string_list == null) { 
-                    IEnumerable<string> authors = (IEnumerable<string>)(
-                        from ab in db.books_authors_link
-                        join a in db.authors on ab.author equals a.id
-                        where ab.book == this.id
-                        select new { a.name }
-                    ).Select(s => s.name).ToList<string>();
-                    _authors_string_list = authors.Count() > 0 ? authors.Aggregate<string>((acc, next) => acc + ", " + next) : "";
-                }
 
-                return _authors_string_list;
-            }
+        public books(dbCalibre _db)
+        {
+            db = _db;
+            this.Authors = new List<authors>();
+            this.Tags = new List<tags>();
+            this.Publishers = new List<publishers>();
         }
 
-        //public List<authors> Authors { get => db.authors.in.Where(a => a. ) }
+        [NotMapped]
+        public virtual ICollection<authors> Authors { get; set; }
+        [NotMapped]
+        public virtual ICollection<tags> Tags { get; set; }
+        [NotMapped]
+        public virtual ICollection<publishers> Publishers { get; set; }
+        [NotMapped]
+        public virtual ICollection<data> Datas { get; set; }
 
 
-        private string _tags_string_list = null;
-        public string tags_string_list
-        {
-            get
-            {
-                if (_tags_string_list == null)
-                {
-                    IEnumerable<string> tags = (IEnumerable<string>)(
-                        from tb in db.books_tags_link
-                        join t in db.tags on tb.tag equals t.id
-                        where tb.book == this.id
-                        select new { t.name }
-                    ).Select(s => s.name).ToList<string>();
-                    _tags_string_list = tags.Count() > 0 ? tags.Aggregate<string>((acc, next) => acc + ", " + next) : "";
-                }
+        [NotMapped]
+        public virtual ICollection<books_authors_link> BookAuthors { get; set; }
+        [NotMapped]
+        public virtual ICollection<books_tags_link> BookTags { get; set; }
+        [NotMapped]
+        public virtual ICollection<books_publishers_link> BookPublishers { get; set; }
 
-                return _tags_string_list;
-            }
-        }
+        [NotMapped]
+        public string authors_string_list { get => this.Authors?.Count > 0 ? (new List<authors>(this.Authors)).Select(s => s.name).Aggregate<string>((acc, next) => acc + ", " + next) : ""; }
+        
+        [NotMapped]
+        public string tags_string_list { get =>  this.Tags?.Count > 0 ? (new List<tags>(this.Tags)).Select(s => s.name).Aggregate<string>((acc, next) => acc + ", " + next) : ""; }
 
-        private string _publishers_string_list = null;
-        public string publishers_string_list
-        {
-            get
-            {
-                if (_publishers_string_list == null)
-                {
-                    IEnumerable<string> tags = (IEnumerable<string>)(
-                        from pb in db.books_tags_link
-                        join p in db.publishers on pb.tag equals p.id
-                        where pb.book == this.id
-                        select new { p.name }
-                    ).Select(s => s.name).ToList<string>();
-                    _publishers_string_list = tags.Count() > 0 ? tags.Aggregate<string>((acc, next) => acc + ", " + next) : "";
-                }
+        [NotMapped]
+        public string publishers_string_list { get => this.Publishers?.Count > 0 ? (new List<publishers>(this.Publishers)).Select(s => s.name).Aggregate<string>((acc, next) => acc + ", " + next) : ""; }
 
-                return _publishers_string_list;
-            }
-        }
-
-        public string CoverFilePath { get => $@"{db.dbCalibrePath}/{this.path}/cover.jpg"; }
+        [NotMapped]
+        public string CoverFilePath => Path.Combine(db?.dbCalibrePath ?? "", $@"/{this.path}/cover.jpg".Replace("//", "/").Replace(@"\", "/")) ; 
 
         private static DateTime dataVazia = new DateTime(101, 1, 1);
 
+        [NotMapped]
         public DateTime? pubdate_datetime
         {
             get
@@ -100,6 +82,7 @@ namespace KnowChico.DB.Calibre
             }
         }
 
+        [NotMapped]
         public DateTime? timestamp_datetime
         {
             get
@@ -115,80 +98,18 @@ namespace KnowChico.DB.Calibre
             }
         }
 
-        public List<authors> list_authors
-        {
-            get
-            {
-                if (this.getUnlockExtensions)
-                {
-                    var qauts =
-                        from ab in db.books_authors_link
-                        join a in db.authors on ab.author equals a.id
-                        where ab.book == this.id
-                        select new authors() { id = a.id, name = a.name, sort = a.sort };
+        [NotMapped]
+        public List<authors> list_authors => this.Authors.ToList();
 
-                    List<authors> aut = qauts.ToList<authors>();
+        [NotMapped]
+        public List<tags> list_tags => this.Tags.ToList();
 
-                    return aut;
-                }
-                return null;
-            }
-        }
+        [NotMapped]
+        public List<publishers> list_publishers => this.Publishers.ToList();
 
-        public List<tags> list_tags
-        {
-            get
-            {
-                if (this.getUnlockExtensions)
-                {
-                    var qtgs =
-                         from tb in db.books_tags_link
-                         join t in db.tags on tb.tag equals t.id
-                         where tb.book == this.id
-                         select new tags() { id = t.id, name = t.name };
+        [NotMapped]
+        public List<data> list_data => this.Datas.ToList();
 
-                    List<tags> tgs = qtgs.ToList<tags>();
-
-                    return tgs;
-                }
-                return null;
-            }
-        }
-
-        public List<publishers> list_publishers
-        {
-            get
-            {
-                if (this.getUnlockExtensions)
-                {
-                    var qps =
-                        from pb in db.books_publishers_link
-                        join p in db.publishers on pb.publisher equals p.id
-                        where pb.book == this.id
-                        select new publishers { id = p.id, name = p.name, sort = p.sort };
-
-                    List<publishers> ps = qps.ToList<publishers>();
-
-                    return ps;
-                }
-                return null;
-            }
-        }
-
-
-        public List<data> list_data
-        {
-            get
-            {
-                if (this.getUnlockExtensions)
-                {
-                    long id_book = this.id;
-                    List<data> pd = db.data.Where(w => w.book == id_book).Select(s => new data { book = s.book, format = s.format, name = s.name, uncompressed_size = s.uncompressed_size }).ToList();
-                    return pd;
-                }
-                return null;
-            }
-        }
 
         public Publication GeneratePublication(dbBancoQuestoes dbQuestion = null, bool SaveDatabase = true)
         {
@@ -201,7 +122,6 @@ namespace KnowChico.DB.Calibre
                 HasCover = System.Text.Encoding.Default.GetString(this.has_cover).ToLower().Contains("true"),
                 ICCN = this.lccn,
                 ISBN = this.isbn,
-                //Notes = this.
                 Path = $@"{db.dbCalibrePath}/{this.path}/",
                 SortPublicationName = this.sort,
                 PublicationName = this.title,
