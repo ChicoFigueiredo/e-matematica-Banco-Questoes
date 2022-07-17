@@ -20,7 +20,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters">
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../../Assets/Styles/datagrid.xaml"/>
+                <ResourceDictionary Source="../styles/datagrid.xaml"/>
+                <ResourceDictionary Source="../styles/ChicoKnow.Styles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
 
@@ -93,7 +94,7 @@
                     <TreeView 
                         Name="treeQuestions" 
                         Grid.Row="1" Grid.Column="0"
-                        Margin="0" Padding="0"
+                        Margin="5" Padding="0"
                         ItemsSource="{Binding Questoes_Level_0}"
                         d:ItemsSource="{d:SampleData ItemCount=5}"
                         SelectedItemChanged="treeQuestions_SelectedItemChanged"
@@ -142,14 +143,31 @@
                         </TreeView.ItemTemplate>
                     </TreeView>
                 </TabItem>
-                <TabItem>
+                <TabItem >
                     <TabItem.Header>
                         <materialDesign:PackIcon Kind="MathIntegral" />
                     </TabItem.Header>
-                    <simbs:LatexSimbolsControl />
+                    <simbs:LatexSimbolsControl 
+                        Margin="5 10 5 5"
+                        />
+                </TabItem>
+                <TabItem >
+                    <TabItem.Header>
+                        <TextBlock/>
+                    </TabItem.Header>
+                </TabItem>
+                <TabItem >
+                    <TabItem.Header>
+                        <TextBlock/>
+                    </TabItem.Header>
+                </TabItem>
+                <TabItem >
+                    <TabItem.Header>
+                        <TextBlock/>
+                    </TabItem.Header>
                 </TabItem>
             </TabControl>
-            
+
             <!--<DataGrid 
                 Name="gridQuestions" 
                 EnableRowVirtualization="True" 
@@ -177,7 +195,9 @@
             </DataGrid>-->
         </Grid>
         <Grid Grid.Row="0" Grid.Column="2" Background="#FFFFFCF4">
-          <local:QuestaoDetails x:Name="QuestaoSelecionada"
+            <local:QuestaoDetails 
+                x:Name="QuestaoSelecionada"
+                Margin="7"
               />
         </Grid>
 
@@ -197,7 +217,7 @@
                         <TextBlock x:Name="btnDeleteText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
                     </StackPanel>
                 </Button>
-                
+
                 <Button x:Name="btnAddNewChild" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewChild_Click" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <materialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
@@ -230,7 +250,7 @@
                         <materialDesign:PackIcon Kind="ArrowRight" Padding="0" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="20" Height="20"/>
                     </StackPanel>
                 </Button>
-                
+
                 <!--<Button x:Name="btnSelect" Visibility="{Binding ElementName=_this, Path=SelectVisibility}" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0"  >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                         <MaterialDesign:PackIcon x:Name="IconSelect" Kind="{Binding ElementName=_this, Path=SelectVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
@@ -243,7 +263,7 @@
                         <TextBlock x:Name="btnCancelSalve" Text="{Binding ElementName=_this, Path=CancelText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" />
                     </StackPanel>
                 </Button>-->
-                
+
             </StackPanel>
         </DockPanel>
     </Grid>

@@ -124,7 +124,7 @@ namespace BancoQuestoesWPF.Windows
                 };
                 db.Entry(pcdb).State = EntityState.Added;
                 db.SaveChangesAsync().GetAwaiter().GetResult();
-                Tab0.AddNewPublication(pub);
+                Tab1.AddNewPublication(pub);
             }
         }
 
