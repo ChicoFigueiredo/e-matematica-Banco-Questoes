@@ -6,10 +6,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Controls\QuestionsControls\preview.png" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="AvalonEdit" Version="6.1.3.50" />
     <PackageReference Include="itext7" Version="7.2.1" />
     <PackageReference Include="MaterialDesignColors" Version="2.0.4" />
@@ -25,43 +21,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Controls\QuestionsControls\preview.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Page Update="Assets\Styles\combobox.xaml">
-      <Generator>XamlIntelliSenseFileGenerator</Generator>
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Page>
-    <Page Update="Assets\Styles\datagrid-azul.xaml">
-      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Assets\Styles\datagrid.xaml">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Page>
-    <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.xaml">
-      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Controls\QuestionsControls\TiposQuestao\QuestaoTypeDiscursiva.xaml">
-      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\ChicoKnow.Styles.xaml">
-      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
-      <SubType>Designer</SubType>
-    </Page>
+    <Folder Include="Classes\" />
+    <Folder Include="Controls\CalibreBooksControls\" />
+    <Folder Include="Controls\CalibreControls\" />
+    <Folder Include="Controls\LatexAutoCompleteControls\" />
+    <Folder Include="Controls\LatexSimbols\" />
+    <Folder Include="Controls\PublicationsControls\" />
+    <Folder Include="Controls\QuestionsControls\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Styles\" />
   </ItemGroup>
 
 </Project>

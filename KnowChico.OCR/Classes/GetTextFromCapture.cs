@@ -9,6 +9,7 @@ using KnowChico.ToolKit.Helpers;
 using System.Drawing;
 using Tesseract;
 using System.IO;
+using KnowChico.ToolKit.Helpers;
 
 namespace KnowChico.OCR.Classes
 {

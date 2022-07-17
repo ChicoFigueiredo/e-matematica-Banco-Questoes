@@ -39,7 +39,7 @@ namespace KnowChico.DB.LatexSimbols
                 if (_ImageSource != null)
                     return _ImageSource;
 
-                _ImageSource = PNGSimbol.ConvertToBitmaSource();
+                _ImageSource = PNGSimbol.ConvertToBitmapSource();
                 return _ImageSource;
             }
         }

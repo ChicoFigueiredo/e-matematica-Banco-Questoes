@@ -10,6 +10,8 @@
 //------------------------------------------------------------------------------
 
 using BancoQuestoesWPF.Windows;
+using BancoQuestoesWPFControls.Controls;
+using KnowChico.Controls.Latex;
 using MaterialDesignThemes.MahApps;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Converters;

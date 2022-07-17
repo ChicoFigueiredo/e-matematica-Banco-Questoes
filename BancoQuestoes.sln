@@ -14,8 +14,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TokenizingControlTester", "
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BancoQuestoesWPF", "BancoQuestoesWPF\BancoQuestoesWPF.csproj", "{17C2048C-3A85-44BF-9F33-697E1412E259}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BancoQuestoesWPFControls", "BancoQuestoesWPFControls\BancoQuestoesWPFControls.csproj", "{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "z_Helpers_Consoles_Banco_Questões", "z_Helpers_Consoles_Banco_Questões\z_Helpers_Consoles_Banco_Questões.csproj", "{2376A08E-420F-477B-BEF0-C1351DC2A7A6}"
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupBancoQuestoes", "SetupBancoQuestoes\SetupBancoQuestoes.vdproj", "{45C53B21-1F0B-4F94-811C-DA23E3D00626}"
@@ -31,7 +29,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.OCR", "KnowChico.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.ToolKit", "KnowChico.ToolKit\KnowChico.ToolKit.csproj", "{52831708-2394-44CF-825C-954424FC49CC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnowChico.DB", "KnowChico.DB\KnowChico.DB.csproj", "{69892F97-C176-4692-8498-5456F3B46B4C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.DB", "KnowChico.DB\KnowChico.DB.csproj", "{69892F97-C176-4692-8498-5456F3B46B4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnowChico.Controls", "KnowChico.Controls\KnowChico.Controls.csproj", "{05CD08DE-4EDC-43A4-9732-385BE5C6061A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -71,14 +71,6 @@ Global
 		{17C2048C-3A85-44BF-9F33-697E1412E259}.Release|Any CPU.Build.0 = Release|Any CPU
 		{17C2048C-3A85-44BF-9F33-697E1412E259}.Release|x86.ActiveCfg = Release|Any CPU
 		{17C2048C-3A85-44BF-9F33-697E1412E259}.Release|x86.Build.0 = Release|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Debug|x86.Build.0 = Debug|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Release|Any CPU.Build.0 = Release|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Release|x86.ActiveCfg = Release|Any CPU
-		{ACE44338-2EBF-4353-ACB2-AB752F8E4E70}.Release|x86.Build.0 = Release|Any CPU
 		{2376A08E-420F-477B-BEF0-C1351DC2A7A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2376A08E-420F-477B-BEF0-C1351DC2A7A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2376A08E-420F-477B-BEF0-C1351DC2A7A6}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -123,6 +115,14 @@ Global
 		{69892F97-C176-4692-8498-5456F3B46B4C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{69892F97-C176-4692-8498-5456F3B46B4C}.Release|x86.ActiveCfg = Release|Any CPU
 		{69892F97-C176-4692-8498-5456F3B46B4C}.Release|x86.Build.0 = Release|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Debug|x86.Build.0 = Debug|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Release|x86.ActiveCfg = Release|Any CPU
+		{05CD08DE-4EDC-43A4-9732-385BE5C6061A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

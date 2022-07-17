@@ -10,6 +10,12 @@
 //------------------------------------------------------------------------------
 
 using BancoQuestoesWPF.Windows;
+using BancoQuestoesWPFControls.Controls.PublicationsControls;
+using BancoQuestoesWPFControls.Controls.QuestionsControls;
+using MaterialDesignThemes.MahApps;
+using MaterialDesignThemes.Wpf;
+using MaterialDesignThemes.Wpf.Converters;
+using MaterialDesignThemes.Wpf.Transitions;
 using System;
 using System.Diagnostics;
 using System.Windows;

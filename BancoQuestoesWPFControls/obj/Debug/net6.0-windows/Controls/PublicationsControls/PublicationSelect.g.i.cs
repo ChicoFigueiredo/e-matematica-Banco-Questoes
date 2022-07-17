@@ -91,8 +91,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/publicationscontrols/publicationsele" +
-                    "ct.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/publicationscontrols/public" +
+                    "ationselect.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\PublicationsControls\PublicationSelect.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

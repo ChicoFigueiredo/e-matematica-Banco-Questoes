@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:BancoQuestoesWPF.Windows" 
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
         xmlns:Controls="clr-namespace:BancoQuestoesWPFControls.Controls;assembly=BancoQuestoesWPFControls" 
+        xmlns:Latex="clr-namespace:KnowChico.Controls.Latex;assembly=KnowChico.Controls"
         mc:Ignorable="d"
         Title="CadastroQuestao" Height="450" Width="800">
     <Grid>
@@ -37,7 +38,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">Enunciado:</TextBlock>
-                <Controls:TextEditorEx
+                <Latex:TextEditorEx
                     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                     x:Name="latexQuestaoEdit"
                     SyntaxHighlighting="LaTeX"

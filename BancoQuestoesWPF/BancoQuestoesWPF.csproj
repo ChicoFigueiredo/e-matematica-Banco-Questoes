@@ -60,10 +60,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BancoQuestoesWPFControls\BancoQuestoesWPFControls.csproj" />
+    <ProjectReference Include="..\KnowChico.Controls\KnowChico.Controls.csproj" />
     <ProjectReference Include="..\KnowChico.DB\KnowChico.DB.csproj" />
     <ProjectReference Include="..\KnowChico.OCR\KnowChico.OCR.csproj" />
     <ProjectReference Include="..\KnowChico.ScreenShot\KnowChico.ScreenShot.csproj" />
+    <ProjectReference Include="..\KnowChico.ToolKit\KnowChico.ToolKit.csproj" />
     <ProjectReference Include="..\LatexRender5\LatexRender5.csproj" />
   </ItemGroup>
 

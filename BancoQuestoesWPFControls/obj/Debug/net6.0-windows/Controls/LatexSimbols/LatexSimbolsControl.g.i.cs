@@ -70,8 +70,8 @@ namespace BancoQuestoesWPFControls.Controls.LatexSimbols {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/latexsimbols/latexsimbolscontrol.xam" +
-                    "l", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/latexsimbols/latexsimbolsco" +
+                    "ntrol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\LatexSimbols\LatexSimbolsControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

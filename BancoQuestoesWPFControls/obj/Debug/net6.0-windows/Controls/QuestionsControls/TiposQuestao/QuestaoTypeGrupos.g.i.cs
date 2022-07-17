@@ -105,8 +105,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/questionscontrols/tiposquestao/quest" +
-                    "aotypegrupos.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/questionscontrols/tiposques" +
+                    "tao/questaotypegrupos.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\..\Controls\QuestionsControls\TiposQuestao\QuestaoTypeGrupos.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

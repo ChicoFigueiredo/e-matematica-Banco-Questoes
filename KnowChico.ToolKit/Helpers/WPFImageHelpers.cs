@@ -18,13 +18,13 @@ namespace KnowChico.ToolKit.Helpers
     {
         public static Bitmap GetBitmap(BitmapSource source)
         {
-            Bitmap bmp = new Bitmap( source.PixelWidth, source.PixelHeight, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
-            BitmapData data = bmp.LockBits( new Rectangle(System.Drawing.Point.Empty, bmp.Size), ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
-            source.CopyPixels( Int32Rect.Empty, data.Scan0, data.Height * data.Stride, data.Stride);
+            Bitmap bmp = new Bitmap(source.PixelWidth, source.PixelHeight, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            BitmapData data = bmp.LockBits(new Rectangle(System.Drawing.Point.Empty, bmp.Size), ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            source.CopyPixels(Int32Rect.Empty, data.Scan0, data.Height * data.Stride, data.Stride);
             bmp.UnlockBits(data);
             return bmp;
         }
-        
+
         public static BitmapSource ConvertToBitmapSource(this Bitmap bitmap)
         {
             var bitmapData = bitmap.LockBits(
@@ -42,7 +42,7 @@ namespace KnowChico.ToolKit.Helpers
             return bitmapSource;
         }
 
-        public static BitmapSource ConvertToBitmaSource(this byte[] buffer)
+        public static BitmapSource ConvertToBitmapSource(this byte[] buffer)
         {
             if (buffer == null)
                 return null;
@@ -61,7 +61,7 @@ namespace KnowChico.ToolKit.Helpers
             return bitmap;
         }
 
-        public static MemoryStream GetClipboardPNGResizedStreamMemory(double minimumDPIExpect=200)
+        public static MemoryStream GetClipboardPNGResizedStreamMemory(double minimumDPIExpect = 200)
         {
             if (Clipboard.ContainsImage())
             {
@@ -132,7 +132,7 @@ namespace KnowChico.ToolKit.Helpers
 
                     return BitmapFrame.Create(msBitmap);
                 }
-            } 
+            }
             catch (Exception es)
             {
                 Trace.WriteLine(es.Message);

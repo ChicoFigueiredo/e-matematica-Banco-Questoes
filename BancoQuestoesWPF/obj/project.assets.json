@@ -887,36 +887,6 @@
           "lib/netstandard1.0/_._": {}
         }
       },
-      "Microsoft.Web.WebView2/1.0.1072.54": {
-        "type": "package",
-        "compile": {
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll": {},
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.WinForms.dll": {},
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.Wpf.dll": {}
-        },
-        "runtime": {
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll": {},
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.WinForms.dll": {},
-          "lib/netcoreapp3.0/Microsoft.Web.WebView2.Wpf.dll": {}
-        },
-        "build": {
-          "build/_._": {}
-        },
-        "runtimeTargets": {
-          "runtimes/win-arm64/native/WebView2Loader.dll": {
-            "assetType": "native",
-            "rid": "win-arm64"
-          },
-          "runtimes/win-x64/native/WebView2Loader.dll": {
-            "assetType": "native",
-            "rid": "win-x64"
-          },
-          "runtimes/win-x86/native/WebView2Loader.dll": {
-            "assetType": "native",
-            "rid": "win-x86"
-          }
-        }
-      },
       "Microsoft.Win32.Primitives/4.3.0": {
         "type": "package",
         "dependencies": {
@@ -2230,25 +2200,21 @@
           "build/_._": {}
         }
       },
-      "BancoQuestoesWPFControls/1.0.0": {
+      "KnowChico.Controls/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v6.0",
         "dependencies": {
           "AvalonEdit": "6.1.3.50",
           "KnowChico.DB": "1.0.0",
           "KnowChico.OCR": "1.0.0",
-          "LatexRender5": "1.0.0",
-          "MaterialDesignColors": "2.0.4",
-          "MaterialDesignThemes": "4.3.0",
-          "MaterialDesignThemes.MahApps": "0.2.0",
-          "Microsoft.Web.WebView2": "1.0.1072.54",
-          "itext7": "7.2.1"
+          "Microsoft.EntityFrameworkCore": "6.0.7",
+          "Microsoft.EntityFrameworkCore.Sqlite": "6.0.7"
         },
         "compile": {
-          "bin/placeholder/BancoQuestoesWPFControls.dll": {}
+          "bin/placeholder/KnowChico.Controls.dll": {}
         },
         "runtime": {
-          "bin/placeholder/BancoQuestoesWPFControls.dll": {}
+          "bin/placeholder/KnowChico.Controls.dll": {}
         },
         "frameworkReferences": [
           "Microsoft.WindowsDesktop.App.WPF"
@@ -3676,58 +3642,6 @@
         "microsoft.netcore.targets.1.1.0.nupkg.sha512",
         "microsoft.netcore.targets.nuspec",
         "runtime.json"
-      ]
-    },
-    "Microsoft.Web.WebView2/1.0.1072.54": {
-      "sha512": "XCCFDnlW5EvqcwrYKd1ZzrBjkbPoljQPYzCLbpzo21cfVIOkPZ5FdkEfcgvXQXxgtyN1SOl3oqrYh9zJ4NgyOg==",
-      "type": "package",
-      "path": "microsoft.web.webview2/1.0.1072.54",
-      "hasTools": true,
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE.txt",
-        "WebView2.idl",
-        "WebView2.tlb",
-        "build/Common.targets",
-        "build/Microsoft.Web.WebView2.targets",
-        "build/native/Microsoft.Web.WebView2.targets",
-        "build/native/arm64/WebView2Loader.dll",
-        "build/native/arm64/WebView2Loader.dll.lib",
-        "build/native/arm64/WebView2LoaderStatic.lib",
-        "build/native/include-winrt/WebView2Interop.h",
-        "build/native/include-winrt/WebView2Interop.idl",
-        "build/native/include-winrt/WebView2Interop.tlb",
-        "build/native/include/WebView2.h",
-        "build/native/include/WebView2EnvironmentOptions.h",
-        "build/native/x64/WebView2Loader.dll",
-        "build/native/x64/WebView2Loader.dll.lib",
-        "build/native/x64/WebView2LoaderStatic.lib",
-        "build/native/x86/WebView2Loader.dll",
-        "build/native/x86/WebView2Loader.dll.lib",
-        "build/native/x86/WebView2LoaderStatic.lib",
-        "lib/Microsoft.Web.WebView2.Core.winmd",
-        "lib/net45/Microsoft.Web.WebView2.Core.dll",
-        "lib/net45/Microsoft.Web.WebView2.Core.xml",
-        "lib/net45/Microsoft.Web.WebView2.WinForms.dll",
-        "lib/net45/Microsoft.Web.WebView2.WinForms.xml",
-        "lib/net45/Microsoft.Web.WebView2.Wpf.dll",
-        "lib/net45/Microsoft.Web.WebView2.Wpf.xml",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.Core.xml",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.WinForms.dll",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.WinForms.xml",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.Wpf.dll",
-        "lib/netcoreapp3.0/Microsoft.Web.WebView2.Wpf.xml",
-        "microsoft.web.webview2.1.0.1072.54.nupkg.sha512",
-        "microsoft.web.webview2.nuspec",
-        "runtimes/win-arm64/native/WebView2Loader.dll",
-        "runtimes/win-arm64/native_uap/Microsoft.Web.WebView2.Core.dll",
-        "runtimes/win-x64/native/WebView2Loader.dll",
-        "runtimes/win-x64/native_uap/Microsoft.Web.WebView2.Core.dll",
-        "runtimes/win-x86/native/WebView2Loader.dll",
-        "runtimes/win-x86/native_uap/Microsoft.Web.WebView2.Core.dll",
-        "tools/VisualStudioToolsManifest.xml"
       ]
     },
     "Microsoft.Win32.Primitives/4.3.0": {
@@ -7146,10 +7060,10 @@
         "x86/tesseract41.dll"
       ]
     },
-    "BancoQuestoesWPFControls/1.0.0": {
+    "KnowChico.Controls/1.0.0": {
       "type": "project",
-      "path": "../BancoQuestoesWPFControls/BancoQuestoesWPFControls.csproj",
-      "msbuildProject": "../BancoQuestoesWPFControls/BancoQuestoesWPFControls.csproj"
+      "path": "../KnowChico.Controls/KnowChico.Controls.csproj",
+      "msbuildProject": "../KnowChico.Controls/KnowChico.Controls.csproj"
     },
     "KnowChico.DB/1.0.0": {
       "type": "project",
@@ -7180,10 +7094,11 @@
   "projectFileDependencyGroups": {
     "net6.0-windows7.0": [
       "AvalonEdit >= 6.1.3.50",
-      "BancoQuestoesWPFControls >= 1.0.0",
+      "KnowChico.Controls >= 1.0.0",
       "KnowChico.DB >= 1.0.0",
       "KnowChico.OCR >= 1.0.0",
       "KnowChico.ScreenShot >= 1.0.0",
+      "KnowChico.ToolKit >= 1.0.0",
       "LatexRender5 >= 1.0.0",
       "MaterialDesignColors >= 2.0.4",
       "MaterialDesignThemes >= 4.3.0",
@@ -7232,8 +7147,8 @@
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
           "projectReferences": {
-            "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesWPFControls\\BancoQuestoesWPFControls.csproj": {
-              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\BancoQuestoesWPFControls\\BancoQuestoesWPFControls.csproj"
+            "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj": {
+              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj"
             },
             "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
               "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
@@ -7243,6 +7158,9 @@
             },
             "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj": {
               "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj"
+            },
+            "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
             },
             "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj": {
               "projectPath": "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj"

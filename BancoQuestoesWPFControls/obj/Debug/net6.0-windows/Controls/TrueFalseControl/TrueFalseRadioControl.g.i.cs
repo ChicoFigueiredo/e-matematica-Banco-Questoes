@@ -78,8 +78,8 @@ namespace BancoQuestoesWPFControls.Controls.TrueFalseControl {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;component/controls/truefalsecontrol/truefalseradiocontr" +
-                    "ol.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/BancoQuestoesWPFControls;V1.0.0.0;component/controls/truefalsecontrol/truefalser" +
+                    "adiocontrol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Controls\TrueFalseControl\TrueFalseRadioControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

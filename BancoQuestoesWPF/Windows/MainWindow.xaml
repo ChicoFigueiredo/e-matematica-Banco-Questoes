@@ -65,7 +65,14 @@
             </Ribbon.ApplicationMenu>
 
             <!-- Ribbon Tab #1: Home -->
-            <RibbonTab Header="Publicações" KeyTip="P" >
+            <RibbonTab x:Name="TabBibliotecas" Header="Bibliotecas" KeyTip="B" >
+                <RibbonGroup x:Name="BibliotecasGroup" Header="Bibliotecas" KeyTip="A">
+                    <RibbonButton LargeImageSource="/assets/images/library_add.png" Label="Adicionar Biblioteca" KeyTip="+" />
+                </RibbonGroup>
+            </RibbonTab>
+
+            <!-- Ribbon Tab #1: Home -->
+            <RibbonTab x:Name="TabPublicações" Header="Publicações" KeyTip="P" >
 
                 <!-- Home  group-->
                 <RibbonGroup x:Name="ClipboardGroup" Header="Publicações" KeyTip="P">
