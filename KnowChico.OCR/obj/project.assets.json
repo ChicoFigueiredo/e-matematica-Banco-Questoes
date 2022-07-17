@@ -2,7 +2,7 @@
   "version": 3,
   "targets": {
     "net6.0-windows7.0": {
-      "MaterialDesignColors/2.0.4": {
+      "MaterialDesignColors/2.0.6": {
         "type": "package",
         "compile": {
           "lib/netcoreapp3.1/MaterialDesignColors.dll": {}
@@ -11,10 +11,10 @@
           "lib/netcoreapp3.1/MaterialDesignColors.dll": {}
         }
       },
-      "MaterialDesignThemes/4.3.0": {
+      "MaterialDesignThemes/4.5.0": {
         "type": "package",
         "dependencies": {
-          "MaterialDesignColors": "[2.0.4, 3.0.0)"
+          "MaterialDesignColors": "[2.0.6, 3.0.0)"
         },
         "compile": {
           "lib/netcoreapp3.1/MaterialDesignThemes.Wpf.dll": {}
@@ -128,10 +128,10 @@
     }
   },
   "libraries": {
-    "MaterialDesignColors/2.0.4": {
-      "sha512": "l8LfghYjT2mBVp28CAU8UN4GQ6T/euzgGiTwFKy1DPUG8c5rng/CVXXqM5Xof0XAm0MhXgV8yjGRjQ7KOjT/Iw==",
+    "MaterialDesignColors/2.0.6": {
+      "sha512": "eZNiLlMy7Ag9f3MnhVxSzkG2IIGCaRfqZKt6npEcEjLQ9kSgCYO5oUd8AgJjhpfCKwyf+GO5VDc5R88QSDTHHg==",
       "type": "package",
-      "path": "materialdesigncolors/2.0.4",
+      "path": "materialdesigncolors/2.0.6",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -140,14 +140,14 @@
         "lib/net452/MaterialDesignColors.pdb",
         "lib/netcoreapp3.1/MaterialDesignColors.dll",
         "lib/netcoreapp3.1/MaterialDesignColors.pdb",
-        "materialdesigncolors.2.0.4.nupkg.sha512",
+        "materialdesigncolors.2.0.6.nupkg.sha512",
         "materialdesigncolors.nuspec"
       ]
     },
-    "MaterialDesignThemes/4.3.0": {
-      "sha512": "edXh0Hl2LukyEZN+REVFuN+gaaUFo6AfHSaBjuZ95k4Qz1TljcxnfCznMKkGaQoEsy5ryk85ZbeRY/tOzFmKxg==",
+    "MaterialDesignThemes/4.5.0": {
+      "sha512": "G26hIGFwGH5q46CD59zGiAs4aLsASsKCCBqgnISPwIcq8pAfKRRAKxXfOQJgNDyIUnVm5Ug67gldsEgeWP6GoQ==",
       "type": "package",
-      "path": "materialdesignthemes/4.3.0",
+      "path": "materialdesignthemes/4.5.0",
       "hasTools": true,
       "files": [
         ".nupkg.metadata",
@@ -178,7 +178,7 @@
         "lib/netcoreapp3.1/MaterialDesignThemes.Wpf.dll",
         "lib/netcoreapp3.1/MaterialDesignThemes.Wpf.pdb",
         "lib/netcoreapp3.1/MaterialDesignThemes.Wpf.xml",
-        "materialdesignthemes.4.3.0.nupkg.sha512",
+        "materialdesignthemes.4.5.0.nupkg.sha512",
         "materialdesignthemes.nuspec",
         "tools/VisualStudioToolsManifest.xml"
       ]
@@ -340,7 +340,7 @@
     "net6.0-windows7.0": [
       "KnowChico.ScreenShot >= 1.0.0",
       "KnowChico.ToolKit >= 1.0.0",
-      "MaterialDesignThemes >= 4.3.0",
+      "MaterialDesignThemes >= 4.5.0",
       "System.Drawing.Common >= 6.0.0",
       "Tesseract >= 4.1.1"
     ]
@@ -401,7 +401,7 @@
         "dependencies": {
           "MaterialDesignThemes": {
             "target": "Package",
-            "version": "[4.3.0, )"
+            "version": "[4.5.0, )"
           },
           "System.Drawing.Common": {
             "target": "Package",

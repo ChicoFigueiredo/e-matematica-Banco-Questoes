@@ -9,6 +9,7 @@ using KnowChico.DB.Classes;
 using System.Linq;
 using System.Windows.Data;
 using Microsoft.Extensions.DependencyInjection;
+using KnowChico.Controls;
 
 namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 {

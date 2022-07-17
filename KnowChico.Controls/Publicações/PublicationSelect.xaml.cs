@@ -10,6 +10,7 @@ using System.Collections.ObjectModel;
 using KnowChico.DB.Calibre;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using KnowChico.Controls;
 
 namespace BancoQuestoesWPFControls.Controls.PublicationsControls
 {

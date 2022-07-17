@@ -16,6 +16,7 @@ using KnowChico.Screenshot;
 using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
 using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.Controls;
 
 namespace BancoQuestoesWPF.Windows
 {

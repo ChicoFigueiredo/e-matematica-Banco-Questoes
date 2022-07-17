@@ -6,7 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB" 
-    xmlns:edt="clr-namespace:BancoQuestoesWPFControls.Controls" 
+    xmlns:latex="clr-namespace:KnowChico.Controls.Latex" 
     mc:Ignorable="d" 
     d:DesignHeight="600" d:DesignWidth="400"
     d:DataContext="{d:DesignInstance Type=local:Questao}"
@@ -15,7 +15,7 @@
     <Grid VerticalAlignment="Top" HorizontalAlignment="Stretch">
         <StackPanel>
             <TextBlock  Margin="5">Questão:</TextBlock>
-            <edt:TextEditorEx
+            <latex:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorpo"
                         SyntaxHighlighting="LaTeX"
@@ -32,7 +32,7 @@
             <Separator Margin="0,20,0,0"/>
             <Separator/>
             <TextBlock Margin="5">Correção/Comentário:</TextBlock>
-            <edt:TextEditorEx
+            <latex:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorrecao"
                         SyntaxHighlighting="LaTeX"

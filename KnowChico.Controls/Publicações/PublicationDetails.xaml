@@ -5,6 +5,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.PublicationsControls"
     xmlns:ctr="clr-namespace:BancoQuestoesWPFControls.Controls"
+    xmlns:latex="clr-namespace:KnowChico.Controls.Latex"
+    xmlns:tags="clr-namespace:KnowChico.Controls.Tags"
+    xmlns:text="clr-namespace:KnowChico.Controls.Text"
     xmlns:que="clr-namespace:BancoQuestoesWPFControls.Controls.QuestionsControls"
     xmlns:wb="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
     xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
@@ -61,8 +64,8 @@
         <Style TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        <Style TargetType="{x:Type ctr:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
-        <Style TargetType="ctr:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
+        <Style TargetType="{x:Type text:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
+        <Style TargetType="tags:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -102,7 +105,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Row="0" Grid.Column="0" Margin="1"><Run Text="Título:"/></TextBlock>
-                        <ctr:TextBoxTimered
+                        <text:TextBoxTimered
                             x:Name="PublicationName"
                             Grid.Row="0" Grid.Column="1" Margin="1" 
                             Text="{Binding PublicationName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
@@ -112,7 +115,7 @@
                             />
                         <TextBlock               Grid.Row="1" Grid.Column="0" Margin="1" VerticalAlignment="Center" ><Run Text="Autores:"/></TextBlock>
                         <Grid Grid.Row="1" Grid.Column="1" >
-                            <ctr:TokenizingControlEx 
+                            <tags:TokenizingControlEx 
                                 x:Name="TagAuthors"
                                 Grid.Row="0" Grid.Column="0" 
                                 Margin="1" 
@@ -123,7 +126,7 @@
                         </Grid>
                         <TextBlock               Grid.Row="2" Grid.Column="0" Margin="1" VerticalAlignment="Center"><Run Text="Tags:"/></TextBlock>
                         <Grid Grid.Row="2" Grid.Column="1" >
-                            <ctr:TokenizingControlEx 
+                            <tags:TokenizingControlEx 
                                 x:Name="TagTags"
                                 Grid.Row="0" Grid.Column="0" 
                                 Margin="1" 
@@ -134,7 +137,7 @@
                         </Grid>
                         <TextBlock               Grid.Row="3" Grid.Column="0" Margin="1"  VerticalAlignment="Center"><Run Text="Editor(es):"/></TextBlock>
                         <Grid Grid.Row="3" Grid.Column="1" >
-                            <ctr:TokenizingControlEx 
+                            <tags:TokenizingControlEx 
                                 x:Name="PublisherTags"
                                 Grid.Row="0" Grid.Column="0" 
                                 Margin="1" 
@@ -157,7 +160,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Row="0" Grid.Column="0" Margin="1" >Apelido:</TextBlock>
-                        <ctr:TextBoxTimered                 
+                        <text:TextBoxTimered
                             x:Name="PublicationNick"
                             Grid.Row="0" Grid.Column="1" Margin="1" 
                             Text="{Binding PublicationNick, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

@@ -3,6 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"      
         xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls"
+        xmlns:text="clr-namespace:KnowChico.Controls.Text"
+        xmlns:tags="clr-namespace:KnowChico.Controls.Tags"
     >
 
     <ResourceDictionary.MergedDictionaries>
@@ -31,7 +33,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryHueLightForegroundBrush}"/>
     </Style>
 
-    <Style TargetType="{x:Type local:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
-    <Style TargetType="local:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
+    <Style TargetType="{x:Type text:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
+    <Style TargetType="tags:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
 
 </ResourceDictionary>

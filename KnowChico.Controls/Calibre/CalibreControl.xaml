@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.CalibreControls"
              xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
+             xmlns:text="clr-namespace:KnowChico.Controls.Text" 
              xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf"
              mc:Ignorable="d" 
@@ -53,7 +54,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="20" />
                 </Grid.ColumnDefinitions>
-                <controls:TextBoxTimered x:Name="SearchBox" Text="" Grid.Row="0" Grid.Column="0" BorderBrush="{x:Null}" OnEndTimeTrigger="SearchBox_OnWriteEvent" KeyDown="SearchBox_KeyDown" />
+                <text:TextBoxTimered x:Name="SearchBox" Text="" Grid.Row="0" Grid.Column="0" BorderBrush="{x:Null}" OnEndTimeTrigger="SearchBox_OnWriteEvent" KeyDown="SearchBox_KeyDown" />
                 <Button x:Name="ClearSearchBox" Grid.Row="0" Grid.Column="1" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FF838383" Margin="0,0,3,0" Visibility="Collapsed" Click="ClearSearchBox_Click">
                     <MaterialDesign:PackIcon Kind="Backspace" Padding="0" Margin="0" HorizontalAlignment="Left"/>
                 </Button>

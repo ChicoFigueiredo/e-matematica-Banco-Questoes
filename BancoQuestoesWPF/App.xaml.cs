@@ -22,6 +22,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Markup;
 using KnowChico.DB.LatexSimbols;
+using KnowChico.Controls;
 
 namespace BancoQuestoesWPF
 {

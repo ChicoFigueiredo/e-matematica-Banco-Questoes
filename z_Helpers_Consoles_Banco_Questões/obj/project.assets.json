@@ -2,6 +2,15 @@
   "version": 3,
   "targets": {
     "net6.0-windows7.0": {
+      "ExCSS/4.1.4": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/ExCSS.dll": {}
+        },
+        "runtime": {
+          "lib/net6.0/ExCSS.dll": {}
+        }
+      },
       "Fizzler/1.2.1": {
         "type": "package",
         "compile": {
@@ -617,9 +626,10 @@
           "lib/net5.0/SQLitePCLRaw.provider.e_sqlite3.dll": {}
         }
       },
-      "Svg/3.4.2": {
+      "Svg/3.4.3": {
         "type": "package",
         "dependencies": {
+          "ExCSS": "4.1.4",
           "Fizzler": "1.2.1",
           "System.Drawing.Common": "5.0.0",
           "System.Memory": "4.5.4",
@@ -1098,6 +1108,22 @@
     }
   },
   "libraries": {
+    "ExCSS/4.1.4": {
+      "sha512": "6eMFdIazPCVfr9Gios0nCUYq3/02SewnDGvS+aCi/RWaAtoETz2fNT+H//+k0vjoDJBHXkWdVG8EkxUydxtyxA==",
+      "type": "package",
+      "path": "excss/4.1.4",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "excss.4.1.4.nupkg.sha512",
+        "excss.nuspec",
+        "lib/net452/ExCSS.dll",
+        "lib/net5.0/ExCSS.dll",
+        "lib/net6.0/ExCSS.dll",
+        "lib/netcoreapp3.1/ExCSS.dll",
+        "lib/netstandard2.0/ExCSS.dll"
+      ]
+    },
     "Fizzler/1.2.1": {
       "sha512": "nSudK8LeKSu7T/N/6NVZNjUniMYagfzVo8yT2XwZ9BOVbWYQH3EQ8oviuztJ7AfO8PlRDsYIWboZuzIg94hhzQ==",
       "type": "package",
@@ -1968,21 +1994,17 @@
         "sqlitepclraw.provider.e_sqlite3.nuspec"
       ]
     },
-    "Svg/3.4.2": {
-      "sha512": "nSl8zFwdK8RufQlh1BUnv3Ynsi7cxTyqu77T6v13A9Em7Q6e/g7rQQ+9In2txpQiPw/MhrkypxeaOe7tUY860A==",
+    "Svg/3.4.3": {
+      "sha512": "x6dEwYTTYjoB0s+Tgyx/SR3q7OG1iNjDYHbSS4OXGOmfIA9mmpCvIzCZ187WtppJNVr4hOmQNp9q7nhA9kmTWQ==",
       "type": "package",
-      "path": "svg/3.4.2",
+      "path": "svg/3.4.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "lib/net452/Svg.dll",
-        "lib/net452/Svg.xml",
-        "lib/net461/Svg.dll",
-        "lib/net461/Svg.xml",
+        "lib/net462/Svg.dll",
+        "lib/net462/Svg.xml",
         "lib/net5.0/Svg.dll",
         "lib/net5.0/Svg.xml",
-        "lib/netcoreapp2.1/Svg.dll",
-        "lib/netcoreapp2.1/Svg.xml",
         "lib/netcoreapp3.1/Svg.dll",
         "lib/netcoreapp3.1/Svg.xml",
         "lib/netstandard2.0/Svg.dll",
@@ -1990,7 +2012,7 @@
         "lib/netstandard2.1/Svg.dll",
         "lib/netstandard2.1/Svg.xml",
         "svg-logo-v.png",
-        "svg.3.4.2.nupkg.sha512",
+        "svg.3.4.3.nupkg.sha512",
         "svg.nuspec"
       ]
     },
@@ -3478,7 +3500,7 @@
       "KnowChico.DB >= 1.0.0",
       "KnowChico.ToolKit >= 1.0.0",
       "Microsoft.EntityFrameworkCore.Sqlite >= 6.0.7",
-      "Svg >= 3.4.2"
+      "Svg >= 3.4.3"
     ]
   },
   "packageFolders": {
@@ -3541,7 +3563,7 @@
           },
           "Svg": {
             "target": "Package",
-            "version": "[3.4.2, )"
+            "version": "[3.4.3, )"
           }
         },
         "imports": [

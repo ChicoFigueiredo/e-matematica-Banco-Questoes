@@ -12,7 +12,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
 
-namespace BancoQuestoesWPFControls.Controls
+namespace KnowChico.Controls.Tags
 {
     /// <summary>
     /// Interação lógica para TokenizingControlEx.xam

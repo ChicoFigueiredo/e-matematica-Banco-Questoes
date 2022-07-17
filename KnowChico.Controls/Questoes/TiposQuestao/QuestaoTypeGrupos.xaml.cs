@@ -17,6 +17,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using KnowChico.Controls;
+using KnowChico.Controls.Latex;
 
 namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
 {

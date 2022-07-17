@@ -2,6 +2,7 @@
 using BancoQuestoesWPFControls;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
+using KnowChico.Controls;
 
 namespace BancoQuestoesWPF.Windows
 {

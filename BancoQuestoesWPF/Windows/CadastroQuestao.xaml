@@ -3,10 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BancoQuestoesWPF.Windows" 
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
-        xmlns:Controls="clr-namespace:BancoQuestoesWPFControls.Controls;assembly=BancoQuestoesWPFControls" 
-        xmlns:Latex="clr-namespace:KnowChico.Controls.Latex;assembly=KnowChico.Controls"
+        xmlns:latex="clr-namespace:KnowChico.Controls.Latex;assembly=KnowChico.Controls"
         mc:Ignorable="d"
         Title="CadastroQuestao" Height="450" Width="800">
     <Grid>
@@ -38,7 +35,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">Enunciado:</TextBlock>
-                <Latex:TextEditorEx
+                <latex:TextEditorEx
                     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                     x:Name="latexQuestaoEdit"
                     SyntaxHighlighting="LaTeX"

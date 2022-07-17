@@ -6,7 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB" 
-    xmlns:edt="clr-namespace:BancoQuestoesWPFControls.Controls" 
+    xmlns:latex="clr-namespace:KnowChico.Controls.Latex" 
     mc:Ignorable="d" 
     d:DesignHeight="600" d:DesignWidth="400"
     d:DataContext="{d:DesignInstance Type=local:Questao}"
@@ -15,7 +15,7 @@
     <Grid VerticalAlignment="Top" HorizontalAlignment="Stretch">
         <StackPanel>
             <TextBlock>Questão:</TextBlock>
-            <edt:TextEditorEx
+            <latex:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorpo"
                         SyntaxHighlighting="LaTeX"
@@ -43,8 +43,8 @@
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
-                            
-                            <edt:TextEditorEx 
+
+                            <latex:TextEditorEx 
                                 Grid.Row="0" Grid.Column="1" 
                                 xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                                 x:Name="EditItemQuestion"
@@ -70,7 +70,7 @@
             <Separator/>
             <TextBlock>Correção/Comentário:</TextBlock>
             <TextBox Text="{Binding latexResposta, Mode=TwoWay}"/>
-            <edt:TextEditorEx
+            <latex:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorrecao"
                         SyntaxHighlighting="LaTeX"
@@ -98,7 +98,7 @@
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
-                            <edt:TextEditorEx 
+                            <latex:TextEditorEx 
                                 Grid.Row="0" Grid.Column="1" 
                                 xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                                 x:Name="EditResolucao_ItemQuestion"

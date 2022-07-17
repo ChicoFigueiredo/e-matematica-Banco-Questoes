@@ -5,7 +5,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
+namespace KnowChico.Controls.Latex.Admin
 {
     /// <summary>
     /// Interação lógica para LatexAutoCompleteForm.xam

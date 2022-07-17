@@ -10,14 +10,10 @@
 //------------------------------------------------------------------------------
 
 using BancoQuestoesWPFControls.Controls;
-using BancoQuestoesWPFControls.Controls.CalibreBooksControls;
 using BancoQuestoesWPFControls.Controls.PublicationsControls;
-using BancoQuestoesWPFControls.Controls.QuestionsControls;
-using KnowChico.DB.BancoQuestoes;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Converters;
 using MaterialDesignThemes.Wpf.Transitions;
-using Microsoft.Web.WebView2.Wpf;
 using System;
 using System.Diagnostics;
 using System.Windows;

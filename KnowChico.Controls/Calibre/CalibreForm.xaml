@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls" 
+             xmlns:local="clr-namespace:KnowChico.Controls.Latex.Admin" 
+             xmlns:text="clr-namespace:KnowChico.Controls.Text" 
              xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
              xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              x:Name="_this"
@@ -39,7 +40,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock               Grid.Row="0" Grid.Column="0" Margin="2" Text="Nome da Biblioteca do Calibre:"    />
-                <controls:TextBoxTimered Grid.Row="1" Grid.Column="0" Margin="2" Text="{Binding CalibeName,Mode=TwoWay}"        OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus" />
+                <text:TextBoxTimered Grid.Row="1" Grid.Column="0" Margin="2" Text="{Binding CalibeName,Mode=TwoWay}"        OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus" />
                 
                 <TextBlock               Grid.Row="2" Grid.Column="0" Margin="2" Text="Path:"    />
                 <Grid                    Grid.Row="3" Grid.Column="0" Margin="0,2,0,2" >
@@ -47,7 +48,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="40"/>
                     </Grid.ColumnDefinitions>
-                    <controls:TextBoxTimered   Grid.Row="0" Grid.Column="0" Margin="2" x:Name="txtFolder" Text="{Binding Path,Mode=TwoWay}"  OnEndTimeTrigger="AutoSaveDatabaseData"  LostFocus="AutoSaveDatabaseData_LostFocus" />
+                    <text:TextBoxTimered   Grid.Row="0" Grid.Column="0" Margin="2" x:Name="txtFolder" Text="{Binding Path,Mode=TwoWay}"  OnEndTimeTrigger="AutoSaveDatabaseData"  LostFocus="AutoSaveDatabaseData_LostFocus" />
                     <Button                    Grid.Row="0" Grid.Column="1" Margin="2" x:Name="btnFindFolder" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnFindFolder_Click">
                         <MaterialDesign:PackIcon Kind="Folder" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                     </Button>

@@ -1,4 +1,5 @@
-﻿using KnowChico.DB.LatexSimbols;
+﻿using KnowChico.Controls;
+using KnowChico.DB.LatexSimbols;
 using System;
 using System.Collections.Generic;
 using System.Linq;

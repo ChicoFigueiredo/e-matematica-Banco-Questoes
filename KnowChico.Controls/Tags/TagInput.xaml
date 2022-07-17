@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls"
+             xmlns:tags="clr-namespace:KnowChico.Controls.Tags"
              mc:Ignorable="d" 
              d:DesignHeight="20" d:DesignWidth="500">
     <UserControl.Resources>
@@ -43,7 +44,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <local:TokenizingControlEx 
+        <tags:TokenizingControlEx 
             DataContext="{Binding RelativeSource={RelativeSource Self}}"
 			x:Name="Tokenizer" 
             Margin="1,1,1,1" 
@@ -66,6 +67,6 @@
                     <Run />
                 </Paragraph>
             </FlowDocument>
-        </local:TokenizingControlEx>
+        </tags:TokenizingControlEx>
     </Grid>
 </UserControl>

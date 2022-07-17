@@ -8,8 +8,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using KnowChico.DB.LatexSimbols;
 using Microsoft.Extensions.DependencyInjection;
+using KnowChico.Controls;
 
-namespace BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls
+namespace KnowChico.Controls.Latex.Admin
 {
     /// <summary>
     /// Interação lógica para LatexAutoCompleteOptions.xam

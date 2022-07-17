@@ -1,9 +1,12 @@
-﻿<UserControl x:Class="BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls.LatexAutoCompleteForm"
+﻿<UserControl x:Class="KnowChico.Controls.Latex.Admin.LatexAutoCompleteForm"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.LatexAutoCompleteControls" 
+             xmlns:local="clr-namespace:KnowChico.Controls.Latex.Admin" 
+             xmlns:latex="clr-namespace:KnowChico.Controls.Latex" 
+             xmlns:text="clr-namespace:KnowChico.Controls.Text" 
+             xmlns:slider="clr-namespace:KnowChico.Controls.Sliders" 
              xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
              xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              mc:Ignorable="d" 
@@ -38,25 +41,25 @@
                     <RowDefinition Height="Auto" MinHeight="5"/>
                 </Grid.RowDefinitions>
                 <TextBlock              Grid.Row="0" Grid.Column="0" Margin="2" Text="Nome do Comando (Text):"    />
-                <controls:TextBoxTimered   Grid.Row="1" Grid.Column="0" Margin="2" Text="{Binding Text,Mode=TwoWay}"        OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus" />
+                <text:TextBoxTimered   Grid.Row="1" Grid.Column="0" Margin="2" Text="{Binding Text,Mode=TwoWay}"        OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus" />
                 <TextBlock              Grid.Row="2" Grid.Column="0" Margin="2" Text="Texto procurado no AutoComplete (Content):"    />
-                <controls:TextBoxTimered   Grid.Row="3" Grid.Column="0" Margin="2" Text="{Binding Content,Mode=TwoWay}"     OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus"  />
+                <text:TextBoxTimered   Grid.Row="3" Grid.Column="0" Margin="2" Text="{Binding Content,Mode=TwoWay}"     OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus"  />
                 <TextBlock              Grid.Row="4" Grid.Column="0" Margin="2" Text="Descrição:"    />
-                <controls:TextBoxTimered   Grid.Row="5" Grid.Column="0" Margin="2" Text="{Binding Description,Mode=TwoWay}" OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus"  />
+                <text:TextBoxTimered   Grid.Row="5" Grid.Column="0" Margin="2" Text="{Binding Description,Mode=TwoWay}" OnEndTimeTrigger="AutoSaveDatabaseData" LostFocus="AutoSaveDatabaseData_LostFocus"  />
                 <TextBlock              Grid.Row="6" Grid.Column="0" Margin="2" Text="Prioridade:"    />
                 <Grid Grid.Row="7" Grid.Column="0" Margin="0,2,0,2" >
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="40"/>
                     </Grid.ColumnDefinitions>
-                    <controls:SliderTimered    Margin="2" Grid.Row="0" Grid.Column="0" Value="{Binding PrimaryPriority,Mode=TwoWay}" Maximum="250" IsSnapToTickEnabled="True" TickFrequency="1" OnEndTimeTrigger="AutoSaveDatabaseData" />
-                    <controls:TextBoxTimered   Grid.Row="0" Grid.Column="1" Margin="2" Text="{Binding PrimaryPriority,Mode=TwoWay}"  OnEndTimeTrigger="AutoSaveDatabaseData"  LostFocus="AutoSaveDatabaseData_LostFocus" />
+                    <slider:SliderTimered    Margin="2" Grid.Row="0" Grid.Column="0" Value="{Binding PrimaryPriority,Mode=TwoWay}" Maximum="250" IsSnapToTickEnabled="True" TickFrequency="1" OnEndTimeTrigger="AutoSaveDatabaseData" />
+                    <text:TextBoxTimered   Grid.Row="0" Grid.Column="1" Margin="2" Text="{Binding PrimaryPriority,Mode=TwoWay}"  OnEndTimeTrigger="AutoSaveDatabaseData"  LostFocus="AutoSaveDatabaseData_LostFocus" />
                 </Grid>
                 <TextBlock Grid.Row="8" Grid.Column="0" Margin="2" Text="Texto a ser inserido (AutoComplete):"    />
                 <Grid
                     Grid.Row="9" Grid.Column="0" 
                     >
-                <controls:TextEditorEx  
+                <latex:TextEditorEx  
                     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                     x:Name="AutoComplete"
                     SyntaxHighlighting="LaTeX"

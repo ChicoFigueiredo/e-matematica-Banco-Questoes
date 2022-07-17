@@ -12,7 +12,7 @@
         x:Name="_this" Initialized="_this_Initialized" WindowStartupLocation="CenterScreen"
         >
     <Window.Resources>
-        <ResourceDictionary Source="/RecursosPadroes.xaml" />
+        <ResourceDictionary Source="../styles/recursospadroes.xaml" />
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>

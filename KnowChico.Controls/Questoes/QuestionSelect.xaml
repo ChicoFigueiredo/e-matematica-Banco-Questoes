@@ -8,6 +8,7 @@
     xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
     xmlns:simbs="clr-namespace:BancoQuestoesWPFControls.Controls.LatexSimbols" 
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:text="clr-namespace:KnowChico.Controls.Text"
     mc:Ignorable="d" 
     x:Name="QuestionSelectControl"
     d:DesignHeight="450" d:DesignWidth="800" d:Background="White"
@@ -69,7 +70,7 @@
                     <ColumnDefinition Width="20" />
                 </Grid.ColumnDefinitions>
 
-                <controls:TextBoxTimered 
+                <text:TextBoxTimered 
                     x:Name="SearchBox" Text="" Grid.Row="0" Grid.Column="0" BorderBrush="{x:Null}" 
                     OnEndTimeTrigger="SearchBox_OnWriteEvent" KeyDown="SearchBox_KeyDown"  
                     IntervalWaitTriggerEvent="00:00:00.500"

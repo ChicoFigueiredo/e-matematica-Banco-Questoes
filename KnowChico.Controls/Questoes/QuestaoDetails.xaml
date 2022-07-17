@@ -16,7 +16,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/BancoQuestoesWPFControls;component/Styles/ChicoKnow.Styles.xaml"/>
+                <ResourceDictionary Source="/KnowChico.Controls;component/Styles/ChicoKnow.Styles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <Style TargetType="TextBox" BasedOn="{StaticResource KnowChico.TextBox}">
                 <Setter Property="Foreground" Value="Brown" />

@@ -7,6 +7,7 @@
              xmlns:controls="clr-namespace:BancoQuestoesWPFControls.Controls" 
              xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf"
+             xmlns:text="clr-namespace:KnowChico.Controls.Text"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -15,7 +16,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters">
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="../../Assets/Styles/datagrid.xaml"/>
+                <ResourceDictionary Source="../styles/datagrid.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -52,7 +53,7 @@
                     <ColumnDefinition Width="20" />
                 </Grid.ColumnDefinitions>
 
-                <controls:TextBoxTimered 
+                <text:TextBoxTimered 
                     x:Name="SearchBox" Text="" Grid.Row="0" Grid.Column="0" BorderBrush="{x:Null}" 
                     OnEndTimeTrigger="SearchBox_OnWriteEvent" KeyDown="SearchBox_KeyDown"  
                     IntervalWaitTriggerEvent="00:00:00.500"
