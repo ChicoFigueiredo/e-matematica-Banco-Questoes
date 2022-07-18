@@ -24,7 +24,7 @@ namespace BancoQuestoesWPFControls.Controls.LatexSimbols
 
         public LatexSimbolsMVVM()
         {
-            //ListSimbols = db.LatexSimbols.Where(w => w.IdSimbolGroup == 1).OrderBy(o => o.IdSimbolGroup).ThenBy(o => o.IdSimbol).ToList<LatexSimbol>();
+            //ListSimbols = dbConf.LatexSimbols.Where(w => w.IdSimbolGroup == 1).OrderBy(o => o.IdSimbolGroup).ThenBy(o => o.IdSimbol).ToList<LatexSimbol>();
             Grupos = db.LatexSimbolGroups.OrderBy(o => o.Order).ToList();
             ChangeSimbols(GrupoSelecionadoIndex);
         }

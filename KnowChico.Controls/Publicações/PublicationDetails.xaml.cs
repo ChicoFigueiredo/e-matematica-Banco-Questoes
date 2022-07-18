@@ -33,7 +33,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         public event EventHandler OnTagSearchChanged;
 
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
-        //public dbBancoQuestoes db { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null,null); } }
+        //public dbBancoQuestoes dbConf { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null,null); } }
 
         public PublicationDetails()
         {

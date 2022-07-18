@@ -31,9 +31,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.ToolKit", "KnowCh
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.DB", "KnowChico.DB\KnowChico.DB.csproj", "{69892F97-C176-4692-8498-5456F3B46B4C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnowChico.Controls", "KnowChico.Controls\KnowChico.Controls.csproj", "{05CD08DE-4EDC-43A4-9732-385BE5C6061A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KnowChico.Controls", "KnowChico.Controls\KnowChico.Controls.csproj", "{05CD08DE-4EDC-43A4-9732-385BE5C6061A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zTeste", "zTeste\zTeste.csproj", "{A0CB179D-47A5-4C2B-8B13-0AC82139B049}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "zTeste", "zTeste\zTeste.csproj", "{A0CB179D-47A5-4C2B-8B13-0AC82139B049}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnowChico.App", "KnowChico.App\KnowChico.App.csproj", "{8E4EAE0A-D6DD-463A-8104-FF427AF10310}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -133,6 +135,14 @@ Global
 		{A0CB179D-47A5-4C2B-8B13-0AC82139B049}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A0CB179D-47A5-4C2B-8B13-0AC82139B049}.Release|x86.ActiveCfg = Release|Any CPU
 		{A0CB179D-47A5-4C2B-8B13-0AC82139B049}.Release|x86.Build.0 = Release|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Debug|x86.Build.0 = Debug|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Release|x86.ActiveCfg = Release|Any CPU
+		{8E4EAE0A-D6DD-463A-8104-FF427AF10310}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

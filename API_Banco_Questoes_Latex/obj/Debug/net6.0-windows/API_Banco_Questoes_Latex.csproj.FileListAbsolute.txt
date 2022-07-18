@@ -82,3 +82,5 @@ T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\API_Banco_Questoes_Latex.pdb
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\API_Banco_Questoes_Latex.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\ref\API_Banco_Questoes_Latex.dll
+T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0-windows\Castle.Core.dll
+T:\e-matematica\banco-questoes.windows\API_Banco_Questoes_Latex\bin\Debug\net6.0-windows\Microsoft.EntityFrameworkCore.Proxies.dll

@@ -47,29 +47,23 @@ namespace BancoQuestoesWPF
 
         private IHost ConfigureServices(ServiceCollection services)
         {
-
-            DBModels.InitializeConnections(
-                AdminMDFName   : Settings.Default.AdminDBName, 
-                AdminMDFPath   : Settings.Default.AdminDBPath, 
-                QuestoesMDFName: Settings.Default.QuestionsDBName, 
-                QuestoesMDFPath: Settings.Default.QuestionsDBPath,
-                PathCalibreFile: $@"{Settings.Default.SqliteCalibrePath}\{Settings.Default.SqliteCalibrePadrao}",
-                PathRoot       : Settings.Default.PastaPadraoQuestoes
-            );
-
             IHost host = Host.CreateDefaultBuilder(null)
                 .ConfigureServices((context, services) => {
                     services.AddHostedService<Worker>();
-                    services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());
-                    services.AddSingleton<MonitorLoop>();
+
+                    string strConfigs = (new System.IO.FileInfo("./config_knowchico.db")).FullName;
+                    services.AddDbContext<dbAppConfigs>(options => { options.UseSqlite($"DataSource={strConfigs}"); });
+
                     //services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
-                    services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
+                    //services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
                     
                     services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlite("DataSource=default.knowchico"); });
-                    services.AddDbContext<dbAdminConfigs>(options => { options.UseSqlite("DataSource=config_knowchico.db"); });
                     
                     string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.db")).FullName;
                     services.AddDbContext<dbLatexMetadata>(options => { options.UseSqlite($"DataSource={strLatexMetadataFile}"); });
+
+                    services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());
+                    services.AddSingleton<MonitorLoop>();
 
                     //services.AddSingleton<LatexRender>();
                     services.AddSingleton<MainWindow>();
@@ -89,7 +83,7 @@ namespace BancoQuestoesWPF
 
             FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
 
-            dbAdminConfigs dbAdminConfigs = GlobalVariables.serviceProvider.GetService<dbAdminConfigs>();
+            dbAppConfigs dbAdminConfigs = GlobalVariables.serviceProvider.GetService<dbAppConfigs>();
 
             var mainWindow = GlobalVariables.serviceProvider.GetService<MainWindow>();
             mainWindow.Show();

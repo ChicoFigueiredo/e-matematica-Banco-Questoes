@@ -43,15 +43,15 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             FormEdit.LinkedDataGrid.SelectionChanged += FormEdit.FormEditListenerGrid_SelectionChanged;
 
             // redundante, mas só consegui forcar o 'tracking' da publicação fazendo reload
-            //pub = db.Publication.Find(pub.idPublication);
+            //pub = dbConf.Publication.Find(pub.idPublication);
             pub = dbBancoQuestoesConn.Publication.Where(p => p.idPublication == pub.idPublication)
                         .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)
                         .Include(p => p.Questao).ThenInclude(q => q.Questao_Imagens)
                         .FirstOrDefault();
-            //db.Entry(pub).Collection(p => p.Questao).Load();
-            //db.Entry(pub).Collection(p => p.Questao).Load();
+            //dbConf.Entry(pub).Collection(p => p.Questao).Load();
+            //dbConf.Entry(pub).Collection(p => p.Questao).Load();
             //FormEdit.ListaQuestoes.ListaQuestoes = new ObservableCollection<Questao>(pub.Questao.ToList());
-                                                       /*db
+                                                       /*dbConf
                                                             .Questao
                                                             .Where(w => w.idPublication == pub.idPublication)
                                                             .ToList();      */

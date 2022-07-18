@@ -7,24 +7,19 @@ using System.Collections.ObjectModel;
 using KnowChico.DB.Calibre;
 using KnowChico.DB.Classes;
 using System.Data.Entity;
+using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.Controls;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
+namespace KnowChico.Controls.Calibre
 {
     /// <summary>
     /// Interação lógica para CalibreBooksControl.xam
     /// </summary>
     public partial class CalibreBooksControl : UserControl
     {
-        public dbCalibre dbCalibreConn { get; set; } = DBModels.CreatedbCalibreContext();
-        public static DependencyProperty CancelTextProperty =
-            DependencyProperty.Register("db", typeof(dbCalibre), typeof(CalibreBooksControl),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                CalibreBooksControl target = (CalibreBooksControl)obj;
-                target.dbCalibreConn = (dbCalibre)args.NewValue;
-            })
-        );
+        private dbAppConfigs db = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
+        public dbCalibre dbCalibreConn { get; set; } //= DBModels.CreatedbCalibreContext();
 
         private ObservableCollection<books> ListFull;
         public event EventHandler CallClose;
@@ -32,6 +27,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
         public CalibreBooksControl()
         {
             InitializeComponent();
+            dbCalibreConn = new(db.BibliotecasCalibres.First().FullPath);
             var listbooks = dbCalibreConn.books.ToList<books>();
             ListFull = new ObservableCollection<books>(listbooks);
             ListFull.CollectionChanged += ListFull_CollectionChanged;

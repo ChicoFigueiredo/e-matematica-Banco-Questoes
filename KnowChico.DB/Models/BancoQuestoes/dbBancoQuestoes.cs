@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
@@ -9,9 +10,21 @@ namespace KnowChico.DB.BancoQuestoes
 {
     public partial class dbBancoQuestoes : DbContext
     {
+        public string dbPath { get; set; }
+        public string dbPathRoot { get; set; } = null;
+
         public dbBancoQuestoes() { this.Database.EnsureCreated(); }
-        public dbBancoQuestoes(DbContextOptions<dbBancoQuestoes> options) : base(options) { this.Database.EnsureCreated(); }
-        public dbBancoQuestoes(string fileName) : base((new DbContextOptionsBuilder<dbBancoQuestoes>()).UseSqlite(@$"Data Source={fileName};").Options) { this.Database.EnsureCreated(); }
+        public dbBancoQuestoes(DbContextOptions<dbBancoQuestoes> options) : base(options) {
+            this.Database.EnsureCreated(); 
+            string fileName = this.Database.GetDbConnection().ConnectionString.Replace("DataSource=", "",StringComparison.InvariantCultureIgnoreCase).Replace("Data Source=", "", StringComparison.InvariantCultureIgnoreCase).Trim();
+            FileInfo fi = new(fileName);
+            dbPathRoot = fi.DirectoryName;
+            dbPath = fi.FullName;
+        }
+
+        public dbBancoQuestoes(string fileName) : base((new DbContextOptionsBuilder<dbBancoQuestoes>()).UseSqlite(@$"Data Source={fileName};").Options) { 
+            this.Database.EnsureCreated();
+        }
 
 
         public virtual DbSet<Author> Author { get; set; }

@@ -2,7 +2,6 @@
 using KnowChico.DB.Classes;
 using KnowChico.DB.BancoQuestoes;
 using KnowChico.DB.Calibre;
-using BancoQuestoesWPFControls.Controls.CalibreBooksControls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +16,7 @@ using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
 using KnowChico.DB.BancoQuestoesAdmin;
 using KnowChico.Controls;
+using KnowChico.Controls.Calibre;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -26,7 +26,7 @@ namespace BancoQuestoesWPF.Windows
     public partial class MainWindow : RibbonWindow
     {
         private dbBancoQuestoes db = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>(); //. //DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
-        private dbAdminConfigs dbAdminConfigs = GlobalVariables.serviceProvider?.GetService<dbAdminConfigs>();
+        private dbAppConfigs dbAdminConfigs = GlobalVariables.serviceProvider?.GetService<dbAppConfigs>();
 
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();

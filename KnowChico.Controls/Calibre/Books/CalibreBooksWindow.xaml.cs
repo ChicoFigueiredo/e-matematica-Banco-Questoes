@@ -18,23 +18,23 @@ using KnowChico.DB.BancoQuestoesAdmin;
 using KnowChico.Controls;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
+namespace KnowChico.Controls.Calibre
 {
     /// <summary>
     /// Lógica interna para CalibreBooksWindow.xaml
     /// </summary>
     public partial class CalibreBooksWindow : Window
     {
-        dbAdminConfigs db = GlobalVariables.serviceProvider.GetService<dbAdminConfigs>(); //new("configs.db"); //DBModels.CreateBancoQuestoesContext();
+        dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
         BibliotecasCalibre CalibreLibrary;
 
-        public CalibreBooksWindow(BibliotecasCalibre calibre =null)
+        public CalibreBooksWindow(BibliotecasCalibre calibre = null)
         {
             InitializeComponent();
             if (calibre != null)
                 CalibreLibrary = calibre;
             else
-                CalibreLibrary = db.BibliotecasCalibres.FirstOrDefault();
+                CalibreLibrary = dbConf.BibliotecasCalibres.FirstOrDefault();
 
             dbCalibre CalibreConn = new(CalibreLibrary.FullPath); //DBModels.CreatedbCalibreContext(CalibreLibrary.FullPath);
 

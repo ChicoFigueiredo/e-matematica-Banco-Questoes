@@ -20,7 +20,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
     public partial class PublicationSelect : UserControl
     {
         #region DB
-        //public dbBancoQuestoes db { get; set; } = DBModels.CreateBancoQuestoesContext();
+        //public dbBancoQuestoes dbConf { get; set; } = DBModels.CreateBancoQuestoesContext();
 
         public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         #endregion
@@ -193,7 +193,7 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             /*Publication newLAC = new Publication()
             {
             };
-            newLAC = db.Add<Publication>(newLAC).Entity;
+            newLAC = dbConf.Add<Publication>(newLAC).Entity;
             DataContext = newLAC;
             ListFull.Add(newLAC);
             gridPublication.ItemsSource = ListFull;
@@ -213,8 +213,8 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
                 /*
                 try
                 {
-                    db.Publication.Remove(deleteRow);
-                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    dbConf.Publication.Remove(deleteRow);
+                    dbConf.SaveChangesAsync().GetAwaiter().GetResult();
                     ObservableCollection<Publication> filteredList = (gridPublication.ItemsSource as ObservableCollection<Publication>);
                     int index = 0;
                     if (filteredList != ListFull)

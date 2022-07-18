@@ -97,12 +97,12 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
         private void btnFindFolder_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog fd = new OpenFileDialog();
-            fd.Filter = "Arquivo Metadata do Calibre|metadata.db";
+            fd.Filter = "Arquivo Metadata do Calibre|metadata.dbConf";
             fd.InitialDirectory = this.txtFolder?.Text ?? "";
             if (fd.ShowDialog() == true)
             {
                 FileInfo fi = new FileInfo(fd.FileName);
-                if (fi.Length>0 && fi.Name.ToLower() == "metadata.db")
+                if (fi.Length>0 && fi.Name.ToLower() == "metadata.dbConf")
                 {
                     this.txtFolder.Text = fi.DirectoryName;
                     (DataContext as BibliotecasCalibre).Path = fi.DirectoryName;

@@ -41,7 +41,7 @@ namespace KnowChico.Controls.Latex
         private ToolBar ToolbarControl = new ToolBar();
         private Dictionary<string, Button> listToolBarShotCurts = new Dictionary<string, Button>();
         private object currentTextEditorArea = null;
-        //private static dbBancoQuestoesAdmin dbAdminConfigs = DBModels.CreateBancoQuestoesAdminContext();
+        //private static dbBancoQuestoesAdmin dbAppConfigs = DBModels.CreateBancoQuestoesAdminContext();
 
         private static dbLatexMetadata dbLatex = GlobalVariables.serviceProvider.GetService<dbLatexMetadata>();
 

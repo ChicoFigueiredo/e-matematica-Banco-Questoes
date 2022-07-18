@@ -19,18 +19,9 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
     public partial class CalibreControl : UserControl
     {
 
-        private dbBancoQuestoes db { get; set; } = DBModels.CreateBancoQuestoesContext();
-        private dbAdminConfigs dbAdminConfigs { get; set; } = GlobalVariables.serviceProvider?.GetService<dbAdminConfigs>();
-
-        public static DependencyProperty CancelTextProperty =
-            DependencyProperty.Register("db", typeof(dbBancoQuestoes), typeof(CalibreControl),
-            // binding changed callback: set value of underlying property
-            new PropertyMetadata((obj, args) =>
-            {
-                CalibreControl target = (CalibreControl)obj;
-                target.db = (dbBancoQuestoes)args.NewValue;
-            })
-        );
+        //private dbBancoQuestoes dbConf { get; set; } = DBModels.CreateBancoQuestoesContext();
+        private dbAppConfigs dbAdminConfigs { get; set; } = GlobalVariables.serviceProvider?.GetService<dbAppConfigs>();
+        private dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
 
         private ObservableCollection<BibliotecasCalibre> ListFull;
         public event EventHandler CallClose;
@@ -62,7 +53,7 @@ namespace BancoQuestoesWPFControls.Controls.CalibreControls
                 {
                     if (MessageBox.Show("Deseja realmente deletar esse registro? Essa ação é irreversível!", "Atenção para deleção de registro", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes)
                     {
-                        ObservableCollection<BibliotecasCalibre> filteredList = (gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>);
+                        ObservableCollection<BibliotecasCalibre> filteredList = gridCalibreDB.ItemsSource as ObservableCollection<BibliotecasCalibre>;
                         foreach (BibliotecasCalibre lac in e.OldItems)
                         {
                             db.Remove(lac);

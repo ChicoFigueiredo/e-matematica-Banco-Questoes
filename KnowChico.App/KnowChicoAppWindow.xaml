@@ -1,0 +1,143 @@
+﻿<Fluent:RibbonWindow 
+    x:Class="KnowChico.App.KnowChicoAppWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:self="clr-namespace:KnowChico.App"
+    xmlns:Fluent="urn:fluent-ribbon"
+    xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB"
+    Title="KnowChico - Gerenciador de Bancos de Questões" 
+    Width="800" 
+    Height="600"
+    
+    mc:Ignorable="d"
+    d:DataContext="{x:Type data:dbAppConfigs}"
+
+    >
+    <Fluent:RibbonWindow.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Copy" CanExecute="Copy_CanExecute" Executed="Copy_Run"/>
+        <CommandBinding Command="ApplicationCommands.Cut" CanExecute="Cut_CanExecute" Executed="Cut_Run"/>
+        <CommandBinding Command="ApplicationCommands.Paste" CanExecute="Paste_CanExecute" Executed="Paste_Run"/>
+        <CommandBinding Command="self:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
+        <CommandBinding Command="self:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />
+    </Fluent:RibbonWindow.CommandBindings>
+    <Fluent:RibbonWindow.Resources>
+        <DataTemplate x:Key="CalibreMenuItemTemplate" DataType="{x:Type data:BibliotecasCalibre}">
+            <Fluent:MenuItem 
+                Icon="assets/images/publicações.png" 
+                Header="{Binding CalibeName}"
+                Command="self:KnowChicoCommands.ImportCalibrePublication"
+                />
+        </DataTemplate>
+    </Fluent:RibbonWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Fluent:Ribbon Grid.Row="0">
+            <!--Backstage-->
+            <Fluent:Ribbon.Menu>
+                <Fluent:Backstage>
+                    <Fluent:BackstageTabControl>
+                        <Fluent:BackstageTabItem Header="New" />
+                        <Fluent:BackstageTabItem Header="Print" />
+                        <Fluent:Button Header="Blue" />
+                    </Fluent:BackstageTabControl>
+                </Fluent:Backstage>
+            </Fluent:Ribbon.Menu>
+
+            <!--Tabs-->
+            <Fluent:RibbonTabItem Header="KnowChico">
+                <Fluent:RibbonGroupBox Header="Clipboard">
+                    <Fluent:Button 
+                        Command="ApplicationCommands.Copy"
+                        Header="Copiar" 
+                        Size="Middle"
+                        Icon="assets/images/copy.png"
+                        LargeIcon="assets/images/copy.png" 
+                    />
+                    <Fluent:Button 
+                        Command="ApplicationCommands.Cut"
+                        Header="Cortar" 
+                        Size="Middle"
+                        Icon="assets/images/cut.png"
+                        LargeIcon="assets/images/copy.png" 
+                    />
+                    <Fluent:Button 
+                        Command="ApplicationCommands.Paste"
+                        Header="Colar" 
+                        Size="Middle"
+                        Icon="assets/images/paste.png"
+                        LargeIcon="assets/images/paste.png" 
+                    />
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Bibliotecas">
+                    <Fluent:Button 
+                        Command="self:KnowChicoCommands.AddBiblioteca"
+                        Header="Adicionar Biblioteca"
+                        LargeIcon="assets/images/library_add.png" 
+                     />
+                </Fluent:RibbonGroupBox>
+                <Fluent:RibbonGroupBox Header="Calibre">
+                    <Fluent:DropDownButton 
+                        Header="Importar Livro" 
+                        LargeIcon="assets/images/calibre-exe.png"
+                        ItemsSource="{Binding ListaBibliotecasCalibre}"
+                        ItemTemplate="{DynamicResource CalibreMenuItemTemplate}"
+                        >
+                    </Fluent:DropDownButton>
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+
+            <Fluent:RibbonTabItem Header="Auxiliar">
+                <Fluent:RibbonGroupBox Header="Group">
+                    <Fluent:Button Header="Green"
+                                Icon="assets/images/library_add.png"
+                                LargeIcon="assets/images/library_add.png" />
+                    <Fluent:Button Header="Grey" 
+                                Icon="assets/images/personal.png"
+                                LargeIcon="assets/images/personal.png" />
+                </Fluent:RibbonGroupBox>
+            </Fluent:RibbonTabItem>
+
+            <Fluent:Ribbon.QuickAccessItems>
+                <!--Use Content or Target Property to set QAT item-->
+                <Fluent:QuickAccessMenuItem IsChecked="true">
+                    <Fluent:Button Header="Pink" Icon="assets/images/personal.png" />
+                </Fluent:QuickAccessMenuItem>
+
+                <!--You Can Just Bind with Any Control-->
+                <Fluent:QuickAccessMenuItem Target="{Binding ElementName=buttonGreen}" />
+            </Fluent:Ribbon.QuickAccessItems>
+        </Fluent:Ribbon>
+
+        <Grid Grid.Row="1">
+            <TextBlock>teste</TextBlock>
+        </Grid>
+
+        <Fluent:StatusBar Grid.Row="2">
+            <Fluent:StatusBarItem Title="Left placed item"
+                          Value="150"
+                          HorizontalAlignment="Left">
+                <TextBlock Text="150 px" />
+            </Fluent:StatusBarItem>
+
+            <Separator HorizontalAlignment="Left" />
+
+            <Fluent:StatusBarItem Title="Second left placed item"
+                          Value="Value shown in ContextMenu"
+                          ToolTip="Your ToolTip"
+                          Content="Content shown in StatusBar"
+                          HorizontalAlignment="Left" />
+
+            <Fluent:StatusBarItem Title="Item placed on the right side"
+                          HorizontalAlignment="Right"
+                          Value="Your value which is also used as content if no content is set." />
+        </Fluent:StatusBar>
+
+    </Grid>
+</Fluent:RibbonWindow>

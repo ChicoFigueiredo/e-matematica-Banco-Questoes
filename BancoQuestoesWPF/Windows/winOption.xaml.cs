@@ -8,6 +8,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Ribbon;
 using System.Windows.Input;
+using KnowChico.Controls;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -16,8 +18,9 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class WinOptions : RibbonWindow
     {
-        dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
-        dbAdminConfigs dbAdmin = DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
+        //dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
+        dbBancoQuestoes db; //= DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext(); DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
 
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();

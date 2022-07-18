@@ -45,7 +45,7 @@ namespace z_Helpers_Consoles_Banco_Questões
 
         //private static void CaptureIcons(dbLatexMetadata db)
         //{
-        //    dbAdminConfigs ori = new dbAdminConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
+        //    dbAppConfigs ori = new dbAppConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
         //    ori.LatexIconMenu_Group.ToList().ForEach(g =>
         //    {
         //        var lg = new KnowChico.DB.LatexSimbols.LatexIconMenu_Group()
@@ -95,7 +95,7 @@ namespace z_Helpers_Consoles_Banco_Questões
 
         //private static void CaptureAutocomplete(dbLatexMetadata db)
         //{
-        //    dbAdminConfigs ori = new dbAdminConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
+        //    dbAppConfigs ori = new dbAppConfigs(@"Server=(LocalDB)\MSSQLLocalDB;Database=BQAdmin;Integrated Security=true;");
         //    ori.LatexAutoComplete.ToList().ForEach(a =>
         //    {
         //        var ac = new KnowChico.DB.LatexSimbols.LatexAutoComplete()

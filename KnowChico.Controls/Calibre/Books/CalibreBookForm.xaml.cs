@@ -6,7 +6,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BancoQuestoesWPFControls.Controls.CalibreBooksControls
+namespace KnowChico.Controls.Calibre
 {
     /// <summary>
     /// Interação lógica para CalibreBookForm.xam
