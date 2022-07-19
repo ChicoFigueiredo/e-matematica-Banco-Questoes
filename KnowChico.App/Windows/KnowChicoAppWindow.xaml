@@ -152,7 +152,7 @@
                 />
             <GridSplitter 
                 Grid.Row="0" Grid.Column="1" 
-                Background="DimGray"
+                Background="#E1CCEC"
                 HorizontalAlignment="Stretch" 
                 Width="5"
                 />

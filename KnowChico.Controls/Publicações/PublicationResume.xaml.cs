@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.ComponentModel;
 
-namespace BancoQuestoesWPFControls.Controls.PublicationsControls
+namespace KnowChico.Controls.Publicações
 {
     /// <summary>
     /// Interação lógica para PublicationsForm.xam

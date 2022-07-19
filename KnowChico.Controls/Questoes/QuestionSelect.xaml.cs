@@ -23,7 +23,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using KnowChico.Controls;
 
-namespace BancoQuestoesWPFControls.Controls.QuestionsControls
+namespace KnowChico.Controls.Questoes
 {
     /// <summary>
     /// Interação lógica para QuestionSelect.xam

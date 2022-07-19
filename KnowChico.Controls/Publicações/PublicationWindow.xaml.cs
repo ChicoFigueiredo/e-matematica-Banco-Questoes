@@ -17,8 +17,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using KnowChico.Controls;
+using KnowChico.Controls.Publicações;
 
-namespace BancoQuestoesWPFControls.Controls.PublicationsControls
+namespace KnowChico.Controls.Publicações
 {
     /// <summary>
     /// Lógica interna para PublicationWindow.xaml

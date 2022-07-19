@@ -10,8 +10,9 @@ using System.Linq;
 using System.Windows.Data;
 using Microsoft.Extensions.DependencyInjection;
 using KnowChico.Controls;
+using KnowChico.Controls.Publicações;
 
-namespace BancoQuestoesWPFControls.Controls.PublicationsControls
+namespace KnowChico.Controls.Publicações
 {
     /// <summary>
     /// Interação lógica para PublicationDetails.xam

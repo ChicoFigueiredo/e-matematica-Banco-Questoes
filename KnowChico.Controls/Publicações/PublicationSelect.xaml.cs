@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using KnowChico.Controls;
 
-namespace BancoQuestoesWPFControls.Controls.PublicationsControls
+namespace KnowChico.Controls.Publicações
 {
     /// <summary>
     /// Interação lógica para PublicationsMainWindow.xam
@@ -28,33 +28,11 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
         private ObservableCollection<Publication> ListFull;
         public event EventHandler CallClose;
 
+        private PublicationSelectMVVM DataChildren = new();
+
         public PublicationSelect()
         {
             InitializeComponent();
-            ListFull = new ObservableCollection<Publication>(
-                db.Publication
-                                   .Include(p => p.PublicationAuthor).ThenInclude(pa => pa.idAuthorNavigation)
-                                   .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
-                                   .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
-                                   .Include(p => p.PublicationFormats).ThenInclude(pf => pf.FormatNavigation)
-                                   .OrderByDescending(o => o.LastModified)
-                                   .ToList<Publication>()
-                                   /*                                    
-                                        .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)
-                                        .Include(p => p.Questao).ThenInclude(q => q.Questao_Imagens)
-                                    */
-            );
-            ListFull.CollectionChanged += ListFull_CollectionChanged;
-            gridPublication.ItemsSource = ListFull;
-            if (ListFull.Count > 0)
-                gridPublication.SelectedItem = ListFull[0];
-            else
-            {
-                PublicationForm_CallAddNew(null, null);
-            }
-
-            //Task.Run(new Action(() => { ListFull.ToList().ForEach(e => { var z = e.authors_string_list + e.publishers_string_list + e.tags_string_list; }); })).GetAwaiter().GetResult();
-
         }
 
         private void ListFull_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -309,6 +287,37 @@ namespace BancoQuestoesWPFControls.Controls.PublicationsControls
             if (gridPublication.SelectedIndex > 0)
                 gridPublication.SelectedItem = gridPublication.Items[gridPublication.SelectedIndex - 1];
             return gridPublication.SelectedItem as Publication;
+        }
+
+        private void PublicationSelectControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (e.NewValue is dbBancoQuestoes)
+            {
+                dbBancoQuestoes dbQuestoes = e.NewValue as dbBancoQuestoes;
+                DataChildren.PublicationList.Clear();
+                DataChildren.PublicationList = new ObservableCollection<Publication>(
+                    db.Publication
+                      .Include(p => p.PublicationAuthor).ThenInclude(pa => pa.idAuthorNavigation)
+                      .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
+                      .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
+                      .Include(p => p.PublicationFormats).ThenInclude(pf => pf.FormatNavigation)
+                      .OrderByDescending(o => o.LastModified)
+                      .ToList<Publication>()
+                );
+                gridPublication.DataContext = DataChildren;
+                //ListFull.CollectionChanged += ListFull_CollectionChanged;
+                //gridPublication.ItemsSource = ListFull;
+                //if (ListFull.Count > 0)
+                //    gridPublication.SelectedItem = ListFull[0];
+                //else
+                //{
+                //    PublicationForm_CallAddNew(null, null);
+                //}
+
+                //Task.Run(new Action(() => { ListFull.ToList().ForEach(e => { var z = e.authors_string_list + e.publishers_string_list + e.tags_string_list; }); })).GetAwaiter().GetResult();
+
+            }
+
         }
     }
 }
