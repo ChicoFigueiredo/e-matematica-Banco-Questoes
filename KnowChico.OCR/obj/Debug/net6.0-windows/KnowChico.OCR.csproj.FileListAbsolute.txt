@@ -7,6 +7,7 @@ T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\As
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\Assets\tessdata\por.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\Assets\tessdata\spa.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.OCR.deps.json
+T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.OCR.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.OCR.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.OCR.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
@@ -30,6 +31,5 @@ T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\Kn
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\KnowChico.OCR.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\refint\KnowChico.OCR.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\KnowChico.OCR.pdb
-T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\ref\KnowChico.OCR.dll
-T:\e-matematica\banco-questoes.windows\KnowChico.OCR\bin\Debug\net6.0-windows\KnowChico.OCR.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\KnowChico.OCR.genruntimeconfig.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.OCR\obj\Debug\net6.0-windows\ref\KnowChico.OCR.dll

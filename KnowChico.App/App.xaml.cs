@@ -44,10 +44,11 @@ namespace KnowChico.App
                 .ConfigureServices((context, services) => {
                     services.AddHostedService<Worker>();
 
-                    string strConfigs = (new System.IO.FileInfo("./config_knowchico.dbAdminConfigs")).FullName;
+                    string strConfigs = (new System.IO.FileInfo(KnowChico.App.Properties.Settings.Default.AppConfigFile)).FullName;
                     services.AddDbContext<dbAppConfigs>(options => { options.UseSqlite($"DataSource={strConfigs}"); });
 
-                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.dbAdminConfigs")).FullName;
+
+                    string strLatexMetadataFile = (new System.IO.FileInfo(KnowChico.App.Properties.Settings.Default.LatexMetadataFile)).FullName;
                     services.AddDbContext<dbLatexMetadata>(options => { options.UseSqlite($"DataSource={strLatexMetadataFile}"); });
 
                     services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());

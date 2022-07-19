@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="KnowChico.App.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="AppConfigFile" Type="System.String" Scope="User">
+      <Value Profile="(Default)">T:\KnowChico\padrao.knowchicoconfig</Value>
+    </Setting>
+    <Setting Name="LatexMetadataFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">./assets/latex/LatexMetadata.dbAdminConfigs</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

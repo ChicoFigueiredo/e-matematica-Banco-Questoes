@@ -7,7 +7,7 @@
     </ApplicationDefinition>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="KnowChicoAppWindow.xaml">
+    <Page Update="Windows\KnowChicoAppWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

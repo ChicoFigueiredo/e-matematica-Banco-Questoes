@@ -39,6 +39,9 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         [NotMapped]
         public List<BibliotecasCalibre> ListaBibliotecasCalibre => BibliotecasCalibres.ToList<BibliotecasCalibre>();
 
+        [NotMapped]
+        public List<BibliotecasKnowChico> ListaBibliotecasKnowChico => BibliotecasKnowChicos.ToList<BibliotecasKnowChico>();
+
         private List<Configs> GetInitialConfigs()
         {
             return new List<Configs>{

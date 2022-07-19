@@ -60,7 +60,7 @@ namespace KnowChico.App {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.App;component/knowchicoappwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.App;V1.0.0.0;component/knowchicoappwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\KnowChicoAppWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

@@ -10,6 +10,10 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\tessdata\por.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\tessdata\spa.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\latex-includes.tex
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\Latex.xshd
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.JSON
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.txt
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexMetadata.db
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.deps.json
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.dll
@@ -28,6 +32,7 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\ChicoKnow.Styles.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\combobox.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\datagrid-azul.baml
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\datagrid-purple.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\datagrid.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Bibliotecas\BibliotecaListSelect.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Calibre\Books\CalibreBookForm.g.cs
@@ -90,8 +95,3 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\ref\KnowChico.Controls.dll
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\Latex.xshd
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.JSON
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.txt
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexMetadata.db
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Styles\datagrid-purple.baml
