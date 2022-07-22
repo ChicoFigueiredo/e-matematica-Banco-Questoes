@@ -29,7 +29,7 @@ namespace KnowChico.App
     public partial class KnowChicoAppWindow : RibbonWindow
     {
         private dbAppConfigs dbAdminConfigs = GlobalVariables.serviceProvider.GetService<dbAppConfigs>();
-        private dbBancoQuestoes dbQuestoes = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
+        private dbBancoQuestoes dbQuestoesSelecionada; //= GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
         public KnowChicoAppWindow()
         {
             InitializeComponent();
@@ -54,7 +54,7 @@ namespace KnowChico.App
                 books b = cbw.SelecionarBook();
                 if (b != null)
                 {
-                    Publication pub = b.GeneratePublication(dbQuestoes);
+                    Publication pub = b.GeneratePublication(dbQuestoesSelecionada);
                     BibliotecasCalibre cdb = dbAdminConfigs.BibliotecasCalibres.FirstOrDefault();
                     dbAdminConfigs.SaveChangesAsync().GetAwaiter().GetResult();
 
@@ -64,8 +64,9 @@ namespace KnowChico.App
                         idCalibreDB = cdb.idCalibreDB,
                         idPublication = pub.idPublication
                     };
-                    dbAdminConfigs.Entry(pcdb).State = EntityState.Added;
-                    dbAdminConfigs.SaveChangesAsync().GetAwaiter().GetResult();
+                    dbQuestoesSelecionada.Entry(pcdb).State = EntityState.Added;
+                    dbQuestoesSelecionada.SaveChangesAsync().GetAwaiter().GetResult();
+                    ctrlSelecaoPublicacao.RefreshGrid();
                     //Tab1.AddNewPublication(pub);
                 }
             }
@@ -103,7 +104,8 @@ namespace KnowChico.App
                 if (e.AddedItems[0] is BibliotecasKnowChico)
                 {
                     BibliotecasKnowChico b = e.AddedItems[0] as BibliotecasKnowChico;
-                    MessageBox.Show(b.PathFolder);
+                    dbQuestoesSelecionada = new(System.IO.Path.Combine(b.PathFolder, b.MetadataFile));
+                    ctrlSelecaoPublicacao.DataContext = dbQuestoesSelecionada;
                 }
             }
         }

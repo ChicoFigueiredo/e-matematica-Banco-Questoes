@@ -42,7 +42,7 @@ namespace BancoQuestoesWPF.Windows
 
         private void TesteGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            //CadastroQuestao q = new CadastroQuestao(db,(Questao) TesteGrid.SelectedItem);
+            //CadastroQuestao q = new CadastroQuestao(dbQuestoes,(Questao) TesteGrid.SelectedItem);
             //q.ShowDialog();
         }
 

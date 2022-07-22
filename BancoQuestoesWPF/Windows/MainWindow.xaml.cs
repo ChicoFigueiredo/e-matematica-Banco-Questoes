@@ -35,7 +35,7 @@ namespace BancoQuestoesWPF.Windows
         {
             InitializeComponent();
             //DataContext = this;
-            //listaQuestoes = db.Questaos.ToList<Questao>();
+            //listaQuestoes = dbQuestoes.Questaos.ToList<Questao>();
             //TesteGrid.ItemsSource = listaQuestoes;
         }
 
@@ -45,7 +45,7 @@ namespace BancoQuestoesWPF.Windows
 
         private void TesteGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            //CadastroQuestao q = new CadastroQuestao(db,(Questao) TesteGrid.SelectedItem);
+            //CadastroQuestao q = new CadastroQuestao(dbQuestoes,(Questao) TesteGrid.SelectedItem);
             //q.ShowDialog();
         }
 

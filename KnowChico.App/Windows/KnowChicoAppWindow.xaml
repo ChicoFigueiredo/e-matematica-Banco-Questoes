@@ -8,6 +8,7 @@
     xmlns:Fluent="urn:fluent-ribbon"
     xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB"
     xmlns:bib="clr-namespace:KnowChico.Controls.Bibliotecas;assembly=KnowChico.Controls"
+    xmlns:pub="clr-namespace:KnowChico.Controls.Publicações;assembly=KnowChico.Controls"
     Title="KnowChico - Gerenciador de Bancos de Questões" 
     Width="1024" 
     Height="768"
@@ -155,6 +156,10 @@
                 Background="#E1CCEC"
                 HorizontalAlignment="Stretch" 
                 Width="5"
+                />
+            <pub:PublicationSelect 
+                x:Name="ctrlSelecaoPublicacao"
+                Grid.Row="0" Grid.Column="2"
                 />
         </Grid>
     </Grid>

@@ -51,7 +51,7 @@ namespace BancoQuestoesWPF
                 .ConfigureServices((context, services) => {
                     services.AddHostedService<Worker>();
 
-                    string strConfigs = (new System.IO.FileInfo("./config_knowchico.db")).FullName;
+                    string strConfigs = (new System.IO.FileInfo("./config_knowchico.dbQuestoes")).FullName;
                     services.AddDbContext<dbAppConfigs>(options => { options.UseSqlite($"DataSource={strConfigs}"); });
 
                     //services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlServer(DBModels.connQuestions); });
@@ -59,7 +59,7 @@ namespace BancoQuestoesWPF
                     
                     services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlite("DataSource=default.knowchico"); });
                     
-                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.db")).FullName;
+                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.dbQuestoes")).FullName;
                     services.AddDbContext<dbLatexMetadata>(options => { options.UseSqlite($"DataSource={strLatexMetadataFile}"); });
 
                     services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());

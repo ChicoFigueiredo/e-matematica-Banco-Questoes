@@ -49,7 +49,7 @@ namespace BancoQuestoesWPF.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("metadata.db")]
+        [global::System.Configuration.DefaultSettingValueAttribute("metadata.dbQuestoes")]
         public string SqliteCalibrePadrao {
             get {
                 return ((string)(this["SqliteCalibrePadrao"]));

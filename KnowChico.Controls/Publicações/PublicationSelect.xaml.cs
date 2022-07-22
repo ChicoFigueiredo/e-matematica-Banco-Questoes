@@ -22,7 +22,7 @@ namespace KnowChico.Controls.Publicações
         #region DB
         //public dbBancoQuestoes dbConf { get; set; } = DBModels.CreateBancoQuestoesContext();
 
-        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        public dbBancoQuestoes dbQuestoes { get; set; } //= GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         #endregion
 
         private ObservableCollection<Publication> ListFull;
@@ -48,9 +48,9 @@ namespace KnowChico.Controls.Publicações
                     int index = gridPublication.SelectedIndex;
                     foreach (Publication lac in e.OldItems)
                     {
-                        db.ChangeTracker.Clear();
-                        db.Remove(lac);
-                        db.SaveChangesAsync().GetAwaiter().GetResult();
+                        dbQuestoes.ChangeTracker.Clear();
+                        dbQuestoes.Remove(lac);
+                        dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         filteredList.Remove(lac);
                         //ListFull.Remove(lac);
                     }
@@ -147,8 +147,8 @@ namespace KnowChico.Controls.Publicações
         {
             if (DataContext is Publication)
             {
-                if (db.ChangeTracker.HasChanges())
-                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                if (dbQuestoes.ChangeTracker.HasChanges())
+                    dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
 
                 if (((gridPublication.SelectedItem as Publication)?.FolderPath ?? "") == "")
                     MessageBox.Show("Pasta da publicação com erro");
@@ -243,7 +243,7 @@ namespace KnowChico.Controls.Publicações
             PublicationForm_CallSelect(sender, e);
             if (true)
             {
-                PublicationWindow ed = new PublicationWindow(db, this);
+                PublicationWindow ed = new PublicationWindow(dbQuestoes, this);
                 ed.ShowDialog();
             }
             e.Handled = true;
@@ -293,18 +293,10 @@ namespace KnowChico.Controls.Publicações
         {
             if (e.NewValue is dbBancoQuestoes)
             {
-                dbBancoQuestoes dbQuestoes = e.NewValue as dbBancoQuestoes;
-                DataChildren.PublicationList.Clear();
-                DataChildren.PublicationList = new ObservableCollection<Publication>(
-                    db.Publication
-                      .Include(p => p.PublicationAuthor).ThenInclude(pa => pa.idAuthorNavigation)
-                      .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
-                      .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
-                      .Include(p => p.PublicationFormats).ThenInclude(pf => pf.FormatNavigation)
-                      .OrderByDescending(o => o.LastModified)
-                      .ToList<Publication>()
-                );
-                gridPublication.DataContext = DataChildren;
+                dbQuestoes = e.NewValue as dbBancoQuestoes;
+                DataChildren.PublicationList?.Clear();
+                
+                RefreshGrid();
                 //ListFull.CollectionChanged += ListFull_CollectionChanged;
                 //gridPublication.ItemsSource = ListFull;
                 //if (ListFull.Count > 0)
@@ -318,6 +310,31 @@ namespace KnowChico.Controls.Publicações
 
             }
 
+        }
+
+        public void RefreshGrid()
+        {
+            DataChildren.PublicationList = new ObservableCollection<Publication>(
+                    dbQuestoes.Publication
+                      .Include(p => p.PublicationAuthor).ThenInclude(pa => pa.idAuthorNavigation)
+                      .Include(p => p.PublicationPublisher).ThenInclude(pp => pp.idPublisherNavigation)
+                      .Include(p => p.PublicationTag).ThenInclude(pt => pt.idTagNavigation)
+                      .Include(p => p.PublicationFormats).ThenInclude(pf => pf.FormatNavigation)
+                      .OrderByDescending(o => o.LastModified)
+                      .ToList<Publication>()
+                );
+            gridPublication.DataContext = DataChildren;
+            gridPublication.ItemsSource = DataChildren.PublicationList;
+            gridPublication.UpdateLayout();
+        }
+
+        private void gridPublication_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            //if (e.NewValue is PublicationSelectMVVM)
+            //{
+            //    PublicationSelectMVVM publicationSelectMVVM = e.NewValue as PublicationSelectMVVM;
+            //    gridPublication.ItemsSource = publicationSelectMVVM.PublicationList;
+            //}
         }
     }
 }
