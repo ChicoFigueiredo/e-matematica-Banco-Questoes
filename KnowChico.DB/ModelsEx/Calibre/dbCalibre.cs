@@ -20,6 +20,12 @@ namespace KnowChico.DB.Calibre
             /*this.Database.EnsureCreated();*/
         }
 
+        public dbCalibre(DbContextOptions<dbCalibre> options): base(options)
+        {
+            string fileName = this.Database.GetDbConnection().ConnectionString.Replace("DataSource=", "", StringComparison.InvariantCultureIgnoreCase).Replace("Data Source=", "", StringComparison.InvariantCultureIgnoreCase).Trim();
+            FileInfo fi = new(fileName);
+            dbCalibrePath = fi.DirectoryName;
+        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<annotations>(entity =>

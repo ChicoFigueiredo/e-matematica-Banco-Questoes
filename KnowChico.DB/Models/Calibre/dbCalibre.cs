@@ -12,11 +12,6 @@ namespace KnowChico.DB.Calibre
         {
         }
 
-        public dbCalibre(DbContextOptions<dbCalibre> options)
-            : base(options)
-        {
-        }
-
         public virtual DbSet<annotations> annotations { get; set; }
         public virtual DbSet<annotations_dirtied> annotations_dirtied { get; set; }
         public virtual DbSet<annotations_fts> annotations_fts { get; set; }

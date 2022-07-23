@@ -33,7 +33,7 @@ namespace KnowChico.Controls.Publicações
         public event EventHandler CallPrevious;
         public event EventHandler OnTagSearchChanged;
 
-        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        public dbBancoQuestoes db { get; set; } //= GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         //public dbBancoQuestoes dbConf { get => dbBancoQuestoes.dbQuestionShared; set { dbBancoQuestoes.dbQuestionShared = value; _this_Initialized(null,null); } }
 
         public PublicationDetails()
@@ -48,9 +48,6 @@ namespace KnowChico.Controls.Publicações
 
         public void Initialize_Lists()
         {
-            AuthorLists = db?.Author.Select(s => s.AuthorName).ToList<string>();
-            TagLists = db?.Tag.Select(s => s.TagName).ToList<string>();
-            PublisherList = db?.Publisher.Select(s => s.PublisherName).ToList<string>();
         }
 
         public DataGrid LinkedDataGrid { get; set; }
@@ -194,7 +191,7 @@ namespace KnowChico.Controls.Publicações
             {
                 Publication p = (Publication)DataContext;
                 p.AuthorTextList = TagAuthors.TokenStringList;
-                this.AuthorLists = db.Author.Select(s => s.AuthorName).ToList<string>();
+                this.AuthorLists = p.dbQuestoes.Author.Select(s => s.AuthorName).ToList<string>();
             }
         }
 
@@ -204,7 +201,7 @@ namespace KnowChico.Controls.Publicações
             {
                 Publication p = (Publication)DataContext;
                 p.TagsTextList = TagTags.TokenStringList;
-                this.TagLists = db.Tag.Select(s => s.TagName).ToList<string>();
+                this.TagLists = p.dbQuestoes.Tag.Select(s => s.TagName).ToList<string>();
             }
         }
 
@@ -214,13 +211,14 @@ namespace KnowChico.Controls.Publicações
             {
                 Publication p = (Publication)DataContext;
                 p.PublisherTextList = PublisherTags.TokenStringList;
-                this.PublisherList = db.Publisher.Select(s => s.PublisherName).ToList<string>();
+                this.PublisherList = p.dbQuestoes.Publisher.Select(s => s.PublisherName).ToList<string>();
             }
         }
 
         private void AutoSaveDatabaseData(object sender, EventArgs e)
-        {   
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+        {
+            Publication p = (Publication)DataContext;
+            p.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
             if (((LinkedDataGrid.SelectedItem as Publication).FolderPath ?? "") == "")
                 MessageBox.Show("Pasta da publicação com erro");
             CallSaveChanges?.Invoke(sender, e);
@@ -298,6 +296,19 @@ namespace KnowChico.Controls.Publicações
         private void FileWebViewer_NavigationCompleted(object sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationCompletedEventArgs e)
         {
 
+        }
+
+        private void _this_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void _this_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            Publication pub = this.DataContext as Publication;
+            AuthorLists = pub.dbQuestoes.Author.Select(s => s.AuthorName).ToList<string>();
+            TagLists = pub.dbQuestoes.Tag.Select(s => s.TagName).ToList<string>();
+            PublisherList = pub.dbQuestoes.Publisher.Select(s => s.PublisherName).ToList<string>();
         }
     }
 }

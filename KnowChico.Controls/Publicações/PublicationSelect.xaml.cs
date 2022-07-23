@@ -73,6 +73,8 @@ namespace KnowChico.Controls.Publicações
             }
         }
 
+        #region gridPublication
+
         private void gridPublication_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             gridPublication.Columns[0].Width = gridPublication.Columns[0].Width.Value + .001;
@@ -85,6 +87,21 @@ namespace KnowChico.Controls.Publicações
             SaveChanges();
             DataContext = gridPublication.SelectedItem;
         }
+
+        private void gridPublication_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+        }
+
+        private void gridPublication_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            PublicationForm_CallSelect(sender, e);
+            Publication pubSelect = gridPublication.SelectedItem as Publication;
+            PublicationWin ed = new(pubSelect, this);
+            ed.Show();
+            e.Handled = true;
+        }
+
+        #endregion
 
         private async void SearchBox_OnWriteEvent(object sender, EventArgs e)
         {
@@ -187,7 +204,7 @@ namespace KnowChico.Controls.Publicações
             if (MessageBox.Show("Deseja realmente deletar esse registro? Essa ação é irreversível!", "Atenção para deleção de registro", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes)
             {
                 Publication deleteRow = (Publication)DataContext;
-                ListFull.Remove(deleteRow);
+                DataChildren.PublicationList.Remove(deleteRow);
                 /*
                 try
                 {
@@ -237,18 +254,6 @@ namespace KnowChico.Controls.Publicações
         {
 
         }
-
-        private void gridPublication_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            PublicationForm_CallSelect(sender, e);
-            if (true)
-            {
-                PublicationWindow ed = new PublicationWindow(dbQuestoes, this);
-                ed.ShowDialog();
-            }
-            e.Handled = true;
-        }
-
         private void CalibreFromDetail_OnTagSearchChanged(object sender, EventArgs e)
         {
             SearchBox_OnWriteEvent(sender, e);
@@ -282,6 +287,7 @@ namespace KnowChico.Controls.Publicações
 
             return gridPublication.SelectedItem as Publication;
         }
+
         public Publication Previous()
         {
             if (gridPublication.SelectedIndex > 0)
@@ -297,17 +303,6 @@ namespace KnowChico.Controls.Publicações
                 DataChildren.PublicationList?.Clear();
                 
                 RefreshGrid();
-                //ListFull.CollectionChanged += ListFull_CollectionChanged;
-                //gridPublication.ItemsSource = ListFull;
-                //if (ListFull.Count > 0)
-                //    gridPublication.SelectedItem = ListFull[0];
-                //else
-                //{
-                //    PublicationForm_CallAddNew(null, null);
-                //}
-
-                //Task.Run(new Action(() => { ListFull.ToList().ForEach(e => { var z = e.authors_string_list + e.publishers_string_list + e.tags_string_list; }); })).GetAwaiter().GetResult();
-
             }
 
         }
@@ -326,15 +321,6 @@ namespace KnowChico.Controls.Publicações
             gridPublication.DataContext = DataChildren;
             gridPublication.ItemsSource = DataChildren.PublicationList;
             gridPublication.UpdateLayout();
-        }
-
-        private void gridPublication_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            //if (e.NewValue is PublicationSelectMVVM)
-            //{
-            //    PublicationSelectMVVM publicationSelectMVVM = e.NewValue as PublicationSelectMVVM;
-            //    gridPublication.ItemsSource = publicationSelectMVVM.PublicationList;
-            //}
         }
     }
 }

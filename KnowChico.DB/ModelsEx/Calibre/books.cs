@@ -62,7 +62,11 @@ namespace KnowChico.DB.Calibre
         public string publishers_string_list { get => this.Publishers?.Count > 0 ? (new List<publishers>(this.Publishers)).Select(s => s.name).Aggregate<string>((acc, next) => acc + ", " + next) : ""; }
 
         [NotMapped]
-        public string CoverFilePath => Path.Combine(db?.dbCalibrePath ?? "", $@"/{this.path}/cover.jpg".Replace("//", "/").Replace(@"\", "/")) ; 
+        public string CoverFilePath => 
+            Path.Combine(
+                (db?.dbCalibrePath ?? "").Replace(@"\", Path.DirectorySeparatorChar.ToString()).Replace(@"/", Path.DirectorySeparatorChar.ToString()).Replace("//", Path.DirectorySeparatorChar.ToString()),
+                $@"{this.path}/cover.jpg".Replace(@"\", Path.DirectorySeparatorChar.ToString()).Replace(@"/", Path.DirectorySeparatorChar.ToString()).Replace("//", Path.DirectorySeparatorChar.ToString())
+            ); 
 
         private static DateTime dataVazia = new DateTime(101, 1, 1);
 

@@ -17,5 +17,7 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         public string CalibeName { get; set; }
         public string Path { get; set; }
         public string FullPath { get; set; }
+        [Required]
+        public bool IsSelected { get; set; } = false;
     }
 }

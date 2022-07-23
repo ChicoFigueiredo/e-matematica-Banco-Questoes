@@ -5,8 +5,14 @@
     <Compile Update="Bibliotecas\BibliotecaListSelect.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Publicações\PublicationWin.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Assets\icons.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Bibliotecas\BibliotecaListSelect.xaml">
       <SubType>Designer</SubType>
     </Page>
@@ -44,6 +50,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Publicações\PublicationSelect.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\PublicationWin.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Publicações\PublicationWindow.xaml">

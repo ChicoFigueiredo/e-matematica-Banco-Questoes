@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 
 #nullable disable
 
@@ -15,10 +16,12 @@ namespace KnowChico.DB.BancoQuestoes
     {
         
         private string _AuthorTextList = null;
+        public dbBancoQuestoes dbQuestoes = null;
 
+        public Publication(dbBancoQuestoes __db) => dbQuestoes = __db;
 
         [NotMapped]
-        public ObservableCollection<Questao> Questoes_Level_0 => new ObservableCollection<Questao>(this.Questao.Where(w => w.Nivel == 0).ToList());
+        public ObservableCollection<Questao> Questoes_Level_0 => this.Questao != null ? new ObservableCollection<Questao>(this.Questao?.Where(w => w.Nivel == 0).ToList()) : null;
 
         [NotMapped]
         public string AuthorTextList 
@@ -201,7 +204,11 @@ namespace KnowChico.DB.BancoQuestoes
         public string PublicationPath { get {
                 if (dbBancoQuestoes.PathRoot == null)
                     throw new DirectoryNotFoundException("Path Root não setada");
-                string nameFolder = dbBancoQuestoes.PathRoot + '/' + this.PublicationName.ForPath(50) + '-' + this.UUID.ToString();
+                //string nameFolder = dbBancoQuestoes.PathRoot + '/' + this.PublicationName.ForPath(50) + '-' + this.UUID.ToString();
+                string nameFolder = System.IO.Path.Combine( 
+                        dbBancoQuestoes.PathRoot ,
+                        "pub"+this.idPublication.ToString("0000000000")
+                );
                 return nameFolder;
             } 
         }
@@ -210,26 +217,21 @@ namespace KnowChico.DB.BancoQuestoes
         {
             if (dbBancoQuestoes.PathRoot == null)
                 throw new DirectoryNotFoundException("Path Root não setada");
-            if (Directory.Exists(PublicationPath))
-                return true;
-            string[] pastas = Directory.GetDirectories(dbBancoQuestoes.PathRoot, "*" + UUID + "*");
-            if (pastas.Length > 0)
-            {
-                try
-                {
-                    Directory.Move(pastas[0], PublicationPath);
-                    return true;
-                }
-                catch (Exception ex)
-                {
-                    return false;
-                }
-            }
-            else
-            {
+
+            if (!Directory.Exists(PublicationPath))
                 DirectoryEx.CreateDirectoryRecursively(PublicationPath);
-                return true;
-            }
+                                
+            FileInfo fi = new(this.CoverPath);
+            string coverLink = System.IO.Path.Combine(PublicationPath, fi.Name);
+            if (!File.Exists(coverLink))
+                File.CreateSymbolicLink(coverLink,this.CoverPath );
+                
+            string detail_json = System.IO.Path.Combine(PublicationPath, $"{this.PublicationName.ForPath()}.detail.json");
+            fi = new(detail_json);
+            if (!fi.Exists)
+                File.WriteAllText(fi.FullName, "");
+
+            return true;
         }
 
         [NotMapped]

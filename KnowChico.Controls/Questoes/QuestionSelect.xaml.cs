@@ -46,7 +46,7 @@ namespace KnowChico.Controls.Questoes
             };
 
         
-        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        //public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
 
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
@@ -142,7 +142,7 @@ namespace KnowChico.Controls.Questoes
             Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
             questaoSelecionada.idPublicationNavigation.LastModified = DateTime.Now;
 
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            questaoSelecionada.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
 
             LatexJob lj = new() { Questao_a_Renderizar = questaoSelecionada };
             lj.largura = 80;
@@ -179,7 +179,7 @@ namespace KnowChico.Controls.Questoes
             Publication pub = this.DataContext as Publication;
             Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
 
-            Questao q = new Questao();
+            Questao q = new Questao(pub.dbQuestoes);
             q.idPublication = pub.idPublication;
 
             if (questaoSelecionada != null)
@@ -225,14 +225,14 @@ namespace KnowChico.Controls.Questoes
                         q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoPai.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
                         q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
                         string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
-                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : ( questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
+                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
                         apel = apel.Replace(num, "").Trim();
                         q.Apelido = $"{apel} {q.Numeracao_Original}";
                     }
                     else
                     {
                         q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
-                        q.Tipo_Numeracao = questaoPai.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal;
+                        q.Tipo_Numeracao = (questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Tipo_Numeracao : TiposNumeracao.Normal) ?? TiposNumeracao.Normal;
                         q.Numeracao_Original = questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
                         string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido;
                         string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : "";
@@ -249,12 +249,14 @@ namespace KnowChico.Controls.Questoes
 
             if (q.Nivel == 0)
             {
+                if (pub.Questao == null)
+                    pub.Questao = new HashSet<Questao>();
                 pub.Questao.Add(q);
                 pub.Questoes_Level_0.Add(q);
                 treeQuestions.ItemsSource = pub.Questoes_Level_0;
             }
 
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            pub.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
             if (questaoSelecionada != null)
                 questaoSelecionada.IsExpanded = true;
             q.IsExpanded = true;
@@ -294,6 +296,7 @@ namespace KnowChico.Controls.Questoes
                 eapASerSelecionada = treeQuestions.Items[posicao == treeQuestions.Items.Count - 1 ? treeQuestions.Items.Count - 2 : posicao + 1] as Questao;
             }
 
+            dbBancoQuestoes db = questaoSelecionada.dbQuestoes;
 
             if (removeFilhos)
                 questaoSelecionada.AllFilhos().ForEach(e => db.Questao.Remove(e));
@@ -356,6 +359,12 @@ namespace KnowChico.Controls.Questoes
             {
                 btnSalve_Click(sender, e);
             }
+        }
+
+        private void QuestionSelectControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (DataContext is Questao)
+                QuestaoSelecionada.DataContext = (Questao)DataContext;
         }
     }
 }

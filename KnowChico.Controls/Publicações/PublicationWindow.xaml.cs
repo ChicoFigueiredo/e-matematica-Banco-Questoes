@@ -40,6 +40,12 @@ namespace KnowChico.Controls.Publicações
             FormEdit.LinkedPublicationsControl= _LinkedPublicationsControl;
             FormEdit.LinkedDataGrid = _LinkedPublicationsControl.gridPublication;
             Publication pub = _LinkedPublicationsControl.gridPublication.SelectedItem as Publication;
+
+            pub = pub.dbQuestoes.Publication.Where(p => p.idPublication == pub.idPublication)
+                        .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)
+                        .Include(p => p.Questao).ThenInclude(q => q.Questao_Imagens)
+                        .FirstOrDefault();
+
             FormEdit.DataContext = pub;
             FormEdit.LinkedDataGrid.SelectionChanged += FormEdit.FormEditListenerGrid_SelectionChanged;
 

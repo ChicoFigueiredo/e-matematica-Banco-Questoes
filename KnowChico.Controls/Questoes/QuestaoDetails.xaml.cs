@@ -25,7 +25,7 @@ namespace KnowChico.Controls.Questoes
     /// </summary>
     public partial class QuestaoDetails : UserControl
     {
-        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        //public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         FileSystemWatcher watcher = new FileSystemWatcher();
 
         public QuestaoDetails()
@@ -106,6 +106,8 @@ namespace KnowChico.Controls.Questoes
                 }
                 else
                     QuestionPNGPreview.Source = null;
+
+                Loading_Selects_Options();
             }
         }
 
@@ -116,7 +118,7 @@ namespace KnowChico.Controls.Questoes
             switch (questaoSel.Tipo_Questao)
             {
                 case TiposQuestoes.Com_5_Alternativas:
-                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                    questaoSel.dbQuestoes.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
                     if (questaoSel.Questao_Itens.Count != 5)
                     {
                         if (questaoSel.Questao_Itens.Count < 5)
@@ -125,8 +127,8 @@ namespace KnowChico.Controls.Questoes
                             {
                                 Questao_Itens qi = new();
                                 qi.IdQuestao = questaoSel.IdQuestao;
-                                db.Questao_Itens.Add(qi);
-                                db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                                questaoSel.dbQuestoes.Questao_Itens.Add(qi);
+                                questaoSel.dbQuestoes.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
                             }
                             char marq = 'a';
                             short ordem = 1;
@@ -139,14 +141,14 @@ namespace KnowChico.Controls.Questoes
                             }
                         }
                     }
-                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    questaoSel.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                     ScrolData.Content = new QuestaoType5Alternativas(questaoSel);
                     ScrolData.UpdateLayout();
                     break;
 
                 case TiposQuestoes.Grupo_de_Questões:
-                    db.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
-                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    questaoSel.dbQuestoes.Entry(questaoSel).Collection(p => p.Questao_Itens).Load();
+                    questaoSel.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                     ScrolData.Content = new QuestaoTypeGrupos(questaoSel);
                     ScrolData.UpdateLayout();
                     break;
@@ -154,7 +156,7 @@ namespace KnowChico.Controls.Questoes
                 case TiposQuestoes.Discursiva:
                 case TiposQuestoes.Capitulo:
                 case TiposQuestoes.Seção:
-                    db.SaveChangesAsync().GetAwaiter().GetResult();
+                    questaoSel.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                     ScrolData.Content = new QuestaoTypeDiscursiva(questaoSel);
                     ScrolData.UpdateLayout();
                     break;
@@ -172,20 +174,30 @@ namespace KnowChico.Controls.Questoes
                 ChangeQuestionTypeContent();
         }
 
-
+        private dbBancoQuestoes __dbAnterior;
         private void Loading_Selects_Options()
         {
-            selTipoQuestao.ItemsSource = db?.Questao_Tipo.ToList<Questao_Tipo>();
-            selTipoQuestao.SelectedValuePath = "TipoQuestao";
-            selTipoQuestao.DisplayMemberPath = "Apelido_TipoQuestao";
+            if(DataContext is Questao)
+            {
+                Questao q = DataContext as Questao;
+                dbBancoQuestoes db = q.dbQuestoes;
+                if (__dbAnterior == null)
+                    __dbAnterior = db;
+                else if (__dbAnterior == db)
+                    return;
 
-            selDificuldade.ItemsSource = db?.Questao_Dificuldade.ToList<Questao_Dificuldade>();
-            selDificuldade.SelectedValuePath = "Dificuldade";
-            selDificuldade.DisplayMemberPath = "Apelido_Dificuldade";
+                selTipoQuestao.ItemsSource = db?.Questao_Tipo.ToList<Questao_Tipo>();
+                selTipoQuestao.SelectedValuePath = "TipoQuestao";
+                selTipoQuestao.DisplayMemberPath = "Apelido_TipoQuestao";
 
-            selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
-            selNumeracao.SelectedValuePath = "Numeracao";
-            selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
+                selDificuldade.ItemsSource = db?.Questao_Dificuldade.ToList<Questao_Dificuldade>();
+                selDificuldade.SelectedValuePath = "Dificuldade";
+                selDificuldade.DisplayMemberPath = "Apelido_Dificuldade";
+
+                selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
+                selNumeracao.SelectedValuePath = "Numeracao";
+                selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
+            }
         }
     }
 }

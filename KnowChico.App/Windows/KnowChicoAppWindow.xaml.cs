@@ -36,9 +36,17 @@ namespace KnowChico.App
             DataContext = dbAdminConfigs;
         }
 
+
+        private void KnowChicoAppMainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (SeletorBiblioteca.SelectedIndex < 0)
+                SeletorBiblioteca.SelectedIndex = 0;
+        }
+
         private void Copy_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
         private void Cut_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
         private void Paste_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
+        private void Quit_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
         private void CalibreImport_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
         private void BibliotecaAdd_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
@@ -48,7 +56,7 @@ namespace KnowChico.App
             BibliotecasCalibre bc = ((System.Windows.FrameworkElement)e.OriginalSource).DataContext as BibliotecasCalibre;
             if (bc != null)
             {
-                MessageBox.Show($"Calibre Import {bc.FullPath}");
+                //MessageBox.Show($"Calibre Import {bc.FullPath}");
 
                 CalibreBooksWindow cbw = new CalibreBooksWindow(bc);
                 books b = cbw.SelecionarBook();
@@ -109,5 +117,12 @@ namespace KnowChico.App
                 }
             }
         }
+
+        private void Quit_Run(object sender, ExecutedRoutedEventArgs e)
+        {
+            this.Close();
+            Application.Current.Shutdown();
+        }
+
     }
 }

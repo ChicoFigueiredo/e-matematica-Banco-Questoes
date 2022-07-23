@@ -37,6 +37,9 @@ namespace KnowChico.DB.BancoQuestoes
     public partial class Questao
     {
         private List<Questao_Itens> _Questao_Itens_Trash = new();
+        public dbBancoQuestoes dbQuestoes = null;
+
+        public Questao(dbBancoQuestoes __db):this() => dbQuestoes = __db;
 
         [NotMapped]
         public virtual ICollection<Questao> Filhos { get => InverseIdQuestao_PaiNavigation; }

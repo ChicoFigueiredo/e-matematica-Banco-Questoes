@@ -18,6 +18,8 @@
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance Type=Data:Publication, IsDesignTimeCreatable=True}" 
     d:DesignHeight="450" d:DesignWidth="800" Background="White" Initialized="_this_Initialized" FontFamily="Tw Cen MT" FontSize="14"
+    Loaded="_this_Loaded"
+    DataContextChanged="_this_DataContextChanged"
     >
     <UserControl.Resources>
         <ResourceDictionary
@@ -320,7 +322,8 @@
                 </Grid>
             </TabItem>
             <TabItem Header="Questões">
-                <que:QuestionSelect  x:Name="ListaQuestoes"
+                <que:QuestionSelect  
+                    x:Name="ListaQuestoes"
                     />
             </TabItem>
             <TabItem >

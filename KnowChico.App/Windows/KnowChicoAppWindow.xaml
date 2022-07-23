@@ -1,4 +1,5 @@
 ﻿<Fluent:RibbonWindow 
+    x:Name="KnowChicoAppMainWindow"
     x:Class="KnowChico.App.KnowChicoAppWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -16,23 +17,34 @@
     mc:Ignorable="d"
     d:DataContext="{x:Type data:dbAppConfigs}"
 
-    >
+    Loaded="KnowChicoAppMainWindow_Loaded"
+>
+
+    <Fluent:RibbonWindow.Resources>
+        <ResourceDictionary
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters">
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/KnowChico.Controls;component/assets/icons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="CalibreMenuItemTemplate" DataType="{x:Type data:BibliotecasCalibre}">
+                <Fluent:MenuItem 
+                    Icon="assets/images/publicações.png" 
+                    Header="{Binding CalibeName}"
+                    Command="cmds:KnowChicoCommands.ImportCalibrePublication"
+                    />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Fluent:RibbonWindow.Resources>
     <Fluent:RibbonWindow.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Copy" CanExecute="Copy_CanExecute" Executed="Copy_Run"/>
         <CommandBinding Command="ApplicationCommands.Cut" CanExecute="Cut_CanExecute" Executed="Cut_Run"/>
         <CommandBinding Command="ApplicationCommands.Paste" CanExecute="Paste_CanExecute" Executed="Paste_Run"/>
-        <CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
-        <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />
+        <CommandBinding Command="ApplicationCommands.Close" CanExecute="Quit_CanExecute" Executed="Quit_Run"/>
+        <!--<CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
+        <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />-->
     </Fluent:RibbonWindow.CommandBindings>
-    <Fluent:RibbonWindow.Resources>
-        <DataTemplate x:Key="CalibreMenuItemTemplate" DataType="{x:Type data:BibliotecasCalibre}">
-            <Fluent:MenuItem 
-                Icon="assets/images/publicações.png" 
-                Header="{Binding CalibeName}"
-                Command="cmds:KnowChicoCommands.ImportCalibrePublication"
-                />
-        </DataTemplate>
-    </Fluent:RibbonWindow.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -45,9 +57,13 @@
             <Fluent:Ribbon.Menu>
                 <Fluent:Backstage>
                     <Fluent:BackstageTabControl>
-                        <Fluent:BackstageTabItem Header="New" />
+                        <Fluent:BackstageTabItem Header="New">
+                            <Grid>
+                                <TextBlock Text="Teste"></TextBlock>
+                            </Grid>
+                        </Fluent:BackstageTabItem>
                         <Fluent:BackstageTabItem Header="Print" />
-                        <Fluent:Button Header="Blue" />
+                        <Fluent:Button Header="Sair" Icon="{StaticResource _icon_quit}" Command="ApplicationCommands.Close" Cursor="Hand" />
                     </Fluent:BackstageTabControl>
                 </Fluent:Backstage>
             </Fluent:Ribbon.Menu>

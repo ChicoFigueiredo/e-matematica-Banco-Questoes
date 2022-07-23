@@ -28,4 +28,41 @@
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
 
+    <Style x:Key="_ListBoxItemStyle" TargetType="ListBoxItem">
+    <!--<Style TargetType="ListBoxItem">-->
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility"   Value="Disabled"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border 
+                            x:Name="DetailsOfItem"
+                            Grid.Row="0" Grid.Column="0"
+                            BorderBrush="Gray"
+                            BorderThickness="1" 
+                            Padding="3" 
+                            SnapsToDevicePixels="True"
+                            CornerRadius="8"
+                            Margin="6 3 6 3"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                        >
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="true">
+                            <Setter TargetName="DetailsOfItem" Property="Background" Value="#33FFFF00"/>
+                            <Setter Property="Foreground" Value="Purple"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="DetailsOfItem" Property="Background" Value="Yellow"/>
+                            <Setter Property="Foreground" Value="Purple"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

@@ -1,0 +1,12 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="_icon_quit">
+        <DrawingImage.Drawing>
+            <DrawingGroup ClipGeometry="M0,0 V1000 H1000 V0 H0 Z">
+                <DrawingGroup Opacity="1">
+                    <GeometryDrawing Brush="White" Geometry="F1 M1000,1000z M0,0z M672.9,101.2C841.9,169.6 961.1,335.3 961.1,528.9 961.2,783.5 754.7,990 500,990 245.3,990 38.8,783.5 38.8,528.8 38.8,335.3 158,169.6 327,101.1L327,229.1C223.7,289 154.1,400.8 154.1,528.8 154.1,719.8 309,874.7 500,874.7 691,874.7 845.9,719.8 845.9,528.8 845.9,400.8 776.3,289 673,229.2L673,101.2z M442.4,10L442.4,471.2 557.7,471.2 557.7,10 442.4,10z" />
+                </DrawingGroup>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

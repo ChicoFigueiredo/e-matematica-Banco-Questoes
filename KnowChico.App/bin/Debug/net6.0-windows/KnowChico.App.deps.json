@@ -1762,6 +1762,7 @@
       "KnowChico.Controls/1.0.0": {
         "dependencies": {
           "AvalonEdit": "6.1.3.50",
+          "Fluent.Ribbon": "9.0.4",
           "KnowChico.DB": "1.0.0",
           "KnowChico.OCR": "1.0.0",
           "LatexRender5": "1.0.0",

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -19,6 +20,10 @@ namespace KnowChico.Controls.Bibliotecas
     public partial class BibliotecaListSelect : UserControl
     {
         public event SelectionChangedEventHandler SelectionChanged;
+
+        public object SelectedItem { get => ListarBibliotecasKnowChico.SelectedItem; set => ListarBibliotecasKnowChico.SelectedItem = value; }
+        public IList SelectedItems { get => ListarBibliotecasKnowChico.SelectedItems;}
+        public int SelectedIndex { get => ListarBibliotecasKnowChico.SelectedIndex; set => ListarBibliotecasKnowChico.SelectedIndex = value; }
 
         public BibliotecaListSelect()
         {

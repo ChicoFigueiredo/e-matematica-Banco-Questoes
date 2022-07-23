@@ -23,6 +23,9 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         [Required]
         public string MetadataFile { get; set; }
 
+        [Required]
+        public bool IsSelected { get; set; } = false;
+
 
     }
 }

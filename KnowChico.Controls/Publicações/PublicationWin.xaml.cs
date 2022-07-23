@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using Fluent;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using KnowChico.DB.BancoQuestoes;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
+
+namespace KnowChico.Controls.Publicações
+{
+    /// <summary>
+    /// Lógica interna para PublicationWin.xaml
+    /// </summary>
+    public partial class PublicationWin : RibbonWindow
+    {
+        public Publication Publicacao { get; set; }
+        private PublicationSelect LinkedPublicationsControl { get; set; }
+
+        public PublicationWin() => InitializeComponent();
+        public PublicationWin(Publication Pub, PublicationSelect _LinkedPublicationsControl = null) : this()
+        {
+            Publicacao = Pub;
+            LinkedPublicationsControl = _LinkedPublicationsControl;
+        }
+     
+        private void PublicationWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+
+            //this.db = dbBancoQuestoesConn;
+            DetalhesPublicacao.DataContext = Publicacao;
+            DetalhesPublicacao.LinkedPublicationsControl = LinkedPublicationsControl;
+            DetalhesPublicacao.LinkedDataGrid = LinkedPublicationsControl.gridPublication;
+
+            Publicacao = Publicacao.dbQuestoes
+                                   .Publication
+                                   .Where(p => p.idPublication == Publicacao.idPublication)
+                                   .Include(p => p.Questao).ThenInclude(q => q.Questao_Itens)
+                                   .Include(p => p.Questao).ThenInclude(q => q.Questao_Imagens)
+                                   .FirstOrDefault();
+
+            DetalhesPublicacao.LinkedDataGrid.SelectionChanged += DetalhesPublicacao.FormEditListenerGrid_SelectionChanged;
+
+            /*dbConf
+                 .Questao
+                 .Where(w => w.idPublication == pub.idPublication)
+                 .ToList();      */
+            Update_Title(null, null);
+        }
+
+        private void Update_Title(object sender, EventArgs e)
+        {
+            this.Title = "Publicação " + ((DetalhesPublicacao.DataContext as Publication)?.PublicationName ?? "");
+        }
+
+        private void FormEdit_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
+    }
+
+
+}
