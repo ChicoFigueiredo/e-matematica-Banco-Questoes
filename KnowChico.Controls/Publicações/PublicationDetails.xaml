@@ -76,6 +76,7 @@
             </Style>
             <Style TargetType="{x:Type text:TextBoxTimered}" BasedOn="{StaticResource MaterialDesignTextBox}" />
             <Style TargetType="tags:TokenizingControlEx" BasedOn="{StaticResource MaterialDesignRichTextBox}" />
+
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
@@ -210,7 +211,7 @@
                         </Grid.ColumnDefinitions>
                         <TabControl 
                             Grid.Row="0" Grid.Column="0" 
-                            x:Name="TabDocument" Margin="0,0,0,0" FontSize="10" 
+                            x:Name="TabDocument" 
                             SelectionChanged="TabDocument_SelectionChanged"
                             HorizontalAlignment="Stretch"
                             >
