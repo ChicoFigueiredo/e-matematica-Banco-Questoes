@@ -1,5 +1,7 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
     <Style x:Key="KnowChico.ComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource MaterialDesignComboBox}">
         <Setter Property="ItemContainerStyle" >
             <Setter.Value>
@@ -88,7 +90,7 @@
                         <Trigger Property="IsSelected" Value="True">
                             <!--<Setter TargetName="Border" Property="Background" Value="LightSkyBlue" />-->
                             <!--<Setter TargetName="Border" Property="Background" Value="GhostWhite" />-->
-                            <Setter TargetName="Border" Property="Background" Value="GhostWhite" />
+                            <Setter TargetName="Border" Property="Background" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Path=Background}" />
                             <Setter TargetName="Border" Property="Margin" Value="-2,0,4,-1" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="False">
