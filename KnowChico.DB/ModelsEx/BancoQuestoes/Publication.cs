@@ -1,12 +1,16 @@
-﻿using KnowChico.ToolKit.Helpers;
+﻿using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Xobject;
+using KnowChico.ToolKit.Helpers;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using GhostscriptSharp;
 
 #nullable disable
 
@@ -28,7 +32,7 @@ namespace KnowChico.DB.BancoQuestoes
         {  
             get
             {
-                if(_AuthorTextList == null)
+                if(_AuthorTextList == null && this.PublicationAuthor?.Count > 0)
                 {
                     List<string> taglist = this.PublicationAuthor.Select(pa => pa.idAuthorNavigation.AuthorName).OrderBy(o => o).ToList<string>();
                     _AuthorTextList = taglist.Count > 0 ? taglist.Aggregate<string>((acc, next) => acc + ", " + next) : "";
@@ -38,7 +42,7 @@ namespace KnowChico.DB.BancoQuestoes
 
             set
             {
-                if (value != AuthorTextList && dbBancoQuestoes.dbQuestionShared != null)
+                if (value != AuthorTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringAuthor = value.Split(", ").ToList<string>();
                     List<PublicationAuthor> ListOfDBAuthor = this.PublicationAuthor.ToList();
@@ -47,8 +51,8 @@ namespace KnowChico.DB.BancoQuestoes
                         if (!ListOfStringAuthor.Contains(e.idAuthorNavigation.AuthorName))
                         {
                             this.PublicationAuthor.Remove(e);
-                            dbBancoQuestoes.dbQuestionShared.Entry(e).State = EntityState.Deleted;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(e).State = EntityState.Deleted;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     ListOfStringAuthor.ForEach(aut =>
@@ -56,20 +60,20 @@ namespace KnowChico.DB.BancoQuestoes
                         PublicationAuthor pa = this.PublicationAuthor.Where(w => w.idAuthorNavigation.AuthorName == aut).FirstOrDefault();
                         if(pa == null)
                         {
-                            Author a = dbBancoQuestoes.dbQuestionShared.Author.Where(w => w.AuthorName == aut).FirstOrDefault();
+                            Author a = dbQuestoes.Author.Where(w => w.AuthorName == aut).FirstOrDefault();
                             if (a == null)
                             {
                                 a = new Author();
                                 a.AuthorName = aut;
-                                dbBancoQuestoes.dbQuestionShared.Entry(a).State = EntityState.Added;
-                                dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                                dbQuestoes.Entry(a).State = EntityState.Added;
+                                dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                             }
 
                             pa = new PublicationAuthor();
                             pa.idAuthor = a.idAuthor;
                             pa.idPublication = this.idPublication;
-                            dbBancoQuestoes.dbQuestionShared.Entry(pa).State = EntityState.Added;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(pa).State = EntityState.Added;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     _AuthorTextList = value;
@@ -87,7 +91,7 @@ namespace KnowChico.DB.BancoQuestoes
         {
             get
             {
-                if (_TagsTextList == null)
+                if (_TagsTextList == null && this.PublicationTag?.Count > 0)
                 {
                     List<string> taglist = this.PublicationTag.Select(pa => pa.idTagNavigation.TagName).ToList<string>();
                     _TagsTextList = taglist.Count > 0 ? taglist.Aggregate<string>((acc, next) => acc + ", " + next) : "";
@@ -97,7 +101,7 @@ namespace KnowChico.DB.BancoQuestoes
 
             set
             {
-                if (value != TagsTextList && dbBancoQuestoes.dbQuestionShared != null)
+                if (value != TagsTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringTag = value.Split(", ").ToList<string>();
                     List<PublicationTag> ListOfDBTag = this.PublicationTag.ToList();
@@ -106,8 +110,8 @@ namespace KnowChico.DB.BancoQuestoes
                         if (!ListOfStringTag.Contains(e.idTagNavigation.TagName))
                         {
                             this.PublicationTag.Remove(e);
-                            dbBancoQuestoes.dbQuestionShared.Entry(e).State = EntityState.Deleted;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(e).State = EntityState.Deleted;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     ListOfStringTag.ForEach(tag =>
@@ -115,20 +119,20 @@ namespace KnowChico.DB.BancoQuestoes
                         PublicationTag pa = this.PublicationTag.Where(w => w.idTagNavigation.TagName == tag).FirstOrDefault();
                         if (pa == null)
                         {
-                            Tag t = dbBancoQuestoes.dbQuestionShared.Tag.Where(w => w.TagName == tag).FirstOrDefault();
+                            Tag t = dbQuestoes.Tag.Where(w => w.TagName == tag).FirstOrDefault();
                             if (t == null)
                             {
                                 t = new Tag();
                                 t.TagName = tag;
-                                dbBancoQuestoes.dbQuestionShared.Entry(t).State = EntityState.Added;
-                                dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                                dbQuestoes.Entry(t).State = EntityState.Added;
+                                dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                             }
 
                             pa = new PublicationTag();
                             pa.idTag = t.idTag;
                             pa.idPublication = this.idPublication;
-                            dbBancoQuestoes.dbQuestionShared.Entry(pa).State = EntityState.Added;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(pa).State = EntityState.Added;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     _TagsTextList = value;
@@ -147,7 +151,7 @@ namespace KnowChico.DB.BancoQuestoes
         {
             get
             {
-                if (_PublisherTextList == null)
+                if (_PublisherTextList == null && this.PublicationPublisher?.Count > 0)
                 {
                     List<string> taglist = this.PublicationPublisher.Select(pa => pa.idPublisherNavigation.PublisherName).ToList<string>();
                     _PublisherTextList = taglist.Count > 0 ? taglist.Aggregate<string>((acc, next) => acc + ", " + next) : "";
@@ -157,7 +161,7 @@ namespace KnowChico.DB.BancoQuestoes
 
             set
             {
-                if (value != PublisherTextList && dbBancoQuestoes.dbQuestionShared != null)
+                if (value != PublisherTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringPublisher = value.Split(", ").ToList<string>();
                     List<PublicationPublisher> ListOfDBPublisher = this.PublicationPublisher.ToList();
@@ -166,8 +170,8 @@ namespace KnowChico.DB.BancoQuestoes
                         if (!ListOfStringPublisher.Contains(e.idPublisherNavigation.PublisherName))
                         {
                             this.PublicationPublisher.Remove(e);
-                            dbBancoQuestoes.dbQuestionShared.Entry(e).State = EntityState.Deleted;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(e).State = EntityState.Deleted;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     ListOfStringPublisher.ForEach(publ =>
@@ -175,20 +179,20 @@ namespace KnowChico.DB.BancoQuestoes
                         PublicationPublisher pp = this.PublicationPublisher.Where(w => w.idPublisherNavigation.PublisherName == publ).FirstOrDefault();
                         if (pp == null)
                         {
-                            Publisher p = dbBancoQuestoes.dbQuestionShared.Publisher.Where(w => w.PublisherName == publ).FirstOrDefault();
+                            Publisher p = dbQuestoes.Publisher.Where(w => w.PublisherName == publ).FirstOrDefault();
                             if (p == null)
                             {
                                 p = new Publisher();
                                 p.PublisherName = publ;
-                                dbBancoQuestoes.dbQuestionShared.Entry(p).State = EntityState.Added;
-                                dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                                dbQuestoes.Entry(p).State = EntityState.Added;
+                                dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                             }
 
                             pp = new PublicationPublisher();
                             pp.idPublisher = p.idPublisher;
                             pp.idPublication = this.idPublication;
-                            dbBancoQuestoes.dbQuestionShared.Entry(pp).State = EntityState.Added;
-                            dbBancoQuestoes.dbQuestionShared.SaveChangesAsync().GetAwaiter().GetResult();
+                            dbQuestoes.Entry(pp).State = EntityState.Added;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
                     _PublisherTextList = value;
@@ -275,6 +279,61 @@ namespace KnowChico.DB.BancoQuestoes
                 }
                 return null;
             }
+        }
+
+        public static Publication CreateFromPDF(string filename, dbBancoQuestoes db = null)
+        {
+            Publication np = new(db);
+            FileInfo fi = new FileInfo(filename);
+            using (PdfReader pdfR = new PdfReader(filename))
+            {
+                using (PdfDocument doc = new PdfDocument(pdfR))
+                {
+                    string nome = doc.GetDocumentInfo().GetTitle();
+                    if ((nome ?? "") != "")
+                        np.PublicationName = nome;
+                    else
+                        np.PublicationName = fi.Name.Replace($".{fi.Extension}", "");
+
+                    string authors = doc.GetDocumentInfo().GetAuthor();
+                    if ((authors ?? "") != "")
+                        np.AuthorTextList = authors;
+                    else
+                        np.AuthorTextList = "";
+
+                    db.Publication.Add(np);
+                    db.SaveChanges();
+                    DirectoryEx.CreateDirectoryRecursively(np.PublicationPath);
+                    np.Path = np.PublicationPath;
+                    np.CoverPath = System.IO.Path.Combine(np.Path, "cover.png");
+                    db.SaveChanges();
+
+                    if (np.NomalizeFolderPath())
+                    {
+                        string filePub = System.IO.Path.Combine(np.Path, $"pub{np.idPublication.ToString("0000000000")}-{np.PublicationName}.pdf");
+                        File.Copy(filename, filePub, true);
+                        PublicationFormats pf = new() { idPublication = np.idPublication, Format = "pdf", FullPathDocument = filePub, SizeInBytes = (new FileInfo(filePub)).Length };
+                        db.PublicationFormats.Add(pf);
+                        np.PublicationFormats = new List<PublicationFormats>();
+                        np.PublicationFormats.Add(pf);
+                        db.SaveChanges();
+
+                        float w = doc.GetFirstPage().GetPageSizeWithRotation().GetWidth();
+                        float h = doc.GetFirstPage().GetPageSizeWithRotation().GetHeight();
+                        if (File.Exists(np.CoverPath))
+                            File.Delete(np.CoverPath);
+                        
+                        GhostscriptWrapper.GeneratePageThumb(filePub, np.CoverPath, 1, 600, 600, (int) w , (int)h);
+                        np.NomalizeFolderPath();
+                    }
+
+                }
+            }
+
+
+
+
+            return np;
         }
 
     }

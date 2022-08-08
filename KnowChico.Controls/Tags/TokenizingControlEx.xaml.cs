@@ -529,7 +529,7 @@ namespace KnowChico.Controls.Tags
             get => string.Join(", ", Tokens.ToArray<string>());
             set
             {
-                List<string> listaTokens = new List<string>(value.Split(SplintTokens));
+                List<string> listaTokens = new List<string>((value??"").Split(SplintTokens));
                 Tokens = listaTokens;
             }
         }

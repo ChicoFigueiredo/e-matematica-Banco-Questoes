@@ -11,6 +11,8 @@ using KnowChico.DB.Calibre;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using KnowChico.Controls;
+using Microsoft.Win32;
+using System.IO;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -185,6 +187,23 @@ namespace KnowChico.Controls.Publicações
 
         private void PublicationForm_CallAddNew(object sender, EventArgs e)
         {
+
+            OpenFileDialog fd = new()
+            {
+                Filter = "PDF|*.pdf|ePUB|*.epub",
+                InitialDirectory = Properties.Settings.Default.LastOpenFolder,
+            };
+            if ((bool)fd.ShowDialog())
+            {
+                //MessageBox.Show(fd.FileName);
+                Publication pub = Publication.CreateFromPDF(fd.FileName, dbQuestoes);
+                Properties.Settings.Default.LastOpenFolder = Path.GetDirectoryName(fd.FileName);
+                Properties.Settings.Default.Save();
+
+                PublicationWin ed = new(pub, this);
+                ed.Show();
+            }
+
             /*Publication newLAC = new Publication()
             {
             };
@@ -203,8 +222,16 @@ namespace KnowChico.Controls.Publicações
         {
             if (MessageBox.Show("Deseja realmente deletar esse registro? Essa ação é irreversível!", "Atenção para deleção de registro", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes)
             {
-                Publication deleteRow = (Publication)DataContext;
-                DataChildren.PublicationList.Remove(deleteRow);
+                if (DataContext is Publication)
+                {
+                    Publication deleteRow = (Publication)DataContext;
+                    DataChildren.PublicationList.Remove(deleteRow);
+
+                }
+                else
+                {
+                    MessageBox.Show("Nenhuma publicação selecionada", "Atenção para deleção de registro", MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+                }
                 /*
                 try
                 {

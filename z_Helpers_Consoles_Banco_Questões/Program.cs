@@ -16,6 +16,8 @@ using System.Drawing.Imaging;
 using System.Windows.Media.Imaging;
 using System.Drawing;
 using KnowChico.ToolKit.Helpers;
+using iText.Kernel.Pdf;
+using iText.Signatures;
 
 namespace z_Helpers_Consoles_Banco_Questões
 {
@@ -24,8 +26,18 @@ namespace z_Helpers_Consoles_Banco_Questões
         private static string tempFolder   = @"T:\temp\latex"; 
         private static string folder       = @"T:\Dev\_scrap\texstudio\symbols-ng";
         private static string databaseName = $@"{tempFolder}\LatexMetadata-{DateTime.Now:yyyy-MM-dd.HH-mm-ss.ffff}.db";
-        
+
         static void Main(string[] args)
+        {
+            PdfReader pdfR = new PdfReader(@"T:\Livros\Gelson Iezzi\Fundamentos de Matematica Elementar (18)\Fundamentos de Matematica Eleme - Gelson Iezzi.pdf");
+            PdfDocument doc = new PdfDocument(pdfR);
+            Console.WriteLine($@"Titulo = {doc.GetDocumentInfo().GetTitle()}");
+            Console.WriteLine($@"Autor = {doc.GetDocumentInfo().GetAuthor()}");
+            Console.WriteLine($@"Tags = {doc.GetDocumentInfo().GetKeywords()}");
+            
+        }
+
+        static void Main3(string[] args)
         {
             int CountSymbolGroupName = 0;
 

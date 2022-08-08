@@ -13,6 +13,7 @@ using System.Windows.Shapes;
 using KnowChico.DB.BancoQuestoes;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Win32;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -63,6 +64,19 @@ namespace KnowChico.Controls.Publicações
         private void FormEdit_Loaded(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void DetalhesPublicacao_CallAddNew(object sender, EventArgs e)
+        {
+            OpenFileDialog fd = new() {
+                Filter = "*.pdf|PDF|*.epub|*.ePUB",
+                InitialDirectory = Properties.Settings.Default.LastOpenFolder,
+            };
+            if ((bool)fd.ShowDialog())
+            {
+                MessageBox.Show(fd.FileName);
+            }
+            
         }
     }
 

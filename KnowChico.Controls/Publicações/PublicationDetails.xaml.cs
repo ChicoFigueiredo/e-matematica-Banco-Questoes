@@ -218,6 +218,7 @@ namespace KnowChico.Controls.Publicações
         private void AutoSaveDatabaseData(object sender, EventArgs e)
         {
             Publication p = (Publication)DataContext;
+
             p.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
             if (((LinkedDataGrid.SelectedItem as Publication).FolderPath ?? "") == "")
                 MessageBox.Show("Pasta da publicação com erro");

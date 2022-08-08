@@ -166,7 +166,10 @@
                 <local:PublicationDetails
                     x:Name="DetalhesPublicacao"
                     Grid.ColumnSpan="2"
-                    CallNext="Update_Title" CallPrevious="Update_Title" Loaded="FormEdit_Loaded"
+                    CallAddNew="DetalhesPublicacao_CallAddNew"
+                    CallNext="Update_Title" 
+                    CallPrevious="Update_Title" 
+                    Loaded="FormEdit_Loaded"
                     />
 
             </Grid>

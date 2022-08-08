@@ -128,6 +128,21 @@
         }
       }
     },
+    "T:\\e-matematica\\banco-questoes.windows\\GhostScriptSharp\\GhostscriptSharp.csproj": {
+      "restore": {
+        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\GhostScriptSharp\\GhostscriptSharp.csproj",
+        "projectName": "GhostscriptSharp",
+        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\GhostScriptSharp\\GhostscriptSharp.csproj",
+        "frameworks": {
+          "net35": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net35": {}
+      }
+    },
     "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -215,6 +230,10 @@
             "Microsoft.Web.WebView2": {
               "target": "Package",
               "version": "[1.0.1264.42, )"
+            },
+            "itext7": {
+              "target": "Package",
+              "version": "[7.2.3, )"
             }
           },
           "imports": [
@@ -269,6 +288,9 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
+              "T:\\e-matematica\\banco-questoes.windows\\GhostScriptSharp\\GhostscriptSharp.csproj": {
+                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\GhostScriptSharp\\GhostscriptSharp.csproj"
+              },
               "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
                 "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
               }
@@ -312,6 +334,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[6.0.7, )"
+            },
+            "itext7": {
+              "target": "Package",
+              "version": "[7.2.3, )"
             }
           },
           "imports": [

@@ -96,3 +96,16 @@ T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\De
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.pdb
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\ref\z_Helpers_Consoles_Banco_Questões.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.barcodes.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.forms.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.io.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.kernel.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.layout.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.pdfa.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.sign.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.styledxmlparser.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.svg.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\itext.commons.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\Microsoft.DotNet.PlatformAbstractions.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\Newtonsoft.Json.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\BouncyCastle.Crypto.dll
