@@ -153,7 +153,7 @@ namespace KnowChico.DB.BancoQuestoes
             {
                 if (_PublisherTextList == null && this.PublicationPublisher?.Count > 0)
                 {
-                    List<string> taglist = this.PublicationPublisher.Select(pa => pa.idPublisherNavigation.PublisherName).ToList<string>();
+                    List<string> taglist = this.PublicationPublisher?.Select(pa => pa.idPublisherNavigation.PublisherName).ToList<string>();
                     _PublisherTextList = taglist.Count > 0 ? taglist.Aggregate<string>((acc, next) => acc + ", " + next) : "";
                 }
                 return _PublisherTextList;
