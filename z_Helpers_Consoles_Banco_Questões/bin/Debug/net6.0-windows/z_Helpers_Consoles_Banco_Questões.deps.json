@@ -1664,13 +1664,20 @@
           "System.Xml.ReaderWriter": "4.3.0"
         }
       },
+      "GhostscriptSharp/1.0.0": {
+        "runtime": {
+          "GhostscriptSharp.dll": {}
+        }
+      },
       "KnowChico.DB/1.0.0": {
         "dependencies": {
+          "GhostscriptSharp": "1.0.0",
           "KnowChico.ToolKit": "1.0.0",
           "Microsoft.EntityFrameworkCore": "6.0.7",
           "Microsoft.EntityFrameworkCore.Proxies": "6.0.7",
           "Microsoft.EntityFrameworkCore.SqlServer": "6.0.7",
-          "Microsoft.EntityFrameworkCore.Sqlite": "6.0.7"
+          "Microsoft.EntityFrameworkCore.Sqlite": "6.0.7",
+          "itext7": "7.2.3"
         },
         "runtime": {
           "KnowChico.DB.dll": {}
@@ -2771,6 +2778,11 @@
       "sha512": "sha512-lJ8AxvkX7GQxpC6GFCeBj8ThYVyQczx2+f/cWHJU8tjS7YfI6Cv6bon70jVEgs2CiFbmmM8b9j1oZVx0dSI2Ww==",
       "path": "system.xml.xmldocument/4.3.0",
       "hashPath": "system.xml.xmldocument.4.3.0.nupkg.sha512"
+    },
+    "GhostscriptSharp/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     },
     "KnowChico.DB/1.0.0": {
       "type": "project",

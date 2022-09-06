@@ -3,9 +3,11 @@ T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\Lat
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\LatexRender5.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\LatexRender5.dll
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\LatexRender5.pdb
+T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\KnowChico.DB.dll
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\KnowChico.ToolKit.dll
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\KnowChico.DB.pdb
+T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\GhostscriptSharp.pdb
 T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.GeneratedMSBuildEditorConfig.editorconfig
@@ -18,5 +20,3 @@ T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\ref
 T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.pdb
 T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\ref\LatexRender5.dll
-T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\GhostscriptSharp.dll
-T:\e-matematica\banco-questoes.windows\LatexRender5\bin\Debug\net6.0-windows\GhostscriptSharp.pdb
