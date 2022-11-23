@@ -1707,14 +1707,9 @@
           }
         }
       },
-      "GhostscriptSharp/1.0.0": {
-        "runtime": {
-          "GhostscriptSharp.dll": {}
-        }
-      },
       "KnowChico.DB/1.0.0": {
         "dependencies": {
-          "GhostscriptSharp": "1.0.0",
+          "KnowChico.GhostscriptSharp": "1.0.0",
           "KnowChico.ToolKit": "1.0.0",
           "Microsoft.EntityFrameworkCore": "6.0.7",
           "Microsoft.EntityFrameworkCore.Proxies": "6.0.7",
@@ -1724,6 +1719,11 @@
         },
         "runtime": {
           "KnowChico.DB.dll": {}
+        }
+      },
+      "KnowChico.GhostscriptSharp/1.0.0": {
+        "runtime": {
+          "KnowChico.GhostscriptSharp.dll": {}
         }
       },
       "KnowChico.OCR/1.0.0": {
@@ -2915,12 +2915,12 @@
       "path": "tesseract/4.1.1",
       "hashPath": "tesseract.4.1.1.nupkg.sha512"
     },
-    "GhostscriptSharp/1.0.0": {
+    "KnowChico.DB/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "KnowChico.DB/1.0.0": {
+    "KnowChico.GhostscriptSharp/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

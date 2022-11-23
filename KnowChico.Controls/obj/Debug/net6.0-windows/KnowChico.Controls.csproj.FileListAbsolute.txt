@@ -17,12 +17,13 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.txt
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexMetadata.db
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\Assets\Latex\LatexMetadata.dbAdminConfigs
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.dll.config
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.deps.json
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.runtimeconfig.json
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.Controls.pdb
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.DB.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.OCR.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.ScreenShot.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.ToolKit.dll
@@ -30,7 +31,7 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.DB.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.OCR.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\LatexRender5.pdb
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\GhostscriptSharp.pdb
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.GhostscriptSharp.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.csproj.AssemblyReference.cache

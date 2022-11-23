@@ -27,7 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GhostScriptSharp\GhostscriptSharp.csproj" />
+    <ProjectReference Include="..\KnowChico.GhostscriptSharp\KnowChico.GhostscriptSharp.csproj" />
     <ProjectReference Include="..\KnowChico.ToolKit\KnowChico.ToolKit.csproj" />
   </ItemGroup>
 

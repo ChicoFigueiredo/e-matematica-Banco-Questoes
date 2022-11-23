@@ -94,12 +94,12 @@ T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\De
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\runtimes\win\lib\netstandard2.0\System.Runtime.Caching.dll
-T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.DB.dll
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.ToolKit.dll
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.DB.pdb
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
-T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\GhostscriptSharp.pdb
+T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\bin\Debug\net6.0-windows\KnowChico.GhostscriptSharp.pdb
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.GeneratedMSBuildEditorConfig.editorconfig
 T:\e-matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.AssemblyInfoInputs.cache

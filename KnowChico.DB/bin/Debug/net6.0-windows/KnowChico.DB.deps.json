@@ -8,7 +8,7 @@
     ".NETCoreApp,Version=v6.0": {
       "KnowChico.DB/1.0.0": {
         "dependencies": {
-          "GhostscriptSharp": "1.0.0",
+          "KnowChico.GhostscriptSharp": "1.0.0",
           "KnowChico.ToolKit": "1.0.0",
           "Microsoft.EntityFrameworkCore": "6.0.7",
           "Microsoft.EntityFrameworkCore.Design": "6.0.7",
@@ -1586,9 +1586,9 @@
           "System.Xml.ReaderWriter": "4.3.0"
         }
       },
-      "GhostscriptSharp/1.0.0": {
+      "KnowChico.GhostscriptSharp/1.0.0": {
         "runtime": {
-          "GhostscriptSharp.dll": {}
+          "KnowChico.GhostscriptSharp.dll": {}
         }
       },
       "KnowChico.ToolKit/1.0.0": {
@@ -2680,7 +2680,7 @@
       "path": "system.xml.xmldocument/4.3.0",
       "hashPath": "system.xml.xmldocument.4.3.0.nupkg.sha512"
     },
-    "GhostscriptSharp/1.0.0": {
+    "KnowChico.GhostscriptSharp/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

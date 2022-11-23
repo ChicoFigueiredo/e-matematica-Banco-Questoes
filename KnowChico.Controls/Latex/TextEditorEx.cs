@@ -48,9 +48,9 @@ namespace KnowChico.Controls.Latex
         static TextEditorEx()
         {
             AvalonEditCommands.IndentSelection.InputGestures.Clear();
-            if (File.Exists("./assets/latex/latex.xshd"))
+            if (File.Exists(Properties.Settings.Default.LatexHighlightingFile))
             {
-                using (XmlTextReader reader = new XmlTextReader("./assets/latex/latex.xshd"))
+                using (XmlTextReader reader = new XmlTextReader(Properties.Settings.Default.LatexHighlightingFile))
                 {
                     HighlightingManager.Instance.RegisterHighlighting(
                         "LaTeX", 
@@ -79,9 +79,9 @@ namespace KnowChico.Controls.Latex
             }
             catch (Exception ex)
             {
-                if (File.Exists("./assets/latex/LatexAutoComplete.JSON"))
+                if (File.Exists(Properties.Settings.Default.LatexAutoCompleteFile))
                 {
-                    string jsonString = File.ReadAllText("./assets/latex/LatexAutoComplete.JSON");
+                    string jsonString = File.ReadAllText(Properties.Settings.Default.LatexAutoCompleteFile);
                     parametersAutocomplete = JsonSerializer.Deserialize<List<LatexAutoCompletionData>>(jsonString);
                 }
             }
