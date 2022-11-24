@@ -9,6 +9,7 @@ namespace KnowChico.DB.BancoQuestoes
     {
         public long IdQuestao_Imagem { get; set; }
         public long IdQuestao { get; set; }
+        public DateTime? QuestionImageDate { get; set; }
         public string HashTagLabel { get; set; }
         public string Path { get; set; }
         public byte[] ImageContent { get; set; }

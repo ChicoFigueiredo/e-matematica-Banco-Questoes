@@ -14,7 +14,12 @@ namespace KnowChico.DB.BancoQuestoes
 
         public dbBancoQuestoes(string fileName) : base((new DbContextOptionsBuilder<dbBancoQuestoes>()).UseSqlite(@$"Data Source={fileName};").Options)
         {
-            //this.Database.EnsureCreated(); 
+            if (!File.Exists(fileName))
+            {
+                string diretorio = Path.GetDirectoryName(fileName);
+                Directory.CreateDirectory(diretorio);
+                //this.Database.EnsureCreated(); 
+            } 
             this.Database.MigrateAsync().GetAwaiter().GetResult();
             FileInfo fi = new(fileName);
             dbPathRoot = fi.DirectoryName;
@@ -24,9 +29,14 @@ namespace KnowChico.DB.BancoQuestoes
 
         public dbBancoQuestoes(DbContextOptions<dbBancoQuestoes> options) : base(options)
         {
-            //this.Database.EnsureCreated();
-            this.Database.MigrateAsync().GetAwaiter().GetResult();
             string fileName = this.Database.GetDbConnection().ConnectionString.Replace("DataSource=", "", StringComparison.InvariantCultureIgnoreCase).Replace("Data Source=", "", StringComparison.InvariantCultureIgnoreCase).Trim();
+            if (!File.Exists(fileName))
+            {
+                string diretorio = Path.GetDirectoryName(fileName);
+                Directory.CreateDirectory(diretorio);
+                //this.Database.EnsureCreated();
+            }
+            this.Database.MigrateAsync().GetAwaiter().GetResult();
             FileInfo fi = new(fileName);
             dbPathRoot = fi.DirectoryName;
             dbPath = fi.FullName;

@@ -1,5 +1,5 @@
 ﻿
 
 dotnet ef migrations add InitialCreate --project .\KnowChico.DB.csproj --output-dir Migrations\BancoQuestoes --context dbBancoQuestoes
-
+dotnet ef migrations add DataCriacaoImagem --project .\KnowChico.DB.csproj --output-dir Migrations\BancoQuestoes --context dbBancoQuestoes
 

@@ -71,7 +71,7 @@ namespace BancoQuestoesWPFControls.Controls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/tags/taginput.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/tags/taginput.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Tags\TagInput.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

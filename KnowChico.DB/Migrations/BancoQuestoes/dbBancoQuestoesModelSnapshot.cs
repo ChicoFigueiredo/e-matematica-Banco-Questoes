@@ -523,6 +523,9 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .IsUnicode(true)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("QuestionImageDate")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("IdQuestao_Imagem");
 
                     b.HasIndex("IdQuestao");

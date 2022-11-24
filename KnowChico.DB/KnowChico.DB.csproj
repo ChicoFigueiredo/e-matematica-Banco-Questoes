@@ -33,6 +33,8 @@
 
   <ItemGroup>
     <Folder Include="Assets\" />
+    <Folder Include="db\" />
+    <Folder Include="Migrations\BancoQuestoes\" />
   </ItemGroup>
 
 </Project>
