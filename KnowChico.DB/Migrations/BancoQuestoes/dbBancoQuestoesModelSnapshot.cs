@@ -508,6 +508,19 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<double>("Altura")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("AlturaMetrica")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("CentrarHorizontal")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("DuasColunas")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("HashTagLabel")
                         .HasMaxLength(50)
                         .IsUnicode(true)
@@ -519,11 +532,37 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.Property<byte[]>("ImageContent")
                         .HasColumnType("BLOB");
 
+                    b.Property<double>("Largura")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("LarguraMetrica")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LegendaCurta")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LegendaLonga")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LegendaPosicao")
+                        .HasMaxLength(7)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Path")
                         .IsUnicode(true)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Posicao")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("PosicaoFigura")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("QuestionImageDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rótulo")
                         .HasColumnType("TEXT");
 
                     b.HasKey("IdQuestao_Imagem");

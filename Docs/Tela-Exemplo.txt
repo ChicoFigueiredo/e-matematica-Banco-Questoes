@@ -1,0 +1,16 @@
+% TODO: \usepackage{graphicx} required
+% Abranger duas colunas é o *
+\begin{figure*}[tbhH!]
+	\centering
+	\includegraphics[width=0.9999\linewidth, height=2\textheight]{C:/screenshot002}
+	\caption[asd]{asdsdasdasd}
+	\label{fig:screenshot002}
+\end{figure*}
+
+% TODO: \usepackage{graphicx} required
+\begin{figure}[tbphH!]
+	\centering
+	\includegraphics[width=0.9999\linewidth, height=12\textheight]{C:/screenshot001}
+	\caption[teste]{teste}
+	\label{fig:screenshot001}
+\end{figure}
