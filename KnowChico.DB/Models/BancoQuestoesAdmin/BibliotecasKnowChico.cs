@@ -21,7 +21,7 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         public string PathFolder { get; set; }
 
         [Required]
-        public string MetadataFile { get; set; }
+        public string MetadataFile { get; set; } = "metadata.knowchico";
 
         [Required]
         public bool IsSelected { get; set; } = false;

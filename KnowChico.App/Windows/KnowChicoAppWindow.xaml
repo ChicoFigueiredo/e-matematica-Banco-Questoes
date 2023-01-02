@@ -1,4 +1,5 @@
 ﻿<Fluent:RibbonWindow 
+    xmlns:Fluent="urn:fluent-ribbon"
     x:Name="KnowChicoAppMainWindow"
     x:Class="KnowChico.App.KnowChicoAppWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -6,7 +7,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:cmds="clr-namespace:KnowChico.App.Commands"
-    xmlns:Fluent="urn:fluent-ribbon"
     xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB"
     xmlns:bib="clr-namespace:KnowChico.Controls.Bibliotecas;assembly=KnowChico.Controls"
     xmlns:pub="clr-namespace:KnowChico.Controls.Publicações;assembly=KnowChico.Controls"

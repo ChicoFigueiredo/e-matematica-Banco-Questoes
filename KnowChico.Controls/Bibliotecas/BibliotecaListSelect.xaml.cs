@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Bibliotecas;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -48,7 +49,8 @@ namespace KnowChico.Controls.Bibliotecas
 
         private void btnNewBibliotecaKnowChico_Click(object sender, RoutedEventArgs e)
         {
-
+            BibliotecaNew wn = new();
+            wn.ShowDialog();
         }
 
     }

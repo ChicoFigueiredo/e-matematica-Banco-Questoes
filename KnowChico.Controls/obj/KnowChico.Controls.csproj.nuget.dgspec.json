@@ -10,18 +10,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
         "projectName": "KnowChico.Controls",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"
@@ -127,18 +125,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "projectName": "KnowChico.DB",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"
@@ -233,18 +229,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
         "projectName": "KnowChico.GhostscriptSharp",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0"
@@ -295,18 +289,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
         "projectName": "KnowChico.OCR",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"
@@ -381,18 +373,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj",
         "projectName": "KnowChico.ScreenShot",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"
@@ -452,18 +442,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
         "projectName": "KnowChico.ToolKit",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"
@@ -531,18 +519,16 @@
         "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj",
         "projectName": "LatexRender5",
         "projectPath": "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj",
-        "packagesPath": "C:\\Users\\Pichau\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
         "outputPath": "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Prog\\Visual.Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pichau\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\chico\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net6.0-windows"

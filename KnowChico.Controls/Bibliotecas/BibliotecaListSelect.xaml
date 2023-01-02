@@ -4,10 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
-             xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB" 
              xmlns:local="clr-namespace:KnowChico.Controls.Bibliotecas"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="305"
+             d:DesignHeight="600" d:DesignWidth="305" d:Background="White"
+             xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB" 
              d:DataContext="{d:DesignInstance Type=data:dbAppConfigs, IsDesignTimeCreatable=True}"
 >
     <UserControl.Resources>
@@ -100,11 +100,13 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <Button Grid.Row="2" 
-                x:Name="btnNewBibliotecaKnowChico" 
-                Style="{StaticResource MaterialDesignFlatLightButton}"
-                Click="btnNewBibliotecaKnowChico_Click" Height="25" HorizontalAlignment="Left"
-            FontSize="12" Cursor="Hand" Margin="139,5,0,5" Grid.ColumnSpan="2">
+        <Button 
+            Grid.Row="2" Grid.ColumnSpan="2" Height="25" HorizontalAlignment="Left"
+            x:Name="btnNewBibliotecaKnowChico" 
+            Style="{StaticResource MaterialDesignFlatLightButton}"
+            FontSize="12" Cursor="Hand" Margin="139,5,0,5" 
+            Click="btnNewBibliotecaKnowChico_Click" 
+            >
             <StackPanel Orientation="Horizontal">
                 <materialDesign:PackIcon Kind="Plus" Margin="0,0,2,0" />
                 <materialDesign:PackIcon Kind="LibraryShelves" Margin="0,0,10,0" />
