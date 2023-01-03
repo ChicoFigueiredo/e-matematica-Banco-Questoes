@@ -10,7 +10,7 @@
     Title="Nova Biblioteca" Height="250" Width="700"
     d:Background="White"
     xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB" 
-    d:DataContext="{d:DesignInstance Type=data:BibliotecasCalibre, IsDesignTimeCreatable=True}"
+    d:DataContext="{d:DesignInstance Type=data:BibliotecasKnowChico, IsDesignTimeCreatable=True}"
     Style="{StaticResource MaterialDesignWindow}"
     WindowStyle="ToolWindow"
 >
@@ -47,7 +47,7 @@
         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
             <TextBlock Text="Nome da Biblioteca:" Style="{StaticResource MaterialDesignTextBlock}"/>
             <TextBox 
-                x:Name="Name" Text="{Binding Name, Mode=TwoWay}" 
+                x:Name="txtName" Text="{Binding Name, Mode=TwoWay}" 
                 MinWidth="250"
                 Style="{StaticResource MaterialDesignTextBox}"
             />
@@ -56,7 +56,7 @@
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
             <TextBlock Text="Pasta:" Style="{StaticResource MaterialDesignTextBlock}"/>
             <TextBox 
-                x:Name="PathFolder" Text="{Binding PathFolder, Mode=TwoWay}" 
+                x:Name="txtPathFolder" Text="{Binding PathFolder, Mode=TwoWay}" 
                 MinWidth="250"
                 Style="{StaticResource MaterialDesignTextBox}"
             />
@@ -71,7 +71,7 @@
         <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
             <TextBlock Text="Arquivo Metadados:" Style="{StaticResource MaterialDesignTextBlock}"/>
             <TextBox 
-                x:Name="MetadataFile" Text="{Binding MetadataFile, Mode=TwoWay}" 
+                x:Name="txtMetadataFile" Text="{Binding MetadataFile, Mode=TwoWay}" 
                 MinWidth="250"
                 Style="{StaticResource MaterialDesignTextBox}"
             />
@@ -80,13 +80,13 @@
 
         <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" FlowDirection="RightToLeft">
             <Button
-                x:Name="btnCriar_Salvar"
+                x:Name="btnCriar_Salvar" Width="100"
                 Click="btnCriar_Salvar_Click"
                 Style="{StaticResource MaterialDesignRaisedDarkButton}" Margin="5"
                 Content="Salvar"
                 />
             <Button
-                x:Name="btnCancelar"
+                x:Name="btnCancelar" Width="100"
                 Click="btnCancelar_Click"
                 Style="{StaticResource MaterialDesignPaperDarkButton}" Margin="5"
                 Content="Cancelar"

@@ -85,15 +85,15 @@
                             </StackPanel>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Descricao}" FontSize="10" FontWeight="Light"/>
                             <Button
-                                      x:Name="BtnDeleteBibliotecaLogicly"
-                                      Grid.Row="0" Grid.Column="3"  Grid.RowSpan="5" VerticalAlignment="Top"
-                                      Width="20" Padding="0 2 0 2" Margin="0"
-                                      Style="{StaticResource MaterialDesignFlatLightButton}"
-                                      ToolTip="MaterialDesignFlatLightButton"
-                                      Content="{materialDesign:PackIcon Trash}"
-                                      IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" 
-                                      Click="BtnDeleteBibliotecaLogicly_Click"
-                                    />
+                                x:Name="BtnDeleteBibliotecaLogicly"
+                                Grid.Row="0" Grid.Column="3"  Grid.RowSpan="5" VerticalAlignment="Top"
+                                Width="20" Padding="0 2 0 2" Margin="0"
+                                Style="{StaticResource MaterialDesignFlatLightButton}"
+                                ToolTip="MaterialDesignFlatLightButton"
+                                Content="{materialDesign:PackIcon Trash}"
+                                IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" 
+                                Click="BtnDeleteBibliotecaLogicly_Click"
+                            />
                         </Grid>
                     </Grid>
                 </DataTemplate>

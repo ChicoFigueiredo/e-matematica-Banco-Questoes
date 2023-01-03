@@ -1,7 +1,9 @@
 ﻿using Bibliotecas;
+using KnowChico.DB.BancoQuestoesAdmin;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -44,13 +46,34 @@ namespace KnowChico.Controls.Bibliotecas
 
         private void BtnDeleteBibliotecaLogicly_Click(object sender, RoutedEventArgs e)
         {
-
+            if (((System.Windows.FrameworkElement)e.OriginalSource).DataContext is BibliotecasKnowChico)
+            {
+                dbAppConfigs _db = (DataContext as dbAppConfigs);
+                BibliotecasKnowChico bc = ((System.Windows.FrameworkElement)e.OriginalSource).DataContext as BibliotecasKnowChico;
+                _db.BibliotecasKnowChicos.Remove(bc);
+                _db.ListaBibliotecasKnowChico.Remove(_db.ListaBibliotecasKnowChico.FirstOrDefault(w => w.IdBiblio == bc.IdBiblio));
+                _db.SaveChangesAsync().GetAwaiter().GetResult();
+                ListarBibliotecasKnowChico.ItemsSource = _db.ListaBibliotecasKnowChico;
+                ListarBibliotecasKnowChico.Items.Refresh();
+                ListarBibliotecasKnowChico.UpdateLayout();
+            }
         }
 
         private void btnNewBibliotecaKnowChico_Click(object sender, RoutedEventArgs e)
         {
-            BibliotecaNew wn = new();
-            wn.ShowDialog();
+            dbAppConfigs _db = (DataContext as dbAppConfigs);
+            BibliotecasKnowChico NewBibliotecasKnowChico = new();
+            BibliotecaNew wn = new(NewBibliotecasKnowChico);
+            if (wn.ShowDialog() == true)
+            {
+                _db.BibliotecasKnowChicos.Add(NewBibliotecasKnowChico) ;
+                _db.SaveChangesAsync().GetAwaiter().GetResult();
+                _db.ListaBibliotecasKnowChico.Add(NewBibliotecasKnowChico);
+                ListarBibliotecasKnowChico.ItemsSource = _db.ListaBibliotecasKnowChico;
+                ListarBibliotecasKnowChico.Items.Refresh();
+                ListarBibliotecasKnowChico.UpdateLayout();
+            }
+            
         }
 
     }

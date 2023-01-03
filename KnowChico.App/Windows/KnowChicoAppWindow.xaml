@@ -42,8 +42,8 @@
         <CommandBinding Command="ApplicationCommands.Cut" CanExecute="Cut_CanExecute" Executed="Cut_Run"/>
         <CommandBinding Command="ApplicationCommands.Paste" CanExecute="Paste_CanExecute" Executed="Paste_Run"/>
         <CommandBinding Command="ApplicationCommands.Close" CanExecute="Quit_CanExecute" Executed="Quit_Run"/>
-        <!--<CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
-        <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />-->
+        <CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
+        <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />
     </Fluent:RibbonWindow.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>

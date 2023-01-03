@@ -1,3 +1,7 @@
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.AssemblyReference.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.g.cs
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.lref
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
@@ -142,11 +146,7 @@ T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Kn
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\LatexRender5.pdb
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Windows\KnowChicoAppWindow.g.cs
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.g.cs
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.cache
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.lref
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Windows\KnowChicoAppWindow.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.g.resources

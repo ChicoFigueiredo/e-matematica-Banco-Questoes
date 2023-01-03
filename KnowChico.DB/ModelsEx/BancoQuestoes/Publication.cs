@@ -228,7 +228,16 @@ namespace KnowChico.DB.BancoQuestoes
             FileInfo fi = new(this.CoverPath);
             string coverLink = System.IO.Path.Combine(PublicationPath, fi.Name);
             if (!File.Exists(coverLink))
-                File.CreateSymbolicLink(coverLink,this.CoverPath );
+            {
+                try
+                {
+                    File.CreateSymbolicLink(coverLink,this.CoverPath);
+                } 
+                catch 
+                {
+                    File.Copy(this.CoverPath, coverLink);
+                }
+            }
                 
             string detail_json = System.IO.Path.Combine(PublicationPath, $"{this.PublicationName.ForPath()}.detail.json");
             fi = new(detail_json);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
@@ -40,7 +41,7 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         public List<BibliotecasCalibre> ListaBibliotecasCalibre => BibliotecasCalibres.ToList<BibliotecasCalibre>();
 
         [NotMapped]
-        public List<BibliotecasKnowChico> ListaBibliotecasKnowChico => BibliotecasKnowChicos.ToList<BibliotecasKnowChico>();
+        public ObservableCollection<BibliotecasKnowChico> ListaBibliotecasKnowChico => new(BibliotecasKnowChicos.ToList<BibliotecasKnowChico>());
 
         private List<Configs> GetInitialConfigs()
         {

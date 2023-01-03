@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:KnowChico.Controls.Publicações"
+    xmlns:cmds="clr-namespace:KnowChico.Controls.Commands"
     mc:Ignorable="d"
     Title="Publicação ... " 
     Width="1024" 
@@ -31,6 +32,7 @@
         <CommandBinding Command="ApplicationCommands.Close" CanExecute="Quit_CanExecute" Executed="Quit_Run"/>
         <CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
         <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />-->
+        <CommandBinding x:Name="GetOCR" Command="cmds:KnowChicoControlsCommands.GetOCR" CanExecute="GetOCR_CanExecute" Executed="GetOCR_Executed" />
     </Fluent:RibbonWindow.CommandBindings>
     
     <Grid>
@@ -80,7 +82,18 @@
                         Icon="assets/images/paste.png"
                         LargeIcon="assets/images/paste.png" 
                     />
+                    
                 </Fluent:RibbonGroupBox>
+
+                <Fluent:RibbonGroupBox Header="Clipboard">
+                    <Fluent:Button 
+                        Command="cmds:KnowChicoControlsCommands.GetOCR"
+                        Header="OCR" 
+                        Size="Large"
+                        Icon="assets/images/copy.png"
+                        LargeIcon="assets/images/copy.png" />
+                </Fluent:RibbonGroupBox>
+                
                 <!--<Fluent:RibbonGroupBox Header="Bibliotecas">
                     <Fluent:Button 
                         Header="Adicionar Biblioteca"

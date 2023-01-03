@@ -14,6 +14,7 @@ using KnowChico.DB.BancoQuestoes;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
+using KnowChico.OCR.Windows;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -77,6 +78,19 @@ namespace KnowChico.Controls.Publicações
                 MessageBox.Show(fd.FileName);
             }
             
+        }
+
+        private void CommandBinding_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+
+        }
+
+        private void GetOCR_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
+
+        private void GetOCR_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            OCR_Get ocr = new OCR_Get();
+            MessageBox.Show(ocr.GetOCRString());
         }
     }
 

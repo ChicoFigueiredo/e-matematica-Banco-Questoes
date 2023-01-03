@@ -14,5 +14,8 @@ namespace KnowChico.App.Commands
 
         public static readonly RoutedUICommand AddBiblioteca =
             new RoutedUICommand("Criar/Importar &Biblioteca", "ImportBiblioteca", typeof(KnowChicoCommands), new InputGestureCollection() { new KeyGesture(Key.F6) });
+
+        public static readonly RoutedUICommand GetOCR =
+            new RoutedUICommand("Capturar OCR", "GetOCR", typeof(KnowChicoCommands), new InputGestureCollection() { new KeyGesture(Key.F9) });
     }
 }
