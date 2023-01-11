@@ -93,7 +93,16 @@
                         Icon="assets/images/copy.png"
                         LargeIcon="assets/images/copy.png" />
                 </Fluent:RibbonGroupBox>
-                
+
+
+                <Fluent:RibbonGroupBox Header="Clipboard">
+                    <Fluent:Button 
+                        Command="cmds:KnowChicoControlsCommands.GetOCR"
+                        Header="OCR" 
+                        Size="Large"
+                        Icon="assets/images/copy.png"
+                        LargeIcon="assets/images/copy.png" />
+                </Fluent:RibbonGroupBox>
                 <!--<Fluent:RibbonGroupBox Header="Bibliotecas">
                     <Fluent:Button 
                         Header="Adicionar Biblioteca"

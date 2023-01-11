@@ -28,6 +28,7 @@ using System.Diagnostics;
 using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
 using Microsoft.Extensions.DependencyInjection;
+using Questoes;
 
 namespace KnowChico.Controls.Latex
 {
@@ -168,6 +169,7 @@ namespace KnowChico.Controls.Latex
                 ToolbarControl.Tag = this;
                 ToolbarControlPopup.IsOpen = true;
                 currentTextEditorArea = this;
+                CurrentControl.Global = this;
             };
             this.LostFocus += (s, e) => {
                 Debug.WriteLine("lost");
@@ -180,6 +182,9 @@ namespace KnowChico.Controls.Latex
                         ToolbarControlPopup.IsOpen = false;
                         currentTextEditorArea = null;
                     }
+
+                if (CurrentControl.Global == this)
+                    CurrentControl.Global = null;
             };
 
             this.GotFocus += (s, e) =>{

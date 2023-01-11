@@ -15,6 +15,9 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
 using KnowChico.OCR.Windows;
+using KnowChico.OCR.Classes;
+using Questoes;
+using KnowChico.Controls.Latex;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -89,8 +92,18 @@ namespace KnowChico.Controls.Publicações
 
         private void GetOCR_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            OCR_Get ocr = new OCR_Get();
-            MessageBox.Show(ocr.GetOCRString());
+            //MessageBox.Show("asd");
+            if (GlobalVariables.LatexEditorAtual != null)
+            {
+                TextEditorEx ed = (TextEditorEx)CurrentControl.Global;
+                string ocr_text = GetTextFromCapture.GetText();
+                ed.SelectedText= ocr_text;
+            }
+            else
+            {
+                MessageBox.Show("Não é um editor!");
+            }
+            
         }
     }
 
