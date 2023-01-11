@@ -18,6 +18,7 @@ using KnowChico.OCR.Windows;
 using KnowChico.OCR.Classes;
 using Questoes;
 using KnowChico.Controls.Latex;
+using System.Text.RegularExpressions;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -39,7 +40,7 @@ namespace KnowChico.Controls.Publicações
         private void PublicationWindow_Loaded(object sender, RoutedEventArgs e)
         {
 
-            //this.db = dbBancoQuestoesConn;
+            //this.dbQuestion = dbBancoQuestoesConn;
             DetalhesPublicacao.DataContext = Publicacao;
             DetalhesPublicacao.LinkedPublicationsControl = LinkedPublicationsControl;
             DetalhesPublicacao.LinkedDataGrid = LinkedPublicationsControl.gridPublication;
@@ -90,6 +91,7 @@ namespace KnowChico.Controls.Publicações
 
         private void GetOCR_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
+        private Regex rxRemove = new(@"(\r|\n){1,}$",RegexOptions.Singleline | RegexOptions.Multiline | RegexOptions.CultureInvariant | RegexOptions.Compiled);
         private void GetOCR_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             //MessageBox.Show("asd");
@@ -97,6 +99,7 @@ namespace KnowChico.Controls.Publicações
             {
                 TextEditorEx ed = (TextEditorEx)CurrentControl.Global;
                 string ocr_text = GetTextFromCapture.GetText();
+                ocr_text = rxRemove.Replace(ocr_text,"");
                 ed.SelectedText= ocr_text;
             }
             else

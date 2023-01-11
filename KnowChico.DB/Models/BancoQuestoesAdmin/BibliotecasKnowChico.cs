@@ -26,6 +26,9 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         [Required]
         public bool IsSelected { get; set; } = false;
 
+        [Required]
+        public DateTime UltimoAcesso { get; set; } = DateTime.Now;
+
 
     }
 }

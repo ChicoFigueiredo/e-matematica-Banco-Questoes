@@ -41,7 +41,7 @@ namespace KnowChico.DB.BancoQuestoesAdmin
         public List<BibliotecasCalibre> ListaBibliotecasCalibre => BibliotecasCalibres.ToList<BibliotecasCalibre>();
 
         [NotMapped]
-        public ObservableCollection<BibliotecasKnowChico> ListaBibliotecasKnowChico => new(BibliotecasKnowChicos.ToList<BibliotecasKnowChico>());
+        public ObservableCollection<BibliotecasKnowChico> ListaBibliotecasKnowChico => new(BibliotecasKnowChicos.OrderByDescending(o => o.UltimoAcesso).ToList<BibliotecasKnowChico>());
 
         private List<Configs> GetInitialConfigs()
         {

@@ -46,7 +46,7 @@ namespace KnowChico.Controls.Questoes
             };
 
         
-        //public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        //public dbBancoQuestoes dbQuestion { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
 
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)

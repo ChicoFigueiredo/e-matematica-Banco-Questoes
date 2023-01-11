@@ -25,7 +25,7 @@ namespace KnowChico.Controls.Questoes
     /// </summary>
     public partial class QuestaoDetails : UserControl
     {
-        //public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
+        //public dbBancoQuestoes dbQuestion { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
         FileSystemWatcher watcher = new FileSystemWatcher();
 
         public QuestaoDetails()

@@ -19,6 +19,8 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using KnowChico.Controls;
 using KnowChico.Controls.Latex;
+using Fluent;
+using KnowChico.Controls.Publicações;
 
 namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
 {
@@ -34,7 +36,9 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
             _question = q;
             DataContext = _question;
             InitializeComponent();
+
         }
+
 
         private void TrueFalseRadioControl_ValueChanged(object Sender, EventArgs ev)
         {
@@ -89,11 +93,10 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
         {
             Questao questao = DataContext as Questao;
             Questao_Itens it = (sender as Control).DataContext as Questao_Itens;
-            db.Questao_Itens.Remove(it);
+            _question.dbQuestoes.Remove(it);
             questao.Questao_Itens.Remove(it);
-            db.Questao_Itens.Add(it);
 
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            _question.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
 
             Itens_da_Questao.ItemsSource = questao.Questao_Itens;
             Itens_da_Questao.Items.Refresh();

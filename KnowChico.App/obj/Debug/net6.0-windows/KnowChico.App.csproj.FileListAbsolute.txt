@@ -1,7 +1,6 @@
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.AssemblyReference.cache
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.g.cs
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.cache
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.lref
+T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Assets\tessdata\eng.traineddata
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
@@ -12,7 +11,6 @@ T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\x6
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\gsdll32.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\gsdll64.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.App.exe
-T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Assets\tessdata\eng.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Assets\tessdata\pdf.ttf
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Assets\tessdata\por.traineddata
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Assets\tessdata\spa.traineddata
@@ -146,7 +144,11 @@ T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\Kn
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\LatexRender5.pdb
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.AssemblyReference.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Windows\KnowChicoAppWindow.g.cs
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.g.cs
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.cache
+T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App_MarkupCompile.lref
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\App.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Windows\KnowChicoAppWindow.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.g.resources
@@ -155,8 +157,6 @@ T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Kn
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.AssemblyInfo.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.CoreCompileInputs.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.csproj.CopyComplete
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\refint\KnowChico.App.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.pdb
-T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\ref\KnowChico.App.dll

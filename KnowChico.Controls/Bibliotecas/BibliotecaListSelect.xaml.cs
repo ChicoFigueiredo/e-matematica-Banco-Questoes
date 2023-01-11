@@ -36,6 +36,16 @@ namespace KnowChico.Controls.Bibliotecas
 
         private void ListarBibliotecasKnowChico_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (e.AddedItems.Count> 0)
+            {
+                BibliotecasKnowChico kc = (e.AddedItems[0] as BibliotecasKnowChico);
+                if (kc != null)
+                {
+                    kc.UltimoAcesso = DateTime.Now;
+                    dbAppConfigs _db = (DataContext as dbAppConfigs);
+                    _db.SaveChanges();
+                }
+            }
             SelectionChanged?.Invoke(sender, e);
         }
 

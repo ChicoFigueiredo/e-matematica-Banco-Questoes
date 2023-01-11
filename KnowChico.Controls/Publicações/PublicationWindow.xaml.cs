@@ -26,15 +26,18 @@ namespace KnowChico.Controls.Publicações
     /// </summary>
     public partial class PublicationWindow : Window
     {
+        public dbBancoQuestoes dbQuestion { get; set; } = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
+
+
         public PublicationWindow()
         {
             InitializeComponent();
-            FormEdit.db = db;
+            FormEdit.db = dbQuestion;
         }
 
         public PublicationWindow(dbBancoQuestoes dbBancoQuestoesConn, PublicationSelect _LinkedPublicationsControl = null)
         {
-            this.db = dbBancoQuestoesConn;
+            this.dbQuestion = dbBancoQuestoesConn;
             InitializeComponent();
             FormEdit.db = dbBancoQuestoesConn;
             FormEdit.LinkedPublicationsControl= _LinkedPublicationsControl;
@@ -65,7 +68,6 @@ namespace KnowChico.Controls.Publicações
             Update_Title(null,null);
         }
 
-        public dbBancoQuestoes db { get; set; } = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
 
         
         private void Image_MouseEnter(object sender, MouseEventArgs e)
