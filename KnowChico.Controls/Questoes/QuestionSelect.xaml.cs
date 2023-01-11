@@ -22,6 +22,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using KnowChico.Controls;
+using static Helpers.EventSignatures;
 
 namespace KnowChico.Controls.Questoes
 {
@@ -45,9 +46,9 @@ namespace KnowChico.Controls.Questoes
                 { TiposQuestoes.SubSubSeção, new tpQuestoes { apelido = "SubSubSeção", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } }
             };
 
-        
+
         //public dbBancoQuestoes dbQuestion { get; set; } = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>();
-        public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
+        public event QuestionSelectionChangedEvent SelectionChanged;
 
         public void QuestaoDetailControl_Initialized(object sender, EventArgs e)
         {
@@ -139,14 +140,6 @@ namespace KnowChico.Controls.Questoes
 
         private async void btnSalve_Click(object sender, RoutedEventArgs e)
         {
-            Questao questaoSelecionada = treeQuestions.SelectedItem as Questao;
-            questaoSelecionada.idPublicationNavigation.LastModified = DateTime.Now;
-
-            questaoSelecionada.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
-
-            LatexJob lj = new() { Questao_a_Renderizar = questaoSelecionada };
-            lj.largura = 80;
-            await _channelQueue.Writer.WriteAsync(lj);
         }
 
         private void btnPrevious_Click(object sender, RoutedEventArgs e)
@@ -162,6 +155,7 @@ namespace KnowChico.Controls.Questoes
         private void treeQuestions_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             QuestaoSelecionada.DataContext = treeQuestions.SelectedItem;
+            SelectionChanged?.Invoke(sender, (Questao)treeQuestions.SelectedItem);
         }
 
         private void btnAddNewChild_Click(object sender, RoutedEventArgs e)

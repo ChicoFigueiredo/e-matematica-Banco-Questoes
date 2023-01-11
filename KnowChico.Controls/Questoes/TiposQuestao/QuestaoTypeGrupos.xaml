@@ -131,28 +131,22 @@
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
-                            
-                            <ToggleButton 
+
+                            <ToggleButton
                                 x:Name="chkCorreto"
                                 Grid.Row="0" Grid.Column="1" Margin="0 3 2 0"
                                 IsChecked="{Binding Correta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                ToolTip="Marca o item como correção válida para quesão"
                                 >
                                 <ToggleButton.RenderTransform>
-                                    <ScaleTransform CenterX="0" CenterY="0" ScaleX=".7" ScaleY=".7" />
+                                    <ScaleTransform CenterX="0" CenterY="0" ScaleX=".75" ScaleY=".75" />
                                 </ToggleButton.RenderTransform>
-                            </ToggleButton>
-
-                            <ToggleButton
-                                Style="{StaticResource MaterialDesignSwitchToggleButton}"
-                                ToolTip="Marca o item como correção válida para quesão">
-                                <materialDesign:PackIcon Kind="Check" RenderTransformOrigin=".5,.5">
-                                    <materialDesign:PackIcon.RenderTransform>
-                                    </materialDesign:PackIcon.RenderTransform>
-                                </materialDesign:PackIcon>
                                 <materialDesign:ToggleButtonAssist.OnContent>
-                                    <materialDesign:PackIcon Kind="Pin" />
+                                    <materialDesign:PackIcon Kind="Check" />
                                 </materialDesign:ToggleButtonAssist.OnContent>
                             </ToggleButton>
+
                             <latex:TextEditorEx 
                                 Grid.Row="0" Grid.Column="2" 
                                 xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"

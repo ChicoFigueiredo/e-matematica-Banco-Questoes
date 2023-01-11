@@ -87,7 +87,7 @@
     <Compile Update="Publicações\PublicationSelect.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Publicações\PublicationWindow.xaml.cs">
+    <Compile Update="Publicações\z_PublicationWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Questoes\QuestaoDetails.xaml.cs">
@@ -200,7 +200,7 @@
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Publicações\PublicationWindow.xaml">
+    <Page Update="Publicações\z_PublicationWindow.xaml">
       <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
       <SubType>Designer</SubType>
     </Page>

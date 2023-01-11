@@ -61,7 +61,7 @@
     <Page Update="Publicações\PublicationWin.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Publicações\PublicationWindow.xaml">
+    <Page Update="Publicações\z_PublicationWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Questoes\QuestaoDetails.xaml">

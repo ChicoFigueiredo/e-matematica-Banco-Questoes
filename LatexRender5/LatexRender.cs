@@ -71,10 +71,14 @@ namespace Chico.Latex
                 if (WithResponse)
                 {
                     _Latex += "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}";
-                    _Latex += _questao.latexResposta + "\n\n";
-                    _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                    if (_questao.latexResposta?.Trim().Length> 0)
+                    {
+                        _Latex += _questao.latexResposta + "\n\n";
+                        _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                    }
                     itensQuestao.ForEach(i => {
-                        _Latex += i.Marcacao + ") " + i.latexResposta + "\n\n";
+                        if (i.latexResposta?.Trim().Length> 0)
+                            _Latex += i.Marcacao + ") " + i.latexResposta + "\n\n";
                     });
                 }
             }

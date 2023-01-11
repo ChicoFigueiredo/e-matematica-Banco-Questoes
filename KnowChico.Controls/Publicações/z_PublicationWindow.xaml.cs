@@ -28,7 +28,6 @@ namespace KnowChico.Controls.Publicações
     {
         public dbBancoQuestoes dbQuestion { get; set; } = GlobalVariables.serviceProvider.GetService<dbBancoQuestoes>();
 
-
         public PublicationWindow()
         {
             InitializeComponent();
@@ -99,5 +98,6 @@ namespace KnowChico.Controls.Publicações
         {
 
         }
+
     }
 }

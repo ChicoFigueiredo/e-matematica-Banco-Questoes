@@ -325,6 +325,7 @@
             <TabItem Header="Questões">
                 <que:QuestionSelect  
                     x:Name="ListaQuestoes"
+                    SelectionChanged="ListaQuestoes_SelectionChanged"
                     />
             </TabItem>
             <TabItem >

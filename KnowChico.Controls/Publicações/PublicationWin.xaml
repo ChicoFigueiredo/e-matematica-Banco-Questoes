@@ -33,6 +33,7 @@
         <CommandBinding Command="cmds:KnowChicoCommands.ImportCalibrePublication" CanExecute="CalibreImport_CanExecute" Executed="CalibreImport_Run"/>
         <CommandBinding Command="cmds:KnowChicoCommands.AddBiblioteca" CanExecute="BibliotecaAdd_CanExecute" Executed="BibliotecaAdd_Run" />-->
         <CommandBinding x:Name="GetOCR" Command="cmds:KnowChicoControlsCommands.GetOCR" CanExecute="GetOCR_CanExecute" Executed="GetOCR_Executed" />
+        <CommandBinding x:Name="SaveQuestion" Command="cmds:KnowChicoControlsCommands.SaveQuestion" CanExecute="SaveQuestion_CanExecute" Executed="SaveQuestion_Executed" />
     </Fluent:RibbonWindow.CommandBindings>
     
     <Grid>
@@ -60,6 +61,16 @@
 
             <!--Tabs-->
             <Fluent:RibbonTabItem Header="Publicação">
+
+                <Fluent:RibbonGroupBox Header="Save">
+                    <Fluent:Button 
+                        Command="cmds:KnowChicoControlsCommands.SaveQuestion"
+                        Header="Save" 
+                        Size="Large"
+                        Icon="assets/images/copy.png"
+                        LargeIcon="assets/images/copy.png" />
+                </Fluent:RibbonGroupBox>
+                
                 <Fluent:RibbonGroupBox Header="Clipboard">
                     <Fluent:Button 
                         Command="ApplicationCommands.Copy"
@@ -192,6 +203,7 @@
                     CallNext="Update_Title" 
                     CallPrevious="Update_Title" 
                     Loaded="FormEdit_Loaded"
+                    SelectionChanged="DetalhesPublicacao_SelectionChanged"
                     />
 
             </Grid>

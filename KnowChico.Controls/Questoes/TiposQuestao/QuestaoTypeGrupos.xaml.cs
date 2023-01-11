@@ -116,9 +116,9 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
             char marcacao_char = marcacao.ToCharArray(0, 1)[0];
             it.Marcacao = (++marcacao_char).ToString();
             questao.Questao_Itens.Add(it);
-            db.Questao_Itens.Add(it);
+            _question.dbQuestoes.Questao_Itens.Add(it);
 
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            _question.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
 
             Itens_da_Questao.ItemsSource = questao.Questao_Itens;
             Itens_da_Questao.Items.Refresh();

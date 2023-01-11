@@ -56,7 +56,6 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationResume.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationSelect.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationWin.g.cs
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationWindow.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\QuestaoDetails.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\QuestionSelect.g.cs
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\TiposQuestao\QuestaoType5Alternativas.g.cs
@@ -84,7 +83,6 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationResume.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationSelect.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationWin.baml
-T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\PublicationWindow.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\QuestaoDetails.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\QuestionSelect.baml
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Questoes\TiposQuestao\QuestaoType5Alternativas.baml
@@ -106,3 +104,5 @@ T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windo
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\ref\KnowChico.Controls.dll
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\z_PublicationWindow.g.cs
+T:\e-matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\Publicações\z_PublicationWindow.baml

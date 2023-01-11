@@ -19,6 +19,9 @@ using KnowChico.OCR.Classes;
 using Questoes;
 using KnowChico.Controls.Latex;
 using System.Text.RegularExpressions;
+using LatexRender5.Queue;
+using Microsoft.Extensions.DependencyInjection;
+using System.Threading.Channels;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -29,6 +32,9 @@ namespace KnowChico.Controls.Publicações
     {
         public Publication Publicacao { get; set; }
         private PublicationSelect LinkedPublicationsControl { get; set; }
+        public Channel<LatexJob> _channelQueue { get; set; } = GlobalVariables.serviceProvider?.GetService<Channel<LatexJob>>();
+
+        public Questao QuestaoSelecionada { get; set; }
 
         public PublicationWin() => InitializeComponent();
         public PublicationWin(Publication Pub, PublicationSelect _LinkedPublicationsControl = null) : this()
@@ -89,6 +95,7 @@ namespace KnowChico.Controls.Publicações
 
         }
 
+        private void SaveQuestion_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
         private void GetOCR_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
         private Regex rxRemove = new(@"(\r|\n){1,}$",RegexOptions.Singleline | RegexOptions.Multiline | RegexOptions.CultureInvariant | RegexOptions.Compiled);
@@ -107,6 +114,36 @@ namespace KnowChico.Controls.Publicações
                 MessageBox.Show("Não é um editor!");
             }
             
+        }
+
+        private async void SaveQuestion_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+
+            if (QuestaoSelecionada != null)
+            {
+
+                QuestaoSelecionada.idPublicationNavigation.LastModified = DateTime.Now;
+
+                QuestaoSelecionada.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+
+                LatexJob lj = new() { Questao_a_Renderizar = QuestaoSelecionada };
+                lj.largura = 80;
+                await _channelQueue.Writer.WriteAsync(lj);
+
+            }
+
+        }
+
+
+        private void FormEdit_SelectionChanged(object sender, Questao q)
+        {
+        }
+
+        private void DetalhesPublicacao_SelectionChanged(object sender, Questao q)
+        {
+            if (q != null)
+                QuestaoSelecionada = q;
+
         }
     }
 

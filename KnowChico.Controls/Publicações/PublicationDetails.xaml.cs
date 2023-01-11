@@ -11,6 +11,7 @@ using System.Windows.Data;
 using Microsoft.Extensions.DependencyInjection;
 using KnowChico.Controls;
 using KnowChico.Controls.Publicações;
+using static Helpers.EventSignatures;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -163,6 +164,8 @@ namespace KnowChico.Controls.Publicações
             })
         );
 
+        public event QuestionSelectionChangedEvent SelectionChanged;
+
         private void btnPrevious_Click(object sender, RoutedEventArgs e)
         {
             DataContext = LinkedPublicationsControl.Previous();
@@ -310,6 +313,11 @@ namespace KnowChico.Controls.Publicações
             AuthorLists = pub.dbQuestoes.Author.Select(s => s.AuthorName).ToList<string>();
             TagLists = pub.dbQuestoes.Tag.Select(s => s.TagName).ToList<string>();
             PublisherList = pub.dbQuestoes.Publisher.Select(s => s.PublisherName).ToList<string>();
+        }
+
+        private void ListaQuestoes_SelectionChanged(object sender, Questao e)
+        {
+            SelectionChanged?.Invoke(sender, e);
         }
     }
 }
