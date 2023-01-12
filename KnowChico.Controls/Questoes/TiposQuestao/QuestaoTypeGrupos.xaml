@@ -134,7 +134,7 @@
 
                             <ToggleButton
                                 x:Name="chkCorreto"
-                                Grid.Row="0" Grid.Column="1" Margin="0 3 2 0"
+                                Grid.Row="0" Grid.Column="1" Margin="0 3 2 0" VerticalAlignment="Top"
                                 IsChecked="{Binding Correta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                 Style="{StaticResource MaterialDesignSwitchToggleButton}"
                                 ToolTip="Marca o item como correção válida para quesão"

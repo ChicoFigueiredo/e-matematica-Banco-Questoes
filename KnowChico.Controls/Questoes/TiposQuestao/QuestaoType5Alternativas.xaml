@@ -6,6 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:KnowChico.DB.BancoQuestoes;assembly=KnowChico.DB" 
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:latex="clr-namespace:KnowChico.Controls.Latex" 
     mc:Ignorable="d" 
     d:DesignHeight="600" d:DesignWidth="400"
@@ -34,12 +35,12 @@
                     <DataTemplate>
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                                 <!--<ColumnDefinition Width="*"/>-->
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="2 3 0 3">
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
@@ -89,17 +90,36 @@
                     <DataTemplate>
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                                 <!--<ColumnDefinition Width="*"/>-->
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal"  Margin="2 8 2 3">
                                 <TextBlock Text="{Binding Marcacao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 <TextBlock Text=")"/>
                             </StackPanel>
+
+
+                            <ToggleButton
+                                x:Name="chkCorreto"
+                                Grid.Row="0" Grid.Column="1" Margin="3 3 2 0"  VerticalAlignment="Top"
+                                IsChecked="{Binding Correta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                                ToolTip="Marca o item como correção válida para quesão"
+                                >
+                                <ToggleButton.RenderTransform>
+                                    <ScaleTransform CenterX="0" CenterY="0" ScaleX=".75" ScaleY=".75" />
+                                </ToggleButton.RenderTransform>
+                                <materialDesign:ToggleButtonAssist.OnContent>
+                                    <materialDesign:PackIcon Kind="Check" />
+                                </materialDesign:ToggleButtonAssist.OnContent>
+                            </ToggleButton>
+
+                            
                             <latex:TextEditorEx 
-                                Grid.Row="0" Grid.Column="1" 
+                                Grid.Row="0" Grid.Column="2" 
                                 xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                                 x:Name="EditResolucao_ItemQuestion"
                                 SyntaxHighlighting="LaTeX"

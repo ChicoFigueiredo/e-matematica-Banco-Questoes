@@ -43,7 +43,8 @@ namespace KnowChico.Controls.Questoes
                                      | NotifyFilters.Size;
 
             watcher.Changed += OnWatchFile;
-            watcher.Created += OnWatchFile;
+            watcher.Created += OnWatchFile; 
+
         }
 
 
@@ -96,16 +97,18 @@ namespace KnowChico.Controls.Questoes
             {
                 Questao q = DataContext as Questao;
                 ChangeQuestionTypeContent();
-                if (File.Exists(q.PreviewPNGPath))
-                {
+                //if (File.Exists(q.PreviewPNGPath))
+                //{
+                if (!Directory.Exists(System.IO.Path.GetDirectoryName(q.PreviewPNGPath)))
+                    Directory.CreateDirectory(System.IO.Path.GetDirectoryName(q.PreviewPNGPath));
                     watcher.Path = System.IO.Path.GetDirectoryName(q.PreviewPNGPath);
                     watcher.Filter = "*.png";
                     watcher.IncludeSubdirectories = true;
                     watcher.EnableRaisingEvents = true;
                     QuestionPNGPreview.Source = GetFromFile(q.PreviewPNGPath);
-                }
-                else
-                    QuestionPNGPreview.Source = null;
+                //}
+                //else
+                //    QuestionPNGPreview.Source = null;
 
                 Loading_Selects_Options();
             }

@@ -91,6 +91,8 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
 
         private void btnDeleteItem_Click(object sender, RoutedEventArgs e)
         {
+            System.Windows.Controls.Button bt = sender as System.Windows.Controls.Button;
+            bt.IsEnabled = false;
             Questao questao = DataContext as Questao;
             Questao_Itens it = (sender as Control).DataContext as Questao_Itens;
             _question.dbQuestoes.Remove(it);
@@ -106,6 +108,7 @@ namespace BancoQuestoesWPFControls.Controls.QuestionsControls.TiposQuestao
 
             Itens_da_Questao.UpdateLayout();
             Resolucao_Itens_da_Questao.UpdateLayout();
+            bt.IsEnabled = false;
         }
 
         private void btnAddItem_Click(object sender, RoutedEventArgs e)

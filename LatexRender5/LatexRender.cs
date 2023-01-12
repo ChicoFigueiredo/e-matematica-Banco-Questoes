@@ -57,7 +57,8 @@ namespace Chico.Latex
 
         public async Task GenerateLatexPreview(bool WithResponse = true)
         {
-            if (_questao.Tipo_Questao == TiposQuestoes.Grupo_de_Questões)
+            if (_questao.Tipo_Questao == TiposQuestoes.Grupo_de_Questões ||
+                _questao.Tipo_Questao == TiposQuestoes.Com_5_Alternativas )
             {
                 List<Questao_Itens> itensQuestao = _questao.Questao_Itens.OrderBy(o => o.Ordem).ThenBy(o => o.IdQuestao).ToList();
 
@@ -78,10 +79,11 @@ namespace Chico.Latex
                     }
                     itensQuestao.ForEach(i => {
                         if (i.latexResposta?.Trim().Length> 0)
-                            _Latex += i.Marcacao + ") " + i.latexResposta + "\n\n";
+                            _Latex += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
                     });
                 }
             }
+
             await GenerateImageFromLatex();
             if (!Directory.Exists(_questao.idPublicationNavigation.FolderPath))
                 Directory.CreateDirectory(_questao.idPublicationNavigation.FolderPath);

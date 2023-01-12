@@ -104,7 +104,7 @@ namespace KnowChico.Controls.Publicações
             //MessageBox.Show("asd");
             if (GlobalVariables.LatexEditorAtual != null)
             {
-                TextEditorEx ed = (TextEditorEx)CurrentControl.Global;
+                TextEditorEx ed = (TextEditorEx)GlobalVariables.LatexEditorAtual;
                 string ocr_text = GetTextFromCapture.GetText();
                 ocr_text = rxRemove.Replace(ocr_text,"");
                 ed.SelectedText= ocr_text;
