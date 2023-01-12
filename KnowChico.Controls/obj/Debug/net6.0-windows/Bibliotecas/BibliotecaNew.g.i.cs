@@ -106,7 +106,7 @@ namespace Bibliotecas {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/bibliotecas/bibliotecanew.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/bibliotecas/bibliotecanew.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Bibliotecas\BibliotecaNew.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

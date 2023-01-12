@@ -73,7 +73,8 @@ namespace KnowChico.Controls.Publicações {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/publica%c3%a7%c3%b5es/z_publicationwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/publica%c3%a7%c3%b5es/z_publicationwindow." +
+                    "xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Publicações\z_PublicationWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

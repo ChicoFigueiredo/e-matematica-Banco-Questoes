@@ -11,6 +11,8 @@ namespace KnowChico.DB.BancoQuestoes
     {
         public static dbBancoQuestoes dbQuestionShared = null;
         public static string PathRoot { get; set; } = null;
+        
+        public dbBancoQuestoes(DbContextOptionsBuilder dbContextOptionsBuilder) { this.Database.EnsureCreated(); }
 
         public dbBancoQuestoes(string fileName) : base((new DbContextOptionsBuilder<dbBancoQuestoes>()).UseSqlite(@$"Data Source={fileName};").Options)
         {
