@@ -7,6 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Windows - Cópia\**" />
+    <EmbeddedResource Remove="Windows - Cópia\**" />
+    <None Remove="Windows - Cópia\**" />
+    <Page Remove="Windows - Cópia\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Assets\Images\library.png" />
     <None Remove="Questoes\preview.png" />
   </ItemGroup>

@@ -1,1 +1,1 @@
-{"expect_ct":[],"sts":[{"expiry":1704250688.788969,"host":"OuKlWsMW1dkkbI1X/oi6o0Y95ZNSWnSoeaIXAEYPlv4=","mode":"force-https","sts_include_subdomains":true,"sts_observed":1672714688.788972}],"version":2}
+{"sts":[{"expiry":1714491500.114855,"host":"OuKlWsMW1dkkbI1X/oi6o0Y95ZNSWnSoeaIXAEYPlv4=","mode":"force-https","sts_include_subdomains":true,"sts_observed":1682955500.114859}],"version":2}

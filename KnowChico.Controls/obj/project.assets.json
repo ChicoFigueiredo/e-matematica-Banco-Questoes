@@ -9314,11 +9314,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
+      "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
       "projectName": "KnowChico.Controls",
-      "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
+      "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\KnowChico.Controls.csproj",
       "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-      "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.Controls\\obj\\",
+      "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -9340,14 +9340,14 @@
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
           "projectReferences": {
-            "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
-              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
+            "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+              "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
             },
-            "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj": {
-              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj"
+            "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj": {
+              "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj"
             },
-            "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj": {
-              "projectPath": "T:\\e-matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj"
+            "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj": {
+              "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\LatexRender5.csproj"
             }
           }
         }
@@ -9422,7 +9422,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
       }
     }
   }

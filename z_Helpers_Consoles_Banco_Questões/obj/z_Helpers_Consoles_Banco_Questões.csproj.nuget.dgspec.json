@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "T:\\e-matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj": {}
+    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj": {}
   },
   "projects": {
-    "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
+        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "projectName": "KnowChico.DB",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
+        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
+        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,11 +33,11 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
-              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj"
+              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
+                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj"
               },
-              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
+              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
               }
             }
           }
@@ -104,18 +104,18 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
+    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
+        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
         "projectName": "KnowChico.GhostscriptSharp",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
+        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\obj\\",
+        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -164,18 +164,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
+        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
         "projectName": "KnowChico.ToolKit",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
+        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\obj\\",
+        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -241,18 +241,18 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "T:\\e-matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj": {
+    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\e-matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj",
+        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj",
         "projectName": "z_Helpers_Consoles_Banco_Questões",
-        "projectPath": "T:\\e-matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj",
+        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\z_Helpers_Consoles_Banco_Questões.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\e-matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\obj\\",
+        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\z_Helpers_Consoles_Banco_Questões\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -274,11 +274,11 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
-              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
+              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj"
               },
-              "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
-                "projectPath": "T:\\e-matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
+              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
               }
             }
           }
@@ -322,7 +322,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -10,3 +10,15 @@ T:\e-matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6
 T:\e-matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\refint\KnowChico.GhostscriptSharp.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\ref\KnowChico.GhostscriptSharp.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\bin\Debug\net6.0\KnowChico.GhostscriptSharp.deps.json
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\bin\Debug\net6.0\KnowChico.GhostscriptSharp.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\bin\Debug\net6.0\KnowChico.GhostscriptSharp.pdb
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.csproj.AssemblyReference.cache
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.GeneratedMSBuildEditorConfig.editorconfig
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.AssemblyInfoInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.AssemblyInfo.cs
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.csproj.CoreCompileInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\refint\KnowChico.GhostscriptSharp.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.pdb
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\ref\KnowChico.GhostscriptSharp.dll

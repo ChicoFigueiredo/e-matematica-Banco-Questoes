@@ -18,7 +18,7 @@ namespace KnowChico.Controls.Calibre
     /// </summary>
     public partial class CalibreBooksControl : UserControl
     {
-        private dbAppConfigs db = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
+        private dbAppConfigs db = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); 
         public dbCalibre dbCalibreConn { get; set; } //= DBModels.CreatedbCalibreContext();
 
         private ObservableCollection<books> ListFull;

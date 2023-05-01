@@ -25,7 +25,7 @@ namespace KnowChico.Controls.Calibre
     /// </summary>
     public partial class CalibreBooksWindow : Window
     {
-        dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
+        //dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
         BibliotecasCalibre CalibreLibrary;
 
         public CalibreBooksWindow(BibliotecasCalibre calibre = null)
@@ -33,8 +33,8 @@ namespace KnowChico.Controls.Calibre
             InitializeComponent();
             if (calibre != null)
                 CalibreLibrary = calibre;
-            else
-                CalibreLibrary = dbConf.BibliotecasCalibres.FirstOrDefault();
+            //else
+            //    CalibreLibrary = dbConf.BibliotecasCalibres.FirstOrDefault();
 
             dbCalibre CalibreConn = new(CalibreLibrary.FullPath); //DBModels.CreatedbCalibreContext(CalibreLibrary.FullPath);
 
