@@ -225,6 +225,9 @@ namespace KnowChico.Controls.Publicações
                 if (DataContext is Publication)
                 {
                     Publication deleteRow = (Publication)DataContext;
+                    dbBancoQuestoes _db = deleteRow.dbQuestoes;
+                    _db.Publication.Remove(deleteRow);
+                    _db.SaveChanges();
                     DataChildren.PublicationList.Remove(deleteRow);
 
                 }

@@ -70,7 +70,6 @@
             <Separator Margin="0,20,0,0"/>
             <Separator/>
             <TextBlock>Correção/Comentário:</TextBlock>
-            <TextBox Text="{Binding latexResposta, Mode=TwoWay}"/>
             <latex:TextEditorEx
                         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
                         x:Name="QuestaoCorrecao"

@@ -223,8 +223,10 @@ namespace KnowChico.Controls.Publicações
             Publication p = (Publication)DataContext;
 
             p.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
-            if (((LinkedDataGrid.SelectedItem as Publication).FolderPath ?? "") == "")
-                MessageBox.Show("Pasta da publicação com erro");
+            if (((LinkedDataGrid.SelectedItem as Publication)?.FolderPath ?? "") == "")
+                //MessageBox.Show("Pasta da publicação com erro");
+                Console.Write("Pasta da publicação com erro");
+
             CallSaveChanges?.Invoke(sender, e);
         }
 

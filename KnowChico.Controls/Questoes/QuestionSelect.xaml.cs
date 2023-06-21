@@ -43,7 +43,8 @@ namespace KnowChico.Controls.Questoes
                 { TiposQuestoes.Capitulo, new tpQuestoes { apelido = "Capítulo", nextTipo = TiposQuestoes.Seção, numeracao = TiposNumeracao.Romana } },
                 { TiposQuestoes.Seção, new tpQuestoes { apelido = "Seção", nextTipo = TiposQuestoes.SubSeção, numeracao = TiposNumeracao.Romana } },
                 { TiposQuestoes.SubSeção, new tpQuestoes { apelido = "SubSeção", nextTipo = TiposQuestoes.SubSubSeção, numeracao = TiposNumeracao.Romana } },
-                { TiposQuestoes.SubSubSeção, new tpQuestoes { apelido = "SubSubSeção", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } }
+                { TiposQuestoes.SubSubSeção, new tpQuestoes { apelido = "SubSubSeção", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } },
+                { TiposQuestoes.Com_5_Alternativas, new tpQuestoes { apelido = "5 Alternativas", nextTipo = TiposQuestoes.Com_5_Alternativas, numeracao = TiposNumeracao.Normal } }
             };
 
 
@@ -215,13 +216,20 @@ namespace KnowChico.Controls.Questoes
                     if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
                     {
                         tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
-                        q.Tipo_Questao = questaoPai.Nivel == 0 ? questaoPai.Tipo_Questao : questaoPai.Filhos.Count == 0 ? nv.nextTipo : questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
-                        q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoPai.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
-                        q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
-                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
+                        q.Tipo_Questao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Questao : questaoPai.Filhos.Count == 0 ? nv.nextTipo : questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
+                        q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
+                        q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        string apel = questaoPai.Nivel == 0 ? questaoSelecionada.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
+                        string num = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
                         apel = apel.Replace(num, "").Trim();
-                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+                        int num_proximo = -1;
+                        int.TryParse(num, out num_proximo);
+                        if (num_proximo >= 0)
+                            num = (num_proximo + 1).ToString();
+
+                        //q.Apelido = $"{apel} {q.Numeracao_Original}";
+                        q.Apelido = $"{apel} {num}";
+                        q.Numeracao_Original = num;
                     }
                     else
                     {

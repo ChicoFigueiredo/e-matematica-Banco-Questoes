@@ -45,8 +45,8 @@ namespace KnowChico.DB.BancoQuestoes
                 if (value != AuthorTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringAuthor = value.Split(", ").ToList<string>();
-                    List<PublicationAuthor> ListOfDBAuthor = this.PublicationAuthor.ToList();
-                    ListOfDBAuthor.ForEach(e =>
+                    List<PublicationAuthor> ListOfDBAuthor = this.PublicationAuthor?.ToList();
+                    ListOfDBAuthor?.ForEach(e =>
                     {
                         if (!ListOfStringAuthor.Contains(e.idAuthorNavigation.AuthorName))
                         {
@@ -57,7 +57,7 @@ namespace KnowChico.DB.BancoQuestoes
                     });
                     ListOfStringAuthor.ForEach(aut =>
                     {
-                        PublicationAuthor pa = this.PublicationAuthor.Where(w => w.idAuthorNavigation.AuthorName == aut).FirstOrDefault();
+                        PublicationAuthor pa = this.PublicationAuthor?.Where(w => w.idAuthorNavigation.AuthorName == aut).FirstOrDefault();
                         if(pa == null)
                         {
                             Author a = dbQuestoes.Author.Where(w => w.AuthorName == aut).FirstOrDefault();
@@ -69,11 +69,14 @@ namespace KnowChico.DB.BancoQuestoes
                                 dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                             }
 
-                            pa = new PublicationAuthor();
-                            pa.idAuthor = a.idAuthor;
-                            pa.idPublication = this.idPublication;
-                            dbQuestoes.Entry(pa).State = EntityState.Added;
-                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                            if (this.idPublication > 0)
+                            {
+                                pa = new PublicationAuthor();
+                                pa.idAuthor = a.idAuthor;
+                                pa.idPublication = this.idPublication;
+                                dbQuestoes.Entry(pa).State = EntityState.Added;
+                                dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                            }
                         }
                     });
                     _AuthorTextList = value;
@@ -104,8 +107,8 @@ namespace KnowChico.DB.BancoQuestoes
                 if (value != TagsTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringTag = value.Split(", ").ToList<string>();
-                    List<PublicationTag> ListOfDBTag = this.PublicationTag.ToList();
-                    ListOfDBTag.ForEach(e =>
+                    List<PublicationTag> ListOfDBTag = this.PublicationTag?.ToList();
+                    ListOfDBTag?.ForEach(e =>
                     {
                         if (!ListOfStringTag.Contains(e.idTagNavigation.TagName))
                         {
@@ -116,7 +119,7 @@ namespace KnowChico.DB.BancoQuestoes
                     });
                     ListOfStringTag.ForEach(tag =>
                     {
-                        PublicationTag pa = this.PublicationTag.Where(w => w.idTagNavigation.TagName == tag).FirstOrDefault();
+                        PublicationTag pa = this.PublicationTag?.Where(w => w.idTagNavigation.TagName == tag).FirstOrDefault();
                         if (pa == null)
                         {
                             Tag t = dbQuestoes.Tag.Where(w => w.TagName == tag).FirstOrDefault();
@@ -164,8 +167,8 @@ namespace KnowChico.DB.BancoQuestoes
                 if (value != PublisherTextList && dbQuestoes != null)
                 {
                     List<String> ListOfStringPublisher = value.Split(", ").ToList<string>();
-                    List<PublicationPublisher> ListOfDBPublisher = this.PublicationPublisher.ToList();
-                    ListOfDBPublisher.ForEach(e =>
+                    List<PublicationPublisher> ListOfDBPublisher = this.PublicationPublisher?.ToList();
+                    ListOfDBPublisher?.ForEach(e =>
                     {
                         if (!ListOfStringPublisher.Contains(e.idPublisherNavigation.PublisherName))
                         {
@@ -174,9 +177,9 @@ namespace KnowChico.DB.BancoQuestoes
                             dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                         }
                     });
-                    ListOfStringPublisher.ForEach(publ =>
+                    ListOfStringPublisher?.ForEach(publ =>
                     {
-                        PublicationPublisher pp = this.PublicationPublisher.Where(w => w.idPublisherNavigation.PublisherName == publ).FirstOrDefault();
+                        PublicationPublisher pp = this.PublicationPublisher?.Where(w => w.idPublisherNavigation.PublisherName == publ).FirstOrDefault();
                         if (pp == null)
                         {
                             Publisher p = dbQuestoes.Publisher.Where(w => w.PublisherName == publ).FirstOrDefault();
@@ -233,9 +236,16 @@ namespace KnowChico.DB.BancoQuestoes
                 {
                     File.CreateSymbolicLink(coverLink,this.CoverPath);
                 } 
-                catch 
+                catch
                 {
-                    File.Copy(this.CoverPath, coverLink);
+                    try
+                    {
+                        File.Copy(this.CoverPath, coverLink);
+                    }
+                    catch
+                    {
+
+                    }
                 }
             }
                 
@@ -308,10 +318,11 @@ namespace KnowChico.DB.BancoQuestoes
                     if ((authors ?? "") != "")
                         np.AuthorTextList = authors;
                     else
-                        np.AuthorTextList = "";
+                        np.AuthorTextList = "Sem Nome";
 
                     db.Publication.Add(np);
                     db.SaveChanges();
+
                     DirectoryEx.CreateDirectoryRecursively(np.PublicationPath);
                     np.Path = np.PublicationPath;
                     np.CoverPath = System.IO.Path.Combine(np.Path, "cover.png");
