@@ -73,6 +73,12 @@ namespace KnowChico.App
 
             dbAppConfigs dbAdminConfigs = GlobalVariables.serviceProvider.GetService<dbAppConfigs>();
 
+            if (true)
+            {
+                winInsertImages wi = new();
+                wi.ShowDialog();
+            }
+
             var mainWindow = GlobalVariables.serviceProvider.GetService<KnowChicoAppWindow>();
             mainWindow.Show();
         }
