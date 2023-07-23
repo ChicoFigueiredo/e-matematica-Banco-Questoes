@@ -49,15 +49,15 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Arquivo:" Grid.Column="0" Grid.Row="0" />
+            <TextBlock Text="Arquivo:" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" />
             <TextBox
                 x:Name="txtFileName"
-                Grid.Row="0" Grid.Column="1" 
+                Grid.Row="0" Grid.Column="1" Margin="2" FontWeight="Bold" Foreground="{StaticResource MaterialDesignLightForeground}"
                 />
             <Button 
                 x:Name="btnLocal"
                 Grid.Row="0" Grid.Column="2" Height="25"
-                VerticalContentAlignment="Top" Padding="20 0 20 0"
+                VerticalContentAlignment="Top" Padding="20 0 20 0" Margin="2"
                 >...
             </Button>
         </Grid>
@@ -79,8 +79,10 @@
                     Grid.Row="0" Grid.Column="0" Margin="2" 
                     VerticalContentAlignment="Top" HorizontalContentAlignment="Stretch"
                     IsChecked="True"
+                    Checked="Opções_Graficas_Radiobutton_Checked" Unchecked="Opções_Graficas_Radiobutton_Checked"
                     >
-                    <Grid  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <Grid   x:Name="griditemLarguraAltura"
+                        VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -93,19 +95,37 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0" Margin="2" >Largura/altura</TextBlock>
-                        <CheckBox  x:Name="chkLargura" Grid.Row="0" Grid.Column="1" Margin="2" IsChecked="True">largura:</CheckBox>
+                        <CheckBox  
+                            x:Name="chkLargura" 
+                            Grid.Row="0" Grid.Column="1" Margin="2" IsChecked="True"
+                            Checked="chkLargura_Checked" Unchecked="chkLargura_Checked"
+                            >largura:</CheckBox>
                         <TextBox   x:Name="txtLargura" Grid.Row="0" Grid.Column="2" Margin="2" Text="0.95" TextChanged="txtLarguraAltura_TextChanged" />
-                        <ComboBox  x:Name="cbLargura"  Grid.Row="0" Grid.Column="3" Margin="2" >
-                            <ComboBoxItem IsSelected="True">\linewidht</ComboBoxItem>
+                        <ComboBox  
+                            x:Name="cbLargura"  
+                            Grid.Row="0" Grid.Column="3" Margin="2" 
+                            DropDownClosed="cbAltura_DropDownClosed"
+                            SelectionChanged="cbAlturaLargura_SelectionChanged"
+                            >
+                            <ComboBoxItem IsSelected="True">\linewidth</ComboBoxItem>
                             <ComboBoxItem                  >mm</ComboBoxItem>
                             <ComboBoxItem                  >cm</ComboBoxItem>
                             <ComboBoxItem                  >pt</ComboBoxItem>
                         </ComboBox>
 
-                        <CheckBox  x:Name="chkAltura" Grid.Row="1" Grid.Column="1" Margin="2" >altura:</CheckBox>
+                        <CheckBox  
+                            x:Name="chkAltura" 
+                            Grid.Row="1" Grid.Column="1" Margin="2" 
+                            Checked="chkAltura_Checked" Unchecked="chkAltura_Checked"
+                            >altura:</CheckBox>
                         <TextBox   x:Name="txtAltura" Grid.Row="1" Grid.Column="2" Margin="2" />
-                        <ComboBox  x:Name="cbAltura"  Grid.Row="1" Grid.Column="3" Margin="2" >
-                            <ComboBoxItem IsSelected="True">\linewidht</ComboBoxItem>
+                        <ComboBox  
+                            x:Name="cbAltura"  
+                            Grid.Row="1" Grid.Column="3" Margin="2" 
+                            DropDownClosed="cbAltura_DropDownClosed"
+                            SelectionChanged="cbAlturaLargura_SelectionChanged"
+                            >
+                            <ComboBoxItem IsSelected="True">\textheight</ComboBoxItem>
                             <ComboBoxItem                  >mm</ComboBoxItem>
                             <ComboBoxItem                  >cm</ComboBoxItem>
                             <ComboBoxItem                  >pt</ComboBoxItem>
@@ -116,9 +136,11 @@
                 <RadioButton
                     x:Name="grpitemUserDefined" 
                     Grid.Row="1" Grid.Column="0" Margin="2"
-                    VerticalContentAlignment="Top" HorizontalContentAlignment="Stretch"                    
+                    VerticalContentAlignment="Top" HorizontalContentAlignment="Stretch" Cursor=""                    
+                    Checked="Opções_Graficas_Radiobutton_Checked" Unchecked="Opções_Graficas_Radiobutton_Checked"
                     >
-                    <Grid  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <Grid  x:Name="gridItemUserDefined"
+                        VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
@@ -209,15 +231,16 @@
                 <TextBlock Grid.Row="4" Grid.Column="0" Margin="2" VerticalAlignment="Center"
                            Text="Posição:" />
                 <TextBox  x:Name="txtPosicao"  
+                          KeyDown="txtPosicao_KeyDown" 
                            Grid.Row="4" Grid.Column="1" Margin="2"/>
     
                 <WrapPanel Grid.Row="5" Grid.Column="1" Margin="2" Orientation="Horizontal">
-                    <CheckBox x:Name="chkPosicaoTopo"              Margin="2" MinWidth="100">Topo</CheckBox>
-                    <CheckBox x:Name="chkPosicaoBase"              Margin="2" MinWidth="100">Base</CheckBox>
-                    <CheckBox x:Name="chkPosicaoPagina"            Margin="2" MinWidth="100">Página</CheckBox>
-                    <CheckBox x:Name="chkPosicaoAqui"              Margin="2" MinWidth="100">Aqui</CheckBox>
-                    <CheckBox x:Name="chkPosicaoAquiH"             Margin="2" MinWidth="100">AQUI (H)</CheckBox>
-                    <CheckBox x:Name="chkPosicaoIgnorarParametros" Margin="2" MinWidth="100">Ignorar parâmetros internos de layout</CheckBox>
+                    <CheckBox x:Name="chkPosicaoTopo"              Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >Topo</CheckBox>
+                    <CheckBox x:Name="chkPosicaoBase"              Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >Base</CheckBox>
+                    <CheckBox x:Name="chkPosicaoPagina"            Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >Página</CheckBox>
+                    <CheckBox x:Name="chkPosicaoAqui"              Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >Aqui</CheckBox>
+                    <CheckBox x:Name="chkPosicaoAquiH"             Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >AQUI (H)</CheckBox>
+                    <CheckBox x:Name="chkPosicaoIgnorarParametros" Margin="2" MinWidth="100" Checked="CheckPosição_Checked" Unchecked="CheckPosição_Checked" >Ignorar parâmetros internos de layout</CheckBox>
                 </WrapPanel>
 
                 <CheckBox x:Name="chkCombinar2Colunas" 
@@ -237,19 +260,22 @@
               Content="Cancelar"
                 />
             <Button
-              Style="{StaticResource MaterialDesignRaisedButton}"
-              Width="100" Margin="0 5 5 5"
-              ToolTip="Insere a imagem no documento"
-              Content="Ok"
+                x:Name="btnOk"
+                Style="{StaticResource MaterialDesignRaisedButton}"
+                Width="100" Margin="0 5 5 5"
+                ToolTip="Insere a imagem no documento"
+                Content="Ok"
+                Click="btnOk_Click"
                 />
 
             <Button
+                x:Name="btnCancelar"
                 Style="{StaticResource MaterialDesignPaperButton}"
                 Width="200" Margin="5 5 0 5" 
                 ToolTip="Salvar esses parâmetros como padrão"
                 Content="Salvar como padrão"
                 HorizontalAlignment="Right"
-               
+                Click="btnCancelar_Click"
                 />
         </DockPanel>
     </Grid>
