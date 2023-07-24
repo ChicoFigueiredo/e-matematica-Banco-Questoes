@@ -159,6 +159,7 @@ namespace KnowChico.Controls.Latex
             LoadAutoCompleteList();
             GenerateToolbar();
             
+
             TextArea.TextEntering += TexEditorEx_TextArea_TextEntering;
             TextArea.TextEntered += TexEditorEx_TextArea_TextEntered;
             TextArea.KeyDown += TexEditorEx_TextArea_KeyDown;

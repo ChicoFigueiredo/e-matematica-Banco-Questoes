@@ -46,7 +46,7 @@ namespace KnowChico.Controls.Questoes
 
             watcher.Changed += OnWatchFile;
             watcher.Created += OnWatchFile; 
-            this.KeyDown += OnKeyDown;
+            this.PreviewKeyDown += OnKeyDown;
         }
 
 
@@ -207,10 +207,13 @@ namespace KnowChico.Controls.Questoes
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.A)
+            if (e.Key == Key.V)
             {
                 if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+                {
                     MessageBox.Show("Gotcha Ctrl+A");
+                    e.Handled = true;
+                }
                 MessageBox.Show("Gotcha A");
             }
         }
