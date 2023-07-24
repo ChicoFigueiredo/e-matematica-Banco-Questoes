@@ -17,6 +17,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using KnowChico.Controls;
+using Microsoft.VisualBasic.Devices;
+using Keyboard = System.Windows.Input.Keyboard;
 
 namespace KnowChico.Controls.Questoes
 {
@@ -44,7 +46,7 @@ namespace KnowChico.Controls.Questoes
 
             watcher.Changed += OnWatchFile;
             watcher.Created += OnWatchFile; 
-
+            this.KeyDown += OnKeyDown;
         }
 
 
@@ -200,6 +202,16 @@ namespace KnowChico.Controls.Questoes
                 selNumeracao.ItemsSource = db?.Questoes_Numeracao.ToList<Questoes_Numeracao>();
                 selNumeracao.SelectedValuePath = "Numeracao";
                 selNumeracao.DisplayMemberPath = "Apelido_Numeracao";
+            }
+        }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.A)
+            {
+                if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+                    MessageBox.Show("Gotcha Ctrl+A");
+                MessageBox.Show("Gotcha A");
             }
         }
     }

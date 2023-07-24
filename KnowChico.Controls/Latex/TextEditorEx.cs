@@ -158,7 +158,7 @@ namespace KnowChico.Controls.Latex
         {
             LoadAutoCompleteList();
             GenerateToolbar();
-
+            
             TextArea.TextEntering += TexEditorEx_TextArea_TextEntering;
             TextArea.TextEntered += TexEditorEx_TextArea_TextEntered;
             TextArea.KeyDown += TexEditorEx_TextArea_KeyDown;
@@ -357,15 +357,23 @@ namespace KnowChico.Controls.Latex
                 {
                         listToolBarShotCurts[e.Key.ToString().Last().ToString().ToUpper()].RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                 }
-                else if (e.Key == Key.V && ((Keyboard.Modifiers & (ModifierKeys.Control)) == (ModifierKeys.Control) || (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) == (ModifierKeys.Control | ModifierKeys.Shift)))
+                else if (e.Key == Key.V && ((Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt)) == (ModifierKeys.Control | ModifierKeys.Alt)))
                 {
                     OCR_Get ocr = new OCR_Get();
                     string textOCR = ocr.GetOCRString();
-                    if ((textOCR??"").Trim() != "")
+                    if ((textOCR ?? "").Trim() != "")
                     {
                         TextArea ta = (TextArea)sender;
                         ta.Selection.ReplaceSelectionWithText(textOCR);
                     }
+                }
+                else if (e.Key == Key.V && ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control || (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) == (ModifierKeys.Control | ModifierKeys.Shift)))
+                {
+                    //if (Clipboard.ContainsImage())
+                    //{
+                    //    winInsertImages insImg = new();
+                    //    insImg.ShowDialog();
+                    //}
                 }
                 //else if (e.Key == Key.PrintScreen && ((Keyboard.Modifiers & ModifierKeys.Windows) == ModifierKeys.Windows))
                 else if (e.Key == Key.F12)
@@ -380,6 +388,7 @@ namespace KnowChico.Controls.Latex
                 }
             }
             Trace.WriteLine(e.Key.ToString()+ " - " + e.KeyboardDevice.Modifiers.ToString() );
+            e.Handled = false;
             return;
         }
         #endregion
