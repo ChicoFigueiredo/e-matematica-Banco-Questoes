@@ -1,4 +1,5 @@
-﻿using System;
+﻿using KnowChico.DB.BancoQuestoes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -17,12 +18,26 @@ namespace KnowChico.Controls
     /// </summary>
     public partial class winInsertImages : Window
     {
+        private Questao _q;
+
         public winInsertImages()
         {
             InitializeComponent();
             txtLarguraAltura_TextChanged(this, null);
             Opções_Graficas_Radiobutton_Checked(this, null);
+            cbPosicaoLegenda_DropDownClosed(this, null);
         }
+
+        public winInsertImages(Questao questao, BitmapSource img) : this()
+        {
+            imgPreview.Source = img;
+            _q = questao;
+            //this.txtFileName.Text = $"{_q.QuestionPath.Replace("\\","/")}/images/clipboard_{DateTime.Now.ToString("yyyy.MM.dd.HH.mm.ffffff")}.png";
+            this.txtFileName.Text = $"./images/clipboard_{DateTime.Now.ToString("yyyy.MM.dd.HH.mm.ffffff")}.png";
+
+        }
+
+
 
         private void chkInserirEmAmbienteFigure_Checked(object sender, RoutedEventArgs e)
         {
@@ -144,6 +159,31 @@ namespace KnowChico.Controls
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void cbPosicaoLegenda_DropDownClosed(object sender, EventArgs e)
+        {
+            if (cbPosicaoLegenda != null)
+            {
+                if (cbPosicaoLegenda.Text.Contains("Sem Legenda"))
+                {
+                    if (txtLegendaCurta != null)
+                        txtLegendaCurta.IsEnabled = false;
+
+                    if (txtLegendaLonga != null)
+                        txtLegendaLonga.IsEnabled = false;
+
+                } else
+                {
+
+                    if (txtLegendaCurta != null)
+                        txtLegendaCurta.IsEnabled = true;
+
+                    if (txtLegendaLonga != null)
+                        txtLegendaLonga.IsEnabled = true;
+
+                }
+            }
         }
     }
 }

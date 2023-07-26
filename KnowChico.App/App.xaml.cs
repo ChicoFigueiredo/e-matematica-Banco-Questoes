@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -16,6 +17,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Markup;
+using System.Windows.Media.Imaging;
 
 namespace KnowChico.App
 {
@@ -75,7 +77,8 @@ namespace KnowChico.App
 
             if (false)
             {
-                winInsertImages wi = new();
+                BitmapSource img = Clipboard.GetImage();
+                winInsertImages wi = new(null,img);
                 wi.ShowDialog();
             }
 

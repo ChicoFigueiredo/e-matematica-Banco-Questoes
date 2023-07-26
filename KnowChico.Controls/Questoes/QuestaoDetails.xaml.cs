@@ -19,6 +19,7 @@ using System.Windows.Shapes;
 using KnowChico.Controls;
 using Microsoft.VisualBasic.Devices;
 using Keyboard = System.Windows.Input.Keyboard;
+using KnowChico.Controls.Latex;
 
 namespace KnowChico.Controls.Questoes
 {
@@ -211,7 +212,17 @@ namespace KnowChico.Controls.Questoes
             {
                 if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
                 {
-                    MessageBox.Show("Gotcha Ctrl+A");
+                    if (Clipboard.ContainsImage())
+                    {
+                        if (DataContext is Questao)
+                        {
+                            Questao question = (Questao)DataContext;
+                            BitmapSource img = Clipboard.GetImage();
+                            winInsertImages wi = new(question,img);
+                            // GlobalVariables.LatexEditorAtual?.LostFocus;
+                            wi.ShowDialog();
+                        }
+                    }
                     e.Handled = true;
                 }
                 MessageBox.Show("Gotcha A");

@@ -171,6 +171,7 @@ namespace KnowChico.Controls.Latex
                 ToolbarControlPopup.IsOpen = true;
                 currentTextEditorArea = this;
                 CurrentControl.Global = this;
+                GlobalVariables.LatexEditorAtual = this;
             };
             this.LostFocus += (s, e) => {
                 Debug.WriteLine("lost");
@@ -188,9 +189,6 @@ namespace KnowChico.Controls.Latex
                     CurrentControl.Global = null;
             };
 
-            this.GotFocus += (s, e) =>{
-                GlobalVariables.LatexEditorAtual = this;
-            };
         }
 
         Panel getParentGrid(FrameworkElement c)

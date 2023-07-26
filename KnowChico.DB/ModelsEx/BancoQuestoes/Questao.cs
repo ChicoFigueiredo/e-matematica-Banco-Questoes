@@ -54,7 +54,10 @@ namespace KnowChico.DB.BancoQuestoes
         public ObservableCollection<Questao> FilhosWatch => new ObservableCollection<Questao>(this.InverseIdQuestao_PaiNavigation);
 
         [NotMapped]
-        public string PreviewPNGPath { get => System.IO.Path.Combine(this.idPublicationNavigation.FolderPath, $"idQuestion{this.IdQuestao}","preview.png"); }
+        public string PreviewPNGPath { get => System.IO.Path.Combine(this.idPublicationNavigation.FolderPath, $"idQuestion{this.IdQuestao}", "preview.png"); }
+
+        [NotMapped]
+        public string QuestionPath { get => System.IO.Path.Combine(this.idPublicationNavigation.FolderPath, $"idQuestion{this.IdQuestao}"); }
 
         private int _Quantidade_Itens = 0;
         [NotMapped]
