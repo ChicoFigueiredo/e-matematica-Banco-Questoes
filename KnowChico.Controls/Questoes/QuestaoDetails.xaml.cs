@@ -219,13 +219,15 @@ namespace KnowChico.Controls.Questoes
                             Questao question = (Questao)DataContext;
                             BitmapSource img = Clipboard.GetImage();
                             winInsertImages wi = new(question,img);
-                            // GlobalVariables.LatexEditorAtual?.LostFocus;
-                            wi.ShowDialog();
+                            string _pic = wi.GetPictureFromClipboard();
+                            if (_pic != "") 
+                            {
+                                GlobalVariables.LatexEditorAtual.AppendText($"\n\n{_pic}\n\n");
+                                e.Handled = true;
+                            }
                         }
                     }
-                    e.Handled = true;
                 }
-                MessageBox.Show("Gotcha A");
             }
         }
     }

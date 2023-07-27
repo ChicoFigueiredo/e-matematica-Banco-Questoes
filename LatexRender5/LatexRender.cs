@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Threading.Channels;
 using LatexRender5.Queue;
 using KnowChico.DB.BancoQuestoes;
+using System.Windows;
 
 namespace Chico.Latex
 {
@@ -57,6 +58,23 @@ namespace Chico.Latex
 
         public async Task GenerateLatexPreview(bool WithResponse = true)
         {
+            __generateTempFolder();
+            if (Directory.Exists(Path.Combine(_questao.QuestionPath,"images")) )
+            {
+                try
+                {
+                    DirectoryInfo d = new(Path.Combine(_questao.QuestionPath, "images"));
+                    string _pathTempImages = Path.Combine(tempDirectory, "images");
+                    Directory.CreateDirectory(_pathTempImages);
+                    d.GetFiles().ToList().ForEach(f => f.CopyTo(Path.Combine(_pathTempImages,f.Name))); 
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+
+            }
+
             if (_questao.Tipo_Questao == TiposQuestoes.Grupo_de_Questões ||
                 _questao.Tipo_Questao == TiposQuestoes.Com_5_Alternativas )
             {
@@ -159,7 +177,6 @@ namespace Chico.Latex
                     {
                         try
                         {
-                            __generateTempFolder();
                             DirectoryInfo di = new DirectoryInfo(tempDirectory);
                             di.GetFiles().ToList().ForEach(f => f.Delete());
 

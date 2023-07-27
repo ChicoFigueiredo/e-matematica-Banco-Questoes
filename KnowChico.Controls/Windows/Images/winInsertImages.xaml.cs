@@ -1,6 +1,7 @@
 ﻿using KnowChico.DB.BancoQuestoes;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Path = System.IO.Path;
 
 namespace KnowChico.Controls
 {
@@ -19,6 +21,7 @@ namespace KnowChico.Controls
     public partial class winInsertImages : Window
     {
         private Questao _q;
+        private BitmapSource _image;
 
         public winInsertImages()
         {
@@ -30,14 +33,40 @@ namespace KnowChico.Controls
 
         public winInsertImages(Questao questao, BitmapSource img) : this()
         {
-            imgPreview.Source = img;
+            _image = img;
+            imgPreview.Source = _image;
             _q = questao;
             //this.txtFileName.Text = $"{_q.QuestionPath.Replace("\\","/")}/images/clipboard_{DateTime.Now.ToString("yyyy.MM.dd.HH.mm.ffffff")}.png";
-            this.txtFileName.Text = $"./images/clipboard_{DateTime.Now.ToString("yyyy.MM.dd.HH.mm.ffffff")}.png";
+            this.txtFileName.Text = $"images/clipboard_{DateTime.Now.ToString("yyyy.MM.dd.HH.mm.ffffff")}.png";
 
         }
 
+        public string GetPictureFromClipboard()
+        {
+            string _pic = PictureLatex;
+            if (Clipboard.ContainsImage() && imgPreview.Source == null)
+            {
+                _image = Clipboard.GetImage();
+                imgPreview.Source = _image;
+            }
+            
+            if (this.ShowDialog() == true)
+            {
+                if (!Directory.Exists(Path.Combine(_q.QuestionPath.Replace("\\", "/"),"images")))
+                    Directory.CreateDirectory(Path.Combine(_q.QuestionPath.Replace("\\", "/"), "images"));
 
+                string filePath = $"{_q.QuestionPath.Replace("\\", "/")}/{this.txtFileName.Text}";
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    BitmapEncoder encoder = new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(_image));
+                    encoder.Save(fileStream);
+                }
+                return _pic;
+            }
+
+            return "";
+        }
 
         private void chkInserirEmAmbienteFigure_Checked(object sender, RoutedEventArgs e)
         {
@@ -153,7 +182,8 @@ namespace KnowChico.Controls
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(PictureLatex);
+            this.DialogResult = true;
+            this.Close();
         }
 
         private void btnCancelar_Click(object sender, RoutedEventArgs e)
