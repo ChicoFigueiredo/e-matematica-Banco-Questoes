@@ -157,7 +157,7 @@ namespace KnowChico.Controls
         {
             get
             {
-                string ___temp = "";
+                string ___temp = "\n\n";
                 ___temp += $"\\begin{{figure{ (chkInserirEmAmbienteFigure.IsChecked == true ? (chkCombinar2Colunas.IsChecked == true ? "*" : "") : "") }}}[";
                 
                 CheckPosição_Checked(this, null);
@@ -171,12 +171,15 @@ namespace KnowChico.Controls
 
                 if (chkInserirEmAmbienteFigure.IsChecked == true)
                 {
-                    ___temp += $"     \\caption[{txtLegendaCurta.Text}]{{{txtLegendaLonga.Text}}}\n";
-                    ___temp += $"     \\label{{{txtRotulo.Text}}}\n";
+                    if (!cbPosicaoLegenda.Text.Contains("Sem Legenda") && (txtLegendaCurta.Text.Trim().Length > 0 || txtLegendaLonga.Text.Trim().Length > 0)) 
+                        ___temp += $"     \\caption[{txtLegendaCurta.Text}]{{{txtLegendaLonga.Text}}}\n";
+
+                    if (!cbPosicaoLegenda.Text.Contains("Sem Legenda") && txtRotulo.Text.Trim().Length > 0)
+                        ___temp += $"     \\label{{{txtRotulo.Text}}}\n";
                 }
                 ___temp += $"\\end{{figure{(chkInserirEmAmbienteFigure.IsChecked == true ? (chkCombinar2Colunas.IsChecked == true ? "*" : "") : "")}}}";
 
-                return ___temp;
+                return ___temp + "\n\n";
             }
         }
 

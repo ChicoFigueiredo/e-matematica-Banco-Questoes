@@ -75,32 +75,18 @@ namespace Chico.Latex
 
             }
 
-            if (_questao.Tipo_Questao == TiposQuestoes.Grupo_de_Questões ||
-                _questao.Tipo_Questao == TiposQuestoes.Com_5_Alternativas )
+            switch (_questao.Tipo_Questao)
             {
-                List<Questao_Itens> itensQuestao = _questao.Questao_Itens.OrderBy(o => o.Ordem).ThenBy(o => o.IdQuestao).ToList();
+                case TiposQuestoes.Grupo_de_Questões:
+                case TiposQuestoes.Com_5_Alternativas:
+                    FormatQuestionGroup(WithResponse);
+                    break;
 
-                _Latex = "\\RaggedRight\n\n";
-                _Latex += _questao.latexQuestao + "\n\n" + @"\vspace{5mm}" + "\n\n";
-                itensQuestao.ForEach(i => {
-                    _Latex += i.Marcacao + ") " + i.latexItem + "\n\n";
-                });
-
-
-                if (WithResponse)
-                {
-                    _Latex += "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}";
-                    if (_questao.latexResposta?.Trim().Length> 0)
-                    {
-                        _Latex += _questao.latexResposta + "\n\n";
-                        _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
-                    }
-                    itensQuestao.ForEach(i => {
-                        if (i.latexResposta?.Trim().Length> 0)
-                            _Latex += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
-                    });
-                }
+                case TiposQuestoes.Discursiva:
+                    FormatDiscursive(WithResponse);
+                    break;
             }
+
 
             await GenerateImageFromLatex();
             if (!Directory.Exists(_questao.idPublicationNavigation.FolderPath))
@@ -120,6 +106,51 @@ namespace Chico.Latex
                 Console.WriteLine(ex.Message);
             }
         }
+
+
+        public void FormatQuestionGroup(bool WithResponse = true)
+        {
+            List<Questao_Itens> itensQuestao = _questao.Questao_Itens.OrderBy(o => o.Ordem).ThenBy(o => o.IdQuestao).ToList();
+
+            _Latex = "\\RaggedRight\n\n";
+            _Latex += _questao.latexQuestao + "\n\n" + @"\vspace{5mm}" + "\n\n";
+            itensQuestao.ForEach(i => {
+                _Latex += i.Marcacao + ") " + i.latexItem + "\n\n";
+            });
+
+
+            if (WithResponse)
+            {
+                _Latex += "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}";
+                if (_questao.latexResposta?.Trim().Length > 0)
+                {
+                    _Latex += _questao.latexResposta + "\n\n";
+                    _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                }
+                itensQuestao.ForEach(i => {
+                    if (i.latexResposta?.Trim().Length > 0)
+                        _Latex += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
+                });
+            }
+        }
+
+
+        public void FormatDiscursive(bool WithResponse = true)
+        {
+            _Latex = "\\RaggedRight\n\n";
+            _Latex += _questao.latexQuestao + "\n\n" + @"\vspace{5mm}" + "\n\n";
+
+            if (WithResponse)
+            {
+                _Latex += "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}";
+                if (_questao.latexResposta?.Trim().Length > 0)
+                {
+                    _Latex += _questao.latexResposta + "\n\n";
+                    _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                }
+            }
+        }
+
 
         private void __generateTempFolder()
         {

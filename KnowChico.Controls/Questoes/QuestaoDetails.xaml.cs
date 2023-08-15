@@ -220,9 +220,9 @@ namespace KnowChico.Controls.Questoes
                             BitmapSource img = Clipboard.GetImage();
                             winInsertImages wi = new(question,img);
                             string _pic = wi.GetPictureFromClipboard();
-                            if (_pic != "") 
+                            if (_pic != "")  
                             {
-                                GlobalVariables.LatexEditorAtual.AppendText($"\n\n{_pic}\n\n");
+                                GlobalVariables.LatexEditorAtual.AppendText(_pic);
                                 e.Handled = true;
                             }
                         }
