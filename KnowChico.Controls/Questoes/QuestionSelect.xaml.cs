@@ -221,15 +221,17 @@ namespace KnowChico.Controls.Questoes
                         q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
                         string apel = questaoPai.Nivel == 0 ? questaoSelecionada.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
                         string num = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
-                        apel = apel.Replace(num, "").Trim();
-                        int num_proximo = -1;
-                        int.TryParse(num, out num_proximo);
-                        if (num_proximo >= 0)
-                            num = (num_proximo + 1).ToString();
+                        apel = apel.Replace(num, q.Numeracao_Original).Trim();
+                        q.Apelido = $"{apel}";
+
+                        //int num_proximo = -1;
+                        //int.TryParse(num, out num_proximo);
+                        //if (num_proximo >= 0)
+                        //    num = (num_proximo + 1).ToString();
 
                         //q.Apelido = $"{apel} {q.Numeracao_Original}";
-                        q.Apelido = $"{apel} {num}";
-                        q.Numeracao_Original = num;
+                        //q.Apelido = $"{apel} {num}";
+                        //q.Numeracao_Original = num;
                     }
                     else
                     {
