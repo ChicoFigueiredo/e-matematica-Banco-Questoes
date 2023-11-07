@@ -1,8 +1,3 @@
-T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.csproj.AssemblyReference.cache
-T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.GeneratedMSBuildEditorConfig.editorconfig
-T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.AssemblyInfoInputs.cache
-T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.AssemblyInfo.cs
-T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.csproj.CoreCompileInputs.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
@@ -127,6 +122,11 @@ T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\K
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\KnowChico.ToolKit.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\bin\Debug\net6.0-windows\LatexRender5.pdb
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.csproj.AssemblyReference.cache
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.GeneratedMSBuildEditorConfig.editorconfig
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.AssemblyInfoInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.AssemblyInfo.cs
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.csproj.CoreCompileInputs.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.csproj.CopyComplete
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.dll
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\refint\zz_SandBox.dll

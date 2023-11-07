@@ -160,13 +160,13 @@ T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\Kn
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\refint\KnowChico.App.dll
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.pdb
 T:\e-matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\ref\KnowChico.App.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\x86\leptonica-1.80.0.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\x86\tesseract41.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\x64\leptonica-1.80.0.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\x64\tesseract41.dll
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\gsdll32.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\gsdll64.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\Debug\net6.0-windows\KnowChico.App.exe

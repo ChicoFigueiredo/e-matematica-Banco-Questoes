@@ -132,6 +132,7 @@ namespace KnowChico.DB.Calibre
                 PublicationDate = this.pubdate_datetime,
                 IncludeDate = this.timestamp_datetime,
                 LastModified = new DateTime(),
+                dbQuestoes = dbQuestion,
             };
             
             if (dbQuestion != null)

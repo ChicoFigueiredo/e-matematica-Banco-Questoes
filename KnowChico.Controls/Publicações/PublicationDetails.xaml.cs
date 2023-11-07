@@ -312,6 +312,9 @@ namespace KnowChico.Controls.Publicações
         private void _this_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             Publication pub = this.DataContext as Publication;
+            if (pub.dbQuestoes == null) {
+                throw new Exception("Cade o db?");
+            }
             AuthorLists = pub.dbQuestoes.Author.Select(s => s.AuthorName).ToList<string>();
             TagLists = pub.dbQuestoes.Tag.Select(s => s.TagName).ToList<string>();
             PublisherList = pub.dbQuestoes.Publisher.Select(s => s.PublisherName).ToList<string>();

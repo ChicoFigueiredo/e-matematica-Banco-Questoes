@@ -108,10 +108,10 @@
                         <Setter Property="Height" Value="25"/>
                     </Style>
                 </StackPanel.Resources>
-                <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnDelete_Click"  >
+                <Button x:Name="btnOpenPDF" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnOpenPDF_Click"  >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
-                        <MaterialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
-                        <TextBlock x:Name="btnDeleteText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
+                        <MaterialDesign:PackIcon Kind="OpenInNew" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock x:Name="btnOpenPDFText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Abrir</TextBlock>
                     </StackPanel>
                 </Button>
                 <Button x:Name="btnAddNew" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnAddNew_Click"   >
@@ -136,6 +136,12 @@
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                         <MaterialDesign:PackIcon x:Name="IconCancel" Kind="{Binding ElementName=_this, Path=CancelVisibility}" Padding="0" Margin="0" HorizontalAlignment="Left" Width="20" Height="20"/>
                         <TextBlock x:Name="btnCancelSalve" Text="{Binding ElementName=_this, Path=CancelText}" Foreground="#FF8522BD" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"  Visibility="{Binding ButtonsTextVisibility, ElementName=_this}"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnDelete" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Padding="0" Click="btnDelete_Click"  >
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
+                        <MaterialDesign:PackIcon Kind="Delete" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
+                        <TextBlock x:Name="btnDeleteText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Apagar</TextBlock>
                     </StackPanel>
                 </Button>
             </StackPanel>

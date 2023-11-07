@@ -114,7 +114,10 @@ namespace KnowChico.Controls.Calibre
             else
             {
                 gridbooks.ItemsSource = ListFull;
-                gridbooks.ScrollIntoView(currentItem);
+                if (currentItem != null)
+                {
+                    gridbooks.ScrollIntoView(currentItem);
+                }
             }
         }
 

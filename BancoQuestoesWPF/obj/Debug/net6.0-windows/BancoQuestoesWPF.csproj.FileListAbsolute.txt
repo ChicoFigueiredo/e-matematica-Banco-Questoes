@@ -174,13 +174,13 @@ T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.pdb
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\BancoQuestoesWPF.genruntimeconfig.cache
 T:\e-matematica\banco-questoes.windows\BancoQuestoesWPF\obj\Debug\net6.0-windows\ref\BancoQuestoesWPF.dll
+T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
+T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
+T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\x86\leptonica-1.80.0.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\x86\tesseract41.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\x64\leptonica-1.80.0.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\x64\tesseract41.dll
-T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x86\native\WebView2Loader.dll
-T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
-T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\gsdll32.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\gsdll64.dll
 T:\Dev\e-Matematica\banco-questoes.windows\BancoQuestoesWPF\bin\Debug\net6.0-windows\BancoQuestoesWPF.exe

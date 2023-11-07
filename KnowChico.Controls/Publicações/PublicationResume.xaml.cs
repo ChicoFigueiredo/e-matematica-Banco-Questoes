@@ -227,5 +227,21 @@ namespace KnowChico.Controls.Publicações
                 }
             }
         }
+
+
+        private void btnOpenPDF_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is Publication)
+            {
+                Publication p = (Publication)DataContext;
+                new System.Diagnostics.Process
+                {
+                    StartInfo = new System.Diagnostics.ProcessStartInfo(@$"{p?.PDFPath.Replace('/', '\\')}")
+                    {
+                        UseShellExecute = true
+                    }
+                }.Start();
+            }
+        }
     }
 }
