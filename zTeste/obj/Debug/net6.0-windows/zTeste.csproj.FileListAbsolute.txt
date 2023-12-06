@@ -50,3 +50,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\refin
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\ref\zTeste.dll
+T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.sourcelink.json

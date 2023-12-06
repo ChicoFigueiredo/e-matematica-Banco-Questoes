@@ -31,12 +31,16 @@
 \usepackage{bm}									% Negrito em modo matemático
 \usepackage{xstring}							% Manipulação de strings
 \usepackage{pgfplots}							% Pacote de Gráficos
-\usepackage{tikz}								% Pacote de Figuras
 \usepackage{inline-images}                      % Adiciona arquivos online
-
-\usetikzlibrary{matrix,arrows,decorations.pathmorphing,positioning,intersections,decorations.markings}
+\usepackage{xlop}                               % Adiciona operações aritméticas
 
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.15}
 \usepackage{mathrsfs}
 \pagestyle{empty}
+
+
+\usepackage{tikz}								% Pacote de Figuras
+\usetikzlibrary{matrix,arrows,decorations.pathmorphing,positioning,intersections,decorations.markings,calc,shapes}
+
+\newcommand{\tikzmark}[1]{\tikz[overlay,remember picture] \node (#1) {};}

@@ -42,3 +42,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows
 T:\Dev\e-Matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\ref\LatexRender5.dll
+T:\Dev\e-Matematica\banco-questoes.windows\LatexRender5\obj\Debug\net6.0-windows\LatexRender5.sourcelink.json

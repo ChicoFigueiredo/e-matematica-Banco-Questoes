@@ -322,3 +322,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-window
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\ref\KnowChico.App.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Debug\net6.0-windows\KnowChico.App.sourcelink.json

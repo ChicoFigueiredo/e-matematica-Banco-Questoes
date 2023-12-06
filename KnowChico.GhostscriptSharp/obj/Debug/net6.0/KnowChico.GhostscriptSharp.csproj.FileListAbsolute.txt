@@ -21,3 +21,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\refint\KnowChico.GhostscriptSharp.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\ref\KnowChico.GhostscriptSharp.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.GhostscriptSharp\obj\Debug\net6.0\KnowChico.GhostscriptSharp.sourcelink.json

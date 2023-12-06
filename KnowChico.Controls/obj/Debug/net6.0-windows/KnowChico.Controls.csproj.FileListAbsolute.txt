@@ -218,3 +218,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-w
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\ref\KnowChico.Controls.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.sourcelink.json

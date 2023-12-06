@@ -20,6 +20,10 @@ using KnowChico.Controls.Calibre;
 using KnowChico.DB.Calibre;
 using KnowChico.DB.BancoQuestoes;
 using Microsoft.EntityFrameworkCore;
+using System.Windows.Forms;
+using MessageBox = System.Windows.MessageBox;
+using Application = System.Windows.Application;
+using Clipboard = System.Windows.Clipboard;
 
 namespace KnowChico.App
 {
@@ -50,6 +54,9 @@ namespace KnowChico.App
 
         private void CalibreImport_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
         private void BibliotecaAdd_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
+
+        private void GeraBibliografiaLaTex_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
+        private void CopiarBibliografiaLaTex_CanExecute(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = true;
 
         private void CalibreImport_Run(object sender, ExecutedRoutedEventArgs e)
         {
@@ -124,5 +131,94 @@ namespace KnowChico.App
             Application.Current.Shutdown();
         }
 
+        private async void GeraBibliografiaLaTex_Run(object sender, ExecutedRoutedEventArgs e)
+        {
+            string biblitex = "";
+            List<string> listaLivros = new List<string>();
+            await dbQuestoesSelecionada.Publication.OrderBy(o => o.PublicationAuthor.First()).ForEachAsync(p => { 
+                string mark = p.PublicationAuthor.FirstOrDefault().idAuthorNavigation.AuthorName.Replace(" ","_") + (p.PublicationDate ?? DateTime.Now).Year.ToString();
+                string mark_final = mark;
+                char inicial = 'a';
+                while (listaLivros.Contains(mark_final))
+                {
+                    inicial++;
+                    mark_final = mark + inicial;
+                }
+                listaLivros.Add(mark_final);
+                biblitex += $@"
+
+@Book{{{mark_final},
+  author  = {{{p.AuthorTextList.ToString().Replace(",",";")}}},
+  date    = {{{(p.PublicationDate??DateTime.Now).ToString("yyyy-MM-dd")}}},
+  title   = {{{p.PublicationName}}},
+  file    = {{:{p.PDFPath.Replace("\\","/")}:PDF}}
+}}
+                
+    ";
+            });
+
+            Clipboard.Clear();
+
+            Clipboard.SetText(biblitex);
+
+            
+            using (SaveFileDialog fd = new())
+            {
+                fd.CheckPathExists = true;
+                if (true)
+                {
+
+                }
+            }
+
+            biblitex = "";
+        }
+
+        private async void CopiarBibliografiaLaTex_Run(object sender, ExecutedRoutedEventArgs e)
+        {
+
+            string biblitex = "";
+
+
+            
+            List<string> listaLivros = new List<string>();
+            await dbQuestoesSelecionada.Publication.OrderBy(o => o.PublicationAuthor.First()).ForEachAsync(p => {
+                string mark = p.PublicationAuthor.FirstOrDefault().idAuthorNavigation.AuthorName.Replace(" ", "_") + (p.PublicationDate ?? DateTime.Now).Year.ToString();
+                string mark_final = mark;
+                char inicial = 'a';
+                while (listaLivros.Contains(mark_final))
+                {
+                    inicial++;
+                    mark_final = mark + inicial;
+                }
+                listaLivros.Add(mark_final);
+                biblitex += $@"
+
+@Book{{{mark_final},
+  author  = {{{p.AuthorTextList.ToString().Replace(",", ";")}}},
+  date    = {{{(p.PublicationDate ?? DateTime.Now).ToString("yyyy-MM-dd")}}},
+  title   = {{{p.PublicationName}}},
+  file    = {{:{p.PDFPath.Replace("\\", "/")}:PDF}}
+}}
+                
+    ";
+            });
+
+            Clipboard.Clear();
+
+            Clipboard.SetText(biblitex);
+
+
+            using (SaveFileDialog fd = new())
+            {
+                fd.CheckPathExists = true;
+                if (true)
+                {
+
+                }
+            }
+
+            biblitex = "";
+        }
     }
 }

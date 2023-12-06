@@ -133,3 +133,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\r
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\ref\zz_SandBox.dll
+T:\Dev\e-Matematica\banco-questoes.windows\zz_SandBox\obj\Debug\net6.0-windows\zz_SandBox.sourcelink.json

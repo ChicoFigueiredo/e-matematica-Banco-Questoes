@@ -30,3 +30,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\refint\KnowChico.ScreenShot.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\ref\KnowChico.ScreenShot.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.ScreenShot\obj\Debug\net6.0-windows\KnowChico.ScreenShot.sourcelink.json

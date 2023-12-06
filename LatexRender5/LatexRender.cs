@@ -283,7 +283,8 @@ namespace Chico.Latex
             {
                 string scriptBat =
                     //$"PATH=R:\\MiKTeX\\miktex\\bin\\x64\\;%PATH% \n" +
-                    $"pdflatex -interaction=nonstopmode {tempFileRoot}.tex \n " +
+                    //pdflatex.exe -synctex=1 -interaction=nonstopmode "document2".tex -aux-directory=zz.auxiliar -output-directory=zz.pdf --extra-mem-bot=100000000 --extra-mem-top=100000000
+                    $"pdflatex -synctex=1 -interaction=nonstopmode \"{tempFileRoot}.tex\"  -aux-directory=zz.auxiliar --extra-mem-bot=100000000 --extra-mem-top=100000000 \n\n " +
                     $"pdftocairo -r {DPI} -png -singlefile {tempFileRoot}.pdf {tempFileRoot}";
                 using (StreamWriter streamFile = new StreamWriter(path, false))
                     streamFile.Write(scriptBat);

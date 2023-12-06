@@ -224,3 +224,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\ob
 T:\Dev\e-Matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\ref\z_Helpers_Consoles_Banco_Questões.dll
+T:\Dev\e-Matematica\banco-questoes.windows\z_Helpers_Consoles_Banco_Questões\obj\Debug\net6.0-windows\z_Helpers_Consoles_Banco_Questões.sourcelink.json

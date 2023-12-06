@@ -210,3 +210,4 @@ T:\Dev\e-Matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\ne
 T:\Dev\e-Matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\API_Banco_Questoes_Latex.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\API_Banco_Questoes_Latex.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\ref\API_Banco_Questoes_Latex.dll
+T:\Dev\e-Matematica\banco-questoes.windows\API_Banco_Questoes_Latex\obj\Debug\net6.0-windows\API_Banco_Questoes_Latex.sourcelink.json

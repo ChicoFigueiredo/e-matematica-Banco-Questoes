@@ -17,5 +17,11 @@ namespace KnowChico.App.Commands
 
         public static readonly RoutedUICommand GetOCR =
             new RoutedUICommand("Capturar OCR", "GetOCR", typeof(KnowChicoCommands), new InputGestureCollection() { new KeyGesture(Key.F9) });
+
+        public static readonly RoutedUICommand GeraBibliografiaLaTex =
+            new RoutedUICommand("Gerar Bibliografia Latex", "GenerateBiBitex", typeof(KnowChicoCommands), new InputGestureCollection() { new KeyGesture(Key.F10) });
+
+        public static readonly RoutedUICommand CopiarBibliografiaLaTex =
+            new RoutedUICommand("Copiar Bibliografia Latex do Livro", "GenerateBiBitex", typeof(KnowChicoCommands), new InputGestureCollection() { new KeyGesture(Key.F11) });
     }
 }
