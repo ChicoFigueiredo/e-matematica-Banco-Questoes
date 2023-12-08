@@ -156,9 +156,7 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .HasColumnType("date");
 
                     b.Property<DateTime>("LastModified")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime")
-                        .HasDefaultValueSql("DATE('now')");
+                        .HasColumnType("datetime");
 
                     b.Property<string>("Notes")
                         .IsUnicode(true)
@@ -715,6 +713,28 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         });
                 });
 
+            modelBuilder.Entity("KnowChico.DB.BancoQuestoes.QuestaoTagConhecimento", b =>
+                {
+                    b.Property<long>("IdQuestaoTagConhecimento")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("IdQuestao")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("IdTagConhecimento")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("IdQuestaoTagConhecimento");
+
+                    b.HasIndex("IdTagConhecimento");
+
+                    b.HasIndex(new[] { "IdQuestao", "IdTagConhecimento" }, "IX_QuestaoTagConhecimento")
+                        .IsUnique();
+
+                    b.ToTable("QuestaoTagConhecimento");
+                });
+
             modelBuilder.Entity("KnowChico.DB.BancoQuestoes.Questoes_Numeracao", b =>
                 {
                     b.Property<byte>("Numeracao")
@@ -773,6 +793,21 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .IsUnique();
 
                     b.ToTable("Tag");
+                });
+
+            modelBuilder.Entity("KnowChico.DB.BancoQuestoes.TagConhecimento", b =>
+                {
+                    b.Property<int>("IdTagConhecimento")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TagConhecimento1")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("TagConhecimento");
+
+                    b.HasKey("IdTagConhecimento");
+
+                    b.ToTable("TagConhecimento");
                 });
 
             modelBuilder.Entity("KnowChico.DB.BancoQuestoesAdmin.BibliotecasCalibre", b =>
@@ -967,6 +1002,25 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.Navigation("IdQuestaoNavigation");
                 });
 
+            modelBuilder.Entity("KnowChico.DB.BancoQuestoes.QuestaoTagConhecimento", b =>
+                {
+                    b.HasOne("KnowChico.DB.BancoQuestoes.Questao", "IdQuestaoNavigation")
+                        .WithMany("QuestaoTagConhecimento")
+                        .HasForeignKey("IdQuestao")
+                        .IsRequired()
+                        .HasConstraintName("FK_QuestaoTagConhecimento_Questao");
+
+                    b.HasOne("KnowChico.DB.BancoQuestoes.TagConhecimento", "IdTagConhecimentoNavigation")
+                        .WithMany("QuestaoTagConhecimento")
+                        .HasForeignKey("IdTagConhecimento")
+                        .IsRequired()
+                        .HasConstraintName("FK_QuestaoTagConhecimento_TagConhecimento");
+
+                    b.Navigation("IdQuestaoNavigation");
+
+                    b.Navigation("IdTagConhecimentoNavigation");
+                });
+
             modelBuilder.Entity("KnowChico.DB.BancoQuestoes.Author", b =>
                 {
                     b.Navigation("PublicationAuthor");
@@ -1006,6 +1060,8 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                 {
                     b.Navigation("InverseIdQuestao_PaiNavigation");
 
+                    b.Navigation("QuestaoTagConhecimento");
+
                     b.Navigation("Questao_Imagens");
 
                     b.Navigation("Questao_Itens");
@@ -1029,6 +1085,11 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
             modelBuilder.Entity("KnowChico.DB.BancoQuestoes.Tag", b =>
                 {
                     b.Navigation("PublicationTag");
+                });
+
+            modelBuilder.Entity("KnowChico.DB.BancoQuestoes.TagConhecimento", b =>
+                {
+                    b.Navigation("QuestaoTagConhecimento");
                 });
 #pragma warning restore 612, 618
         }

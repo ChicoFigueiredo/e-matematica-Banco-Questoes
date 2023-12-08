@@ -414,6 +414,41 @@ namespace KnowChico.DB.BancoQuestoes
                     .IsUnicode(true);
             });
 
+
+
+            modelBuilder.Entity<TagConhecimento>(entity =>
+            {
+                entity.HasKey(e => e.IdTagConhecimento);
+
+                entity.Property(e => e.IdTagConhecimento).ValueGeneratedNever();
+
+                entity.Property(e => e.TagConhecimento1)
+                    .HasMaxLength(200)
+                    .HasColumnName("TagConhecimento");
+            });
+
+
+            modelBuilder.Entity<QuestaoTagConhecimento>(entity =>
+            {
+                entity.HasKey(e => e.IdQuestaoTagConhecimento);
+
+                entity.HasIndex(e => new { e.IdQuestao, e.IdTagConhecimento }, "IX_QuestaoTagConhecimento")
+                    .IsUnique();
+
+                entity.HasOne(d => d.IdQuestaoNavigation)
+                    .WithMany(p => p.QuestaoTagConhecimento)
+                    .HasForeignKey(d => d.IdQuestao)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_QuestaoTagConhecimento_Questao");
+
+                entity.HasOne(d => d.IdTagConhecimentoNavigation)
+                    .WithMany(p => p.QuestaoTagConhecimento)
+                    .HasForeignKey(d => d.IdTagConhecimento)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_QuestaoTagConhecimento_TagConhecimento");
+            });
+
+
             OnModelCreatingPartial(modelBuilder);
         }
 

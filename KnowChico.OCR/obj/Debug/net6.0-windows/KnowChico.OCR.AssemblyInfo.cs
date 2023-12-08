@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.OCR")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d1ccd815ec70dfcf01bd44571f2d87c32afeb3f")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.OCR")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.OCR")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
