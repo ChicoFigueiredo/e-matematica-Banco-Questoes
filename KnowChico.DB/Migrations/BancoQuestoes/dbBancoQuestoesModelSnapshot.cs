@@ -409,6 +409,10 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .HasColumnType("INTEGER")
                         .HasDefaultValueSql("((1))");
 
+                    b.Property<string>("VideoLink")
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
                     b.Property<long?>("idPublication")
                         .HasColumnType("INTEGER");
 

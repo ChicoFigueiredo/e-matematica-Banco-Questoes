@@ -30,6 +30,7 @@ namespace KnowChico.DB.BancoQuestoes
         public virtual DbSet<Questao_Itens> Questao_Itens { get; set; }
         public virtual DbSet<Questao_Tipo> Questao_Tipo { get; set; }
         public virtual DbSet<Questoes_Numeracao> Questoes_Numeracao { get; set; }
+        public virtual DbSet<TagConhecimento> TagConhecimento { get; set; }
         public virtual DbSet<Tag> Tag { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -266,6 +267,7 @@ namespace KnowChico.DB.BancoQuestoes
                     .HasMaxLength(20)
                     .IsUnicode(true);
 
+
                 entity.Property(e => e.TipoQuestao).HasDefaultValueSql("((1))");
 
                 entity.Property(e => e.latexOrigin).IsUnicode(true);
@@ -273,6 +275,8 @@ namespace KnowChico.DB.BancoQuestoes
                 entity.Property(e => e.latexQuestao).IsUnicode(true);
 
                 entity.Property(e => e.latexResposta).IsUnicode(true);
+
+                entity.Property(e => e.VideoLink).IsUnicode(true);
 
                 entity.HasOne(d => d.DificuldadeNavigation)
                     .WithMany(p => p.Questao)

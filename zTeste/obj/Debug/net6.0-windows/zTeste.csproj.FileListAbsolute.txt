@@ -44,10 +44,10 @@ T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTest
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.AssemblyInfoInputs.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.AssemblyInfo.cs
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.csproj.CoreCompileInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.sourcelink.json
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.csproj.CopyComplete
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.dll
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\refint\zTeste.dll
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\ref\zTeste.dll
-T:\Dev\e-Matematica\banco-questoes.windows\zTeste\obj\Debug\net6.0-windows\zTeste.sourcelink.json

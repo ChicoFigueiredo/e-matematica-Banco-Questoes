@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("z_Helpers_Consoles_Banco_Questões")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c28c78fe07700e130d668aa8de13c9662779c6f")]
 [assembly: System.Reflection.AssemblyProductAttribute("z_Helpers_Consoles_Banco_Questões")]
 [assembly: System.Reflection.AssemblyTitleAttribute("z_Helpers_Consoles_Banco_Questões")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

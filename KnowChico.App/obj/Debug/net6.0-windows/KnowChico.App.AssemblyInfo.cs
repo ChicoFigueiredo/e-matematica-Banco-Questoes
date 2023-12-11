@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d1ccd815ec70dfcf01bd44571f2d87c32afeb3f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c28c78fe07700e130d668aa8de13c9662779c6f")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

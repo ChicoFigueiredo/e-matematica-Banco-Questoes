@@ -230,5 +230,15 @@ namespace KnowChico.Controls.Questoes
                 }
             }
         }
+
+        private void Image_MouseEnter(object sender, MouseEventArgs e)
+        {
+
+        }
+
+        private void Image_MouseLeave(object sender, MouseEventArgs e)
+        {
+
+        }
     }
 }

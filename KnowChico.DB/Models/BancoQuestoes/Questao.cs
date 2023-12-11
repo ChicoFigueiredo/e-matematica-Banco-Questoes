@@ -37,6 +37,7 @@ namespace KnowChico.DB.BancoQuestoes
         public bool IsExpanded { get; set; }
         public bool IsSelected { get; set; }
         public byte Numeracao { get; set; }
+        public string VideoLink { get; set; }
 
         public virtual Questao_Dificuldade DificuldadeNavigation { get; set; }
         public virtual Editor EditoraNavigation { get; set; }

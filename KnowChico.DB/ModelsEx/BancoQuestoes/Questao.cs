@@ -1,4 +1,5 @@
 ﻿using KnowChico.ToolKit.Helpers;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -98,6 +99,7 @@ namespace KnowChico.DB.BancoQuestoes
                 return _resumo;
             }
         }
+
         [NotMapped]
         public TiposNumeracao Tipo_Numeracao { get => (TiposNumeracao)this.Numeracao; set => this.Numeracao = (byte)value; }
 
@@ -121,6 +123,61 @@ namespace KnowChico.DB.BancoQuestoes
                     return this.Numeracao_Original;
             }
         }
-       
+
+
+        private string _KnoleadgeTags = null;
+        [NotMapped]
+        public string TagConhecimentoTextList
+        {
+            get
+            {
+                if (_KnoleadgeTags == null && this.QuestaoTagConhecimento?.Count > 0)
+                {
+                    List<string> taglist = this.QuestaoTagConhecimento.Select(pa => pa.IdTagConhecimentoNavigation.TagConhecimento1).OrderBy(o => o).ToList<string>();
+                    _KnoleadgeTags = taglist.Count > 0 ? taglist.Aggregate<string>((acc, next) => acc + ", " + next) : "";
+                }
+                return _KnoleadgeTags;
+            }
+
+            set
+            {
+                if (value != TagConhecimentoTextList && QuestaoTagConhecimento != null)
+                {
+                    List<String> ListOfKnowleadgeTags = value.Split(", ").ToList<string>();
+                    List<QuestaoTagConhecimento> ListOfQuestaoTagConhecimento = this.QuestaoTagConhecimento?.ToList();
+                    ListOfQuestaoTagConhecimento?.ForEach(e =>
+                    {
+                        if (!ListOfKnowleadgeTags.Contains(e.IdTagConhecimentoNavigation.TagConhecimento1))
+                        {
+                            this.QuestaoTagConhecimento.Remove(e);
+                            dbQuestoes.Entry(e).State = EntityState.Deleted;
+                        }
+                    });
+                    dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                    ListOfKnowleadgeTags.ForEach(tag =>
+                    {
+                        TagConhecimento tc = this.dbQuestoes.TagConhecimento?.Where(w => w.TagConhecimento1 == tag).FirstOrDefault();
+                        if (tc == null)
+                        {
+                            TagConhecimento t = new();
+                            t.TagConhecimento1 = tag;
+                            dbQuestoes.Entry(t).State = EntityState.Added;
+                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                            tc = t;
+                        }
+                        QuestaoTagConhecimento qtc = new() { IdQuestao = this.IdQuestao, IdTagConhecimento = tc.IdTagConhecimento };
+                        this.QuestaoTagConhecimento.Add(qtc);
+                        dbQuestoes.Entry(qtc).State = EntityState.Added;
+                    });
+                    dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                    _KnoleadgeTags = value;
+                }
+                else
+                {
+                    _KnoleadgeTags = value;
+                }
+            }
+        }
+
     }
 }
