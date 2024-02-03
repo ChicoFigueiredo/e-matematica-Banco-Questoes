@@ -54,6 +54,7 @@ namespace Chico.Latex
             _questao = j.Questao_a_Renderizar;
             _largura = j.largura;
             _margin = j.margin;
+            DPI = (int)j.dpi;
         }
 
         public async Task GenerateLatexPreview(bool WithResponse = true)

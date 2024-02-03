@@ -20,6 +20,9 @@ using KnowChico.Controls;
 using Microsoft.VisualBasic.Devices;
 using Keyboard = System.Windows.Input.Keyboard;
 using KnowChico.Controls.Latex;
+using System.ComponentModel;
+using KnowChico.Controls.Publicações;
+using KnowChico.Controls.Tags;
 
 namespace KnowChico.Controls.Questoes
 {
@@ -48,6 +51,7 @@ namespace KnowChico.Controls.Questoes
             watcher.Changed += OnWatchFile;
             watcher.Created += OnWatchFile; 
             this.PreviewKeyDown += OnKeyDown;
+
         }
 
 
@@ -114,6 +118,8 @@ namespace KnowChico.Controls.Questoes
                 //    QuestionPNGPreview.Source = null;
 
                 Loading_Selects_Options();
+                
+                this.TagConhecimentoList = q.dbQuestoes.TagConhecimento.Select(s => s.TagConhecimento1).ToList<string>();
             }
         }
 
@@ -239,6 +245,41 @@ namespace KnowChico.Controls.Questoes
         private void Image_MouseLeave(object sender, MouseEventArgs e)
         {
 
+        }
+
+
+        public IList<String> TagConhecimentoSource { get; set; }
+        public static DependencyProperty TagConhecimentoSourceProperty =
+            DependencyProperty.Register("TagConhecimentoSource", typeof(IList<String>), typeof(TokenizingControlEx),
+            // binding changed callback: set value of underlying property
+            new PropertyMetadata((obj, args) =>
+            {
+                TokenizingControlEx target = (TokenizingControlEx)obj;
+                target.TagListSource = (IList<String>)args.NewValue;
+            })
+        );
+
+        public List<string> TagConhecimentoList { get => (List<string>)TagTags.TagListSource; set => TagTags.TagListSource = value; }
+
+        public static DependencyProperty TagConhecimentoListsProperty =
+            DependencyProperty.Register("TagConhecimentoList", typeof(List<string>), typeof(QuestaoDetails),
+            // binding changed callback: set value of underlying property
+            new PropertyMetadata((obj, args) =>
+            {
+                QuestaoDetails target = (QuestaoDetails)obj;
+                target.TagConhecimentoList = (List<string>)args.NewValue;
+            })
+        );
+
+        private void TagConhecimento_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "TokenStringList")  //if (e.PropertyName == "TagConhecimentoTextList")
+            {
+                Questao q = (Questao)DataContext;
+                if (q != null)
+                    q.TagConhecimentoTextList = TagTags.TokenStringList;
+                this.TagConhecimentoList = q.dbQuestoes.TagConhecimento.Select(s => s.TagConhecimento1).ToList<string>();
+            }
         }
     }
 }

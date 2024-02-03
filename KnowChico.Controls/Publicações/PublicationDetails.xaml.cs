@@ -54,6 +54,7 @@ namespace KnowChico.Controls.Publicações
         public DataGrid LinkedDataGrid { get; set; }
 
         public List<string> AuthorLists { get => (List<string>)TagAuthors.TagListSource; set => TagAuthors.TagListSource = value; }
+
         public static DependencyProperty AuthorListsProperty =
             DependencyProperty.Register("AuthorLists", typeof(List<string>), typeof(PublicationDetails),
             // binding changed callback: set value of underlying property

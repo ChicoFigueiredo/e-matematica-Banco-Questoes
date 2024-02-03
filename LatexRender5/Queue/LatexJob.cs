@@ -14,5 +14,6 @@ namespace LatexRender5.Queue
         public int teste { get; set; } = (new Random()).Next(500,7000);
         public double largura { get; set; } = 100;
         public double margin { get; set; } = 3;
+        public double dpi { get; set; } = 1200;
     }
 }

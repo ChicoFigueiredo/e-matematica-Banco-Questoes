@@ -127,7 +127,7 @@ namespace KnowChico.Controls.Publicações
                 QuestaoSelecionada.dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
 
                 LatexJob lj = new() { Questao_a_Renderizar = QuestaoSelecionada };
-                lj.largura = 80;
+                lj.largura = 150;
                 await _channelQueue.Writer.WriteAsync(lj);
 
             }

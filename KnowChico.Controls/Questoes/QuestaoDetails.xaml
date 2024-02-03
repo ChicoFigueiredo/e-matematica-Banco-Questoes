@@ -105,7 +105,7 @@
                         Margin="1" Width="200"
                         TokenStringList="{Binding TagConhecimentoTextList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                         TokenTemplate="{DynamicResource NameTokenTemplate}"
-                        PropertyChanged="TagTags_PropertyChanged"
+                        PropertyChanged="TagConhecimento_PropertyChanged"
                     />
                 </Grid>
             </StackPanel>
@@ -153,6 +153,7 @@
                     x:Name="QuestionPNGPreview"
                     Width="{Binding Path=ActualWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UIElement}}" 
                     VerticalAlignment="Top"
+                    RenderOptions.BitmapScalingMode="HighQuality"
                     />
             
             </ScrollViewer>

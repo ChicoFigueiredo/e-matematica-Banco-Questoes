@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\buildMultiTargeting\API_Banco_Questoes_Latex.props" />
-</Project>

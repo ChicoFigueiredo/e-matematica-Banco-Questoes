@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.ToolKit")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+083b88ce8a58186eec5ea751dc16d6798743f7cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2810bcf0a0fede9957fae2416bc0bc4bdfb0213a")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.ToolKit")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.ToolKit")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

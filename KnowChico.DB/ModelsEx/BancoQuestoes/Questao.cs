@@ -162,7 +162,7 @@ namespace KnowChico.DB.BancoQuestoes
                             TagConhecimento t = new();
                             t.TagConhecimento1 = tag;
                             dbQuestoes.Entry(t).State = EntityState.Added;
-                            dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
+                            //dbQuestoes.SaveChangesAsync().GetAwaiter().GetResult();
                             tc = t;
                         }
                         QuestaoTagConhecimento qtc = new() { IdQuestao = this.IdQuestao, IdTagConhecimento = tc.IdTagConhecimento };
