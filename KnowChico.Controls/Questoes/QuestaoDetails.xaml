@@ -126,6 +126,10 @@
                 <ComboBox 
                     x:Name="selNumeracao"
                     SelectedValue="{Binding Numeracao, Mode=TwoWay}"
+                <TextBlock  >| Banca: </TextBlock>
+                    <ComboBox 
+                    x:Name="txtBanca"
+                    SelectedValue="{Binding Banca, Mode=TwoWay}"
                 />
             </StackPanel>
         </WrapPanel>

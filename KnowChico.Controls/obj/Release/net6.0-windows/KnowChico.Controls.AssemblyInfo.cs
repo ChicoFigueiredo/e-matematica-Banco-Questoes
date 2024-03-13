@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.Controls")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2810bcf0a0fede9957fae2416bc0bc4bdfb0213a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+edaa86538f3fb23b8cb28fae9795ee5547bc3a3c")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.Controls")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.Controls")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

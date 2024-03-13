@@ -356,6 +356,14 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .IsUnicode(true)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Banca")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Cargo")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("Correta")
                         .HasColumnType("INTEGER");
 
@@ -375,6 +383,10 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.Property<long?>("IdQuestao_Pai")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Instituição")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsExpanded")
                         .HasColumnType("INTEGER");
 
@@ -383,6 +395,10 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
 
                     b.Property<byte>("Nivel")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nivel_Cargo")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
 
                     b.Property<byte>("Numeracao")
                         .HasColumnType("INTEGER");

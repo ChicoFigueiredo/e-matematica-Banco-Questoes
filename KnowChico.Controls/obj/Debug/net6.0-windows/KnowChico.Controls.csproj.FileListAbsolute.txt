@@ -213,9 +213,9 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-w
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.AssemblyInfo.cs
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.csproj.CoreCompileInputs.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.sourcelink.json
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.csproj.CopyComplete
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\refint\KnowChico.Controls.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChico.Controls.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\ref\KnowChico.Controls.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.Controls\obj\Debug\net6.0-windows\KnowChic.BD263A64.Up2Date

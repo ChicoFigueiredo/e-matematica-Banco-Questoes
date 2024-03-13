@@ -162,6 +162,9 @@
             <Fluent:Ribbon.QuickAccessItems>
                 <!--Use Content or Target Property to set QAT item-->
                 <Fluent:QuickAccessMenuItem IsChecked="true">
+                    <Fluent:Button Header="Save" Command="cmds:KnowChicoControlsCommands.SaveQuestion" Icon="assets/images/save.png" />
+                </Fluent:QuickAccessMenuItem>
+                <Fluent:QuickAccessMenuItem IsChecked="true">
                     <Fluent:Button Header="Pink" Icon="assets/images/personal.png" />
                 </Fluent:QuickAccessMenuItem>
 

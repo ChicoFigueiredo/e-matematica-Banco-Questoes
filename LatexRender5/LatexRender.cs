@@ -122,16 +122,24 @@ namespace Chico.Latex
 
             if (WithResponse)
             {
-                _Latex += "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}";
+                string _Latex_Resp = "";
                 if (_questao.latexResposta?.Trim().Length > 0)
                 {
-                    _Latex += _questao.latexResposta + "\n\n";
-                    _Latex += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                    _Latex_Resp += _questao.latexResposta + "\n\n";
+                    _Latex_Resp += "\n\n" + @"\vspace{5mm}" + "\n\n";
                 }
                 itensQuestao.ForEach(i => {
                     if (i.latexResposta?.Trim().Length > 0)
-                        _Latex += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
+                        _Latex_Resp += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
                 });
+
+                if (_Latex_Resp.Length == 0 && itensQuestao.Count(c => c.Correta) > 0 ) 
+                {
+                    _Latex_Resp += "Correta: [" + itensQuestao.Where(w => w.Correta).First().Marcacao.ToUpper() + "]";
+                }
+                _Latex_Resp = "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}" + "\n\n\n" + _Latex_Resp;
+
+                _Latex += _Latex_Resp;
             }
         }
 

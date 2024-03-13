@@ -123,20 +123,28 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock 
-                                            Grid.Row="1" Grid.Column="0" 
-                                            FontFamily="Arial Narrow"
-                                            FontSize="14"
-                                            FontWeight="Bold" 
-                                            Margin="3,0,0,0"
-                                            Text="{Binding Apelido}" />
+                                                Grid.Row="1" Grid.Column="0" 
+                                                FontFamily="Arial Narrow"
+                                                FontSize="14"
+                                                FontWeight="Bold" 
+                                                Margin="3,0,0,0"
+                                                Text="{Binding Numeracao_Original}" />
+                                            <TextBlock Text=" -"/>
+                                            <TextBlock 
+                                                Grid.Row="1" Grid.Column="0" 
+                                                FontFamily="Arial Narrow"
+                                                FontSize="14"
+                                                FontWeight="Bold" 
+                                                Margin="3,0,0,0"
+                                                Text="{Binding Apelido}" />
                                             <TextBlock Text=" | "/>
                                             <TextBlock 
-                                        Grid.Row="0" Grid.Column="0" 
-                                        FontFamily="Arial Narrow"
-                                        FontSize="10"
-                                        FontWeight="Bold" 
-                                        Margin="3,0,0,0"
-                                        Text="{Binding IdQuestao}" />
+                                                Grid.Row="0" Grid.Column="0" 
+                                                FontFamily="Arial Narrow"
+                                                FontSize="10"
+                                                FontWeight="Bold" 
+                                                Margin="3,0,0,0"
+                                                Text="{Binding IdQuestao}" />
                                         </StackPanel>
 
                                     </Grid>

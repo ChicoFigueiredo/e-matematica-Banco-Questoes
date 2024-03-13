@@ -155,9 +155,9 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-wind
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.AssemblyInfo.cs
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.csproj.CoreCompileInputs.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.sourcelink.json
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.csproj.CopyComplete
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\refint\KnowChico.App.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.pdb
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChico.App.genruntimeconfig.cache
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\ref\KnowChico.App.dll
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\obj\Release\net6.0-windows\KnowChic.AAC42578.Up2Date

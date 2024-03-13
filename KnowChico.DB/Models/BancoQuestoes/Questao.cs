@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 #nullable disable
 
@@ -38,6 +39,16 @@ namespace KnowChico.DB.BancoQuestoes
         public bool IsSelected { get; set; }
         public byte Numeracao { get; set; }
         public string VideoLink { get; set; }
+
+        [MaxLength(100)]
+        public string? Banca { get; set; }
+        [MaxLength(100)]
+        public string? Instituição { get; set; }
+        [MaxLength(100)]
+        public string? Cargo { get; set; }
+        [MaxLength(50)]
+        public string? Nivel_Cargo { get; set; }
+        
 
         public virtual Questao_Dificuldade DificuldadeNavigation { get; set; }
         public virtual Editor EditoraNavigation { get; set; }
