@@ -69,7 +69,26 @@
         </Grid.RowDefinitions>
         <WrapPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal">
-                <TextBlock>ID:</TextBlock>
+
+                <TextBlock  >Numeração:</TextBlock>
+                <ComboBox 
+                    x:Name="selNumeracao"
+                    SelectedValue="{Binding Numeracao, Mode=TwoWay}"
+                />
+
+                <TextBlock  >Num. Original:</TextBlock>
+                <TextBox 
+                    MinWidth="50"
+                    Text="{Binding Numeracao_Original, Mode=TwoWay}"
+                    />
+
+                <TextBlock>| Nivel:</TextBlock>
+                <TextBox 
+                    Text="{Binding Nivel, Mode=TwoWay}"
+                    TextAlignment="Center" FontWeight="Bold"
+                    />
+
+                <TextBlock>| ID:</TextBlock>
                 <TextBox 
                     MinWidth="30"
                     Text="{Binding IdQuestao, Mode=TwoWay}"
@@ -81,11 +100,6 @@
                     MinWidth="30"
                     Text="{Binding IdQuestao_Pai, Mode=TwoWay}"
                     TextAlignment="Center"  
-                    />
-                <TextBlock>| Nivel:</TextBlock>
-                <TextBox 
-                    Text="{Binding Nivel, Mode=TwoWay}"
-                    TextAlignment="Center" FontWeight="Bold"
                     />
                 <TextBlock  >| Tipo:</TextBlock>
                 <ComboBox 
@@ -114,23 +128,35 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock   >Apelido:</TextBlock>
                 <TextBox 
-                    MinWidth="200"
+                    MinWidth="100"
                     Text="{Binding Apelido, Mode=TwoWay}"
                     />
-                <TextBlock  >Num. Original:</TextBlock>
-                <TextBox 
-                    MinWidth="50"
-                    Text="{Binding Numeracao_Original, Mode=TwoWay}"
-                    />
-                <TextBlock  >| Numeração:</TextBlock>
-                <ComboBox 
-                    x:Name="selNumeracao"
-                    SelectedValue="{Binding Numeracao, Mode=TwoWay}"
-                <TextBlock  >| Banca: </TextBlock>
-                    <ComboBox 
-                    x:Name="txtBanca"
-                    SelectedValue="{Binding Banca, Mode=TwoWay}"
+
+                <TextBlock  >| Banca:</TextBlock>
+                <TextBox
+                    x:Name="txtBanca" MinWidth="50"
+                    Text="{Binding Banca, Mode=TwoWay}" 
                 />
+
+                <TextBlock  >| Instituição:</TextBlock>
+                <TextBox
+                    x:Name="txtInstituição" MinWidth="50"
+                    Text="{Binding Instituição, Mode=TwoWay}" 
+                />
+
+                <TextBlock  >| Cargo:</TextBlock>
+                <TextBox
+                    x:Name="txtCargo" MinWidth="50"
+                    Text="{Binding Cargo, Mode=TwoWay}" 
+                />
+
+                <TextBlock  >| Nível:</TextBlock>
+                <TextBox
+                    x:Name="txtNivel_Cargo" MinWidth="50"
+                    Text="{Binding Nivel_Cargo, Mode=TwoWay}" 
+                />
+
+
             </StackPanel>
         </WrapPanel>
         <Grid  Grid.Row="1" >

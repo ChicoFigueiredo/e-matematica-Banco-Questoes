@@ -10,7 +10,6 @@
 //------------------------------------------------------------------------------
 
 using BancoQuestoesWPF.Windows;
-using KnowChico.Controls.Latex;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Converters;
 using MaterialDesignThemes.Wpf.Transitions;

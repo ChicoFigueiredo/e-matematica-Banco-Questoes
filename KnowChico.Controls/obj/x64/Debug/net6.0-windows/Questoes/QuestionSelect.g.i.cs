@@ -13,7 +13,9 @@ using BancoQuestoesWPFControls.Controls;
 using BancoQuestoesWPFControls.Controls.LatexSimbols;
 using KnowChico.Controls.Publicações;
 using KnowChico.Controls.Questoes;
+using KnowChico.Controls.Tags;
 using KnowChico.Controls.Text;
+using KnowChico.DB.BancoQuestoes;
 using MaterialDesignThemes.Wpf;
 using MaterialDesignThemes.Wpf.Converters;
 using MaterialDesignThemes.Wpf.Transitions;
@@ -205,7 +207,7 @@ namespace KnowChico.Controls.Questoes {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/questoes/questionselect.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/questoes/questionselect.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\Questoes\QuestionSelect.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
