@@ -129,26 +129,16 @@
             </Fluent:RibbonTabItem>
 
             <Fluent:RibbonTabItem 
-                Header="Edição" Group="{Binding ElementName=toolsGroup}" 
                 x:Name="menuTabEdicao"
+                Header="Edição" Group="{Binding ElementName=toolsGroup}" 
                 >
-                <!--<Fluent:RibbonGroupBox Header="Formatação" x:Name="Format">
-                    <Fluent:Button Header="Negrito"
-                                Icon="assets/images/library_add.png"
-                                LargeIcon="assets/images/redo.png" />
-                </Fluent:RibbonGroupBox>-->
             </Fluent:RibbonTabItem>
 
 
-            <Fluent:RibbonTabItem Header="Símbolos2" Group="{Binding ElementName=toolsGroup}" >
-                <Fluent:RibbonGroupBox Header="Group">
-                    <Fluent:Button Header="Green"
-                                Icon="assets/images/library_add.png"
-                                LargeIcon="assets/images/library_add.png"  />
-                    <Fluent:Button Header="Grey" 
-                                Icon="assets/images/personal.png"
-                                LargeIcon="assets/images/personal.png" />
-                </Fluent:RibbonGroupBox>
+            <Fluent:RibbonTabItem 
+                x:Name="menuTabSimbolos"
+                Header="Símbolos" Group="{Binding ElementName=toolsGroup}" 
+                >
             </Fluent:RibbonTabItem>
             
             <Fluent:Ribbon.ContextualGroups>

@@ -30,6 +30,20 @@ namespace KnowChico.DB.LatexSimbols
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<LatexSimbol>(entity =>
+            {
+                entity.HasOne(d => d.SimbolGroup)
+                      .WithMany(p => p.Simbols)
+                      .HasForeignKey(d => d.SimbolGroupId)
+                      .HasConstraintName("FK_Simbol_Group");
+            });
+
+            modelBuilder.Entity<LatexSimbolGroup>(entity =>
+            {
+                
+            });
+
         }
     }
 }

@@ -222,7 +222,11 @@ namespace KnowChico.Controls.Latex
                 currentTextEditorArea = this;
                 CurrentControl.Global = this;
                 GlobalVariables.LatexEditorAtual = this;
-                (GlobalVariables.TabEdicaoAtual.Parent as Fluent.RibbonTabControl).SelectedItem = GlobalVariables.TabEdicaoAtual;
+
+                Fluent.RibbonTabControl TabControl = (GlobalVariables.TabEdicaoAtual.Parent as Fluent.RibbonTabControl);
+                if (TabControl != null)
+                    if (TabControl.SelectedItem != GlobalVariables.TabEdicaoAtual && TabControl.SelectedItem != GlobalVariables.TabSimbolosAtual)
+                        TabControl.SelectedItem = GlobalVariables.TabEdicaoAtual;
             };
             this.LostFocus += (s, e) => {
                 Debug.WriteLine("lost");

@@ -86,97 +86,65 @@
                     <materialDesign:PackIcon Kind="Search" Padding="0" Margin="0" HorizontalAlignment="Left"/>
                 </Button>
             </Grid>
-            <TabControl
-                Grid.Row="1" Grid.Column="0"
-                >
-                <TabItem>
-                    <TabItem.Header>
-                        <materialDesign:PackIcon Kind="FormatListChecks" />
-                    </TabItem.Header>
-                    <TreeView 
-                        Name="treeQuestions" 
-                        Grid.Row="1" Grid.Column="0"
-                        Margin="5" Padding="0"
-                        ItemsSource="{Binding Questoes_Level_0}"
-                        d:ItemsSource="{d:SampleData ItemCount=5}"
-                        SelectedItemChanged="treeQuestions_SelectedItemChanged"
-                        >
-                        <TreeView.ItemTemplate>
-                            <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
-                                <Border 
-                            Padding="3"
-                            BorderBrush="Green" 
-                            BorderThickness="1 0 0 1" 
-                            SnapsToDevicePixels="True"
-                            CornerRadius="2"
-                            VerticalAlignment="Stretch"
-                            HorizontalAlignment="Stretch"
-                        >
-                                    <Grid Margin="0" MinWidth="100">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition/>
-                                            <RowDefinition/>
-                                        </Grid.RowDefinitions>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock 
-                                                Grid.Row="1" Grid.Column="0" 
-                                                FontFamily="Arial Narrow"
-                                                FontSize="14"
-                                                FontWeight="Bold" 
-                                                Margin="3,0,0,0"
-                                                Text="{Binding Numeracao_Original}" />
-                                            <TextBlock Text=" -"/>
-                                            <TextBlock 
-                                                Grid.Row="1" Grid.Column="0" 
-                                                FontFamily="Arial Narrow"
-                                                FontSize="14"
-                                                FontWeight="Bold" 
-                                                Margin="3,0,0,0"
-                                                Text="{Binding Apelido}" />
-                                            <TextBlock Text=" | "/>
-                                            <TextBlock 
-                                                Grid.Row="0" Grid.Column="0" 
-                                                FontFamily="Arial Narrow"
-                                                FontSize="10"
-                                                FontWeight="Bold" 
-                                                Margin="3,0,0,0"
-                                                Text="{Binding IdQuestao}" />
-                                        </StackPanel>
+            <TreeView 
+                    Name="treeQuestions" 
+                    Grid.Row="1" Grid.Column="0"
+                    Margin="5" Padding="0"
+                    ItemsSource="{Binding Questoes_Level_0}"
+                    d:ItemsSource="{d:SampleData ItemCount=5}"
+                    SelectedItemChanged="treeQuestions_SelectedItemChanged"
+                    >
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding FilhosWatch}">
+                        <Border 
+                        Padding="3"
+                        BorderBrush="Green" 
+                        BorderThickness="1 0 0 1" 
+                        SnapsToDevicePixels="True"
+                        CornerRadius="2"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                    >
+                            <Grid Margin="0" MinWidth="100">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock 
+                                            Grid.Row="1" Grid.Column="0" 
+                                            FontFamily="Arial Narrow"
+                                            FontSize="14"
+                                            FontWeight="Bold" 
+                                            Margin="3,0,0,0"
+                                            Text="{Binding Numeracao_Original}" />
+                                    <TextBlock Text=" -"/>
+                                    <TextBlock 
+                                            Grid.Row="1" Grid.Column="0" 
+                                            FontFamily="Arial Narrow"
+                                            FontSize="14"
+                                            FontWeight="Bold" 
+                                            Margin="3,0,0,0"
+                                            Text="{Binding Apelido}" />
+                                    <TextBlock Text=" | "/>
+                                    <TextBlock 
+                                            Grid.Row="0" Grid.Column="0" 
+                                            FontFamily="Arial Narrow"
+                                            FontSize="10"
+                                            FontWeight="Bold" 
+                                            Margin="3,0,0,0"
+                                            Text="{Binding IdQuestao}" />
+                                </StackPanel>
 
-                                    </Grid>
-                                </Border>
-                            </HierarchicalDataTemplate>
-                        </TreeView.ItemTemplate>
-                    </TreeView>
-                </TabItem>
-                <TabItem >
-                    <TabItem.Header>
-                        <materialDesign:PackIcon Kind="MathIntegral" />
-                    </TabItem.Header>
-                    <simbs:LatexSimbolsControl 
-                        Margin="5 10 5 5"
-                        />
-                </TabItem>
-                <TabItem >
-                    <TabItem.Header>
-                        <TextBlock/>
-                    </TabItem.Header>
-                </TabItem>
-                <TabItem >
-                    <TabItem.Header>
-                        <TextBlock/>
-                    </TabItem.Header>
-                </TabItem>
-                <TabItem >
-                    <TabItem.Header>
-                        <TextBlock/>
-                    </TabItem.Header>
-                </TabItem>
-            </TabControl>
+                            </Grid>
+                        </Border>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
 
             <!--<DataGrid 
                 Name="gridQuestions" 

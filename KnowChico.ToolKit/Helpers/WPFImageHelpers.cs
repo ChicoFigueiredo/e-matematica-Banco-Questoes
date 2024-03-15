@@ -61,6 +61,25 @@ namespace KnowChico.ToolKit.Helpers
             return bitmap;
         }
 
+        public static BitmapImage ConvertToBitmapImage(this byte[] buffer)
+        {
+            if (buffer == null)
+                return null;
+
+            var bitmap = new BitmapImage();
+
+            using (var stream = new MemoryStream(buffer))
+            {
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.StreamSource = stream;
+                bitmap.EndInit();
+            }
+
+            bitmap.Freeze(); // optionally make it cross-thread accessible
+            return bitmap;
+        }
+
         public static MemoryStream GetClipboardPNGResizedStreamMemory(double minimumDPIExpect = 200)
         {
             if (Clipboard.ContainsImage())

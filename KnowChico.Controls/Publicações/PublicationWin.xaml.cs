@@ -45,7 +45,8 @@ namespace KnowChico.Controls.Publicações
 
         public PublicationWin(){
             InitializeComponent();
-            Build_Toolbar();
+            Build_Latex_Toolbar();
+            Build_Simbols_Toolbar();
         } 
         public PublicationWin(Publication Pub, PublicationSelect _LinkedPublicationsControl = null) : this()
         {
@@ -78,7 +79,7 @@ namespace KnowChico.Controls.Publicações
             Update_Title(null, null);
         }
 
-        private void Build_Toolbar()
+        private void Build_Latex_Toolbar()
         {
             List<LatexIconMenu> iconesMenu = dbLatex.LatexIconMenus
                                                     .Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor)
@@ -105,7 +106,7 @@ namespace KnowChico.Controls.Publicações
                 bi.BeginInit();
                 bi.StreamSource = new MemoryStream(Convert.FromBase64String(ic.vImagemBase64));
                 bi.EndInit();
-                Image img = new Image() { Source = bi, Width = 20, Height = 20 };
+                Image img = new Image() { Source = bi , Cursor = Cursors.Hand }; //, Width = 20, Height = 20
 
                 Fluent.Button btn = new() { Name = ic.vNome.Replace(" ","_"), Header = ic.vNome, DataContext = ic };
                 btn.Click += Dinamic_Button_Click;
@@ -117,6 +118,7 @@ namespace KnowChico.Controls.Publicações
             }
 
             GlobalVariables.TabEdicaoAtual = menuTabEdicao;
+            GlobalVariables.TabSimbolosAtual = menuTabSimbolos;
 
         }
 
@@ -153,6 +155,76 @@ namespace KnowChico.Controls.Publicações
                     textArea.Selection.ReplaceSelectionWithText(strSelecaoAnterior);
             }
         }
+
+        private void Build_Simbols_Toolbar()
+        {
+            var ListSimbols = dbLatex.LatexSimbols
+                                     .Include(i => i.SimbolGroup)
+                                     .OrderBy(o => o.SimbolGroupId)
+                                     .ThenBy(o => o.IdSimbol)
+                                     .ToList<LatexSimbol>();
+            int groupIdAtual = -1;
+            RibbonGroupBox GroupAtual = new() { Name = "GrupoSimbolos", Header = "Símbolos" };
+            menuTabSimbolos.Groups.Add(GroupAtual);
+            Fluent.InRibbonGallery Galeria = null;
+            Fluent.DropDownButton DropDownAtual = null;
+            foreach (var s in ListSimbols)
+            {
+                if (groupIdAtual != s.SimbolGroupId)
+                {
+                    groupIdAtual = s.SimbolGroupId;
+                    //GroupAtual = new() { Name = s.SimbolGroup.SimbolGroup.Replace(" ", "_").Replace("-", "_"), Header = s.SimbolGroup.SimbolGroup };
+                    DropDownAtual = new() { Name = s.SimbolGroup.SimbolGroup.Replace(" ", "_").Replace("-", "_"), Header = s.SimbolGroup.SimbolGroup };
+                    Galeria = new() { ItemWidth = 35, ItemHeight = 35, Padding = new Thickness(0), GalleryPanelContainerHeight = 300 };
+                    DropDownAtual.Items.Add(Galeria);
+                    GroupAtual.Items.Add(DropDownAtual);
+                }
+                BitmapSource imgSrc = s.Image;
+                Image img = new() { 
+                    Source = imgSrc,
+                    Stretch = Stretch.Uniform,
+                    Width = 24,
+                    Height = 24,
+                    VerticalAlignment = VerticalAlignment.Top,   
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = new Thickness(0),
+                };
+                System.Windows.Controls.Button btn = new();
+                btn.Click += Simbol_Click;
+                btn.Style = (Style)FindResource("MaterialDesignFlatButton"); 
+                btn.Width = 30;
+                btn.Height = 30;
+                btn.Background = null;
+                btn.BorderThickness = new Thickness(0);
+                btn.Content = img;
+                btn.Padding = new Thickness(0);
+                btn.Margin = new Thickness(0);
+                btn.ToolTip = $"{ (s.UnicodeSimbol ?? "").Trim() } {s.Package}".Trim();
+                btn.Cursor = Cursors.Hand;
+                btn.DataContext = s;
+                Galeria.Items.Add (btn);
+                if (DropDownAtual.LargeIcon == null)
+                    DropDownAtual.LargeIcon = imgSrc;
+            }
+        }
+
+
+        private void Simbol_Click(object sender, RoutedEventArgs e)
+        {
+            if (GlobalVariables.LatexEditorAtual != null)
+            {
+                LatexSimbol ls = (sender as Control).DataContext as LatexSimbol;
+                GlobalVariables.LatexEditorAtual.TextArea.Selection.ReplaceSelectionWithText(ls.LatexCommand);
+                GlobalVariables.LatexEditorAtual.Focus();
+
+                System.Windows.Controls.Button btn = sender as System.Windows.Controls.Button;
+                Fluent.InRibbonGallery Galeria = btn.Parent as Fluent.InRibbonGallery;
+                Fluent.DropDownButton DropDownAtual = Galeria.Parent as Fluent.DropDownButton;
+                DropDownAtual.LargeIcon = ls.Image;
+            }
+
+        }
+
 
         private void Update_Title(object sender, EventArgs e)
         {

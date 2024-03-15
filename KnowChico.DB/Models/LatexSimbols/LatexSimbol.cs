@@ -31,16 +31,33 @@ namespace KnowChico.DB.LatexSimbols
 
         [NotMapped]
         private BitmapSource _ImageSource { get; set; }
-        
+
         [NotMapped]
         public BitmapSource Image
         {
-            get { 
+            get
+            {
                 if (_ImageSource != null)
                     return _ImageSource;
 
                 _ImageSource = PNGSimbol.ConvertToBitmapSource();
                 return _ImageSource;
+            }
+        }
+
+        [NotMapped]
+        private BitmapImage _BitmapImageSource { get; set; }
+
+        [NotMapped]
+        public BitmapImage BitmapImage
+        {
+            get
+            {
+                if (_BitmapImageSource != null)
+                    return _BitmapImageSource;
+
+                _BitmapImageSource = PNGSimbol.ConvertToBitmapImage();
+                return _BitmapImageSource;
             }
         }
 
