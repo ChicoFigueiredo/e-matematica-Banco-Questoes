@@ -12,5 +12,6 @@ namespace KnowChico.Controls
     {
         public static ServiceProvider serviceProvider { get; set; }
         public static TextEditorEx LatexEditorAtual { get; set; }
+        public static Fluent.RibbonTabItem TabEdicaoAtual { get; set; }
     }
 }

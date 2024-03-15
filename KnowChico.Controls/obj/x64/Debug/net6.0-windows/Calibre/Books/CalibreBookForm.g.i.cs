@@ -154,7 +154,7 @@ namespace KnowChico.Controls.Calibre {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/calibre/books/calibrebookform.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/calibre/books/calibrebookform.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\..\Calibre\Books\CalibreBookForm.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

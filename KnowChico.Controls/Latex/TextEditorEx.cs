@@ -88,6 +88,54 @@ namespace KnowChico.Controls.Latex
             }
 
         }
+
+        private void GenerateShortcut()
+        {
+
+            List<LatexIconMenu> iconesMenu = dbLatex.LatexIconMenus.Where(w => w.idLatexIconMenu_SubGroup == BancoQuestoesConstants.defaultButtonsLatexEditor).ToList();
+            iconesMenu
+                .ForEach(i => {
+                    if (i.vKeyShortcut != null)
+                    {
+                        Button b = new Button();
+                        b.Tag = i.vTemplateLatex;
+                        b.Click += (sender, e) =>
+                        {
+                            ToolBar toolBarFloat = (sender as Button).Parent as ToolBar;
+                            TextEditorEx textEditor = GlobalVariables.LatexEditorAtual;
+                            TextArea textArea = textEditor.TextArea;
+                            Button btn = sender as Button;
+                            string strReplacement = btn.Tag.ToString();
+
+                            int initialSelectionOffset = textArea.Selection.IsEmpty ?
+                                                                  textArea.Caret.Offset :
+                                                                  Math.Min(textArea.Document.GetOffset(textArea.Selection.StartPosition.Line, textArea.Selection.StartPosition.Column),
+                                                                  textArea.Document.GetOffset(textArea.Selection.EndPosition.Line, textArea.Selection.EndPosition.Column));
+
+                            int diffOffset = strReplacement.IndexOf(textEditor.DelimiterTemplateAssistant);
+                            int diffOffset2 = strReplacement.IndexOf(textEditor.DelimiterTemplateAssistant, diffOffset + 1);
+                            int lenghtOfSubst = 0;
+                            if (diffOffset2 > 0)
+                                lenghtOfSubst = diffOffset2 - diffOffset;
+
+                            //textArea.Document.Replace(textArea.Document.GetOffset(textArea.Caret.Location), 0, strReplacement);
+                            string strSelecaoAnterior = textArea.Selection.GetText() ?? "";
+                            textArea.Selection.ReplaceSelectionWithText(strReplacement);
+                            if (diffOffset >= 0)
+                            {
+                                textArea.Caret.Offset = initialSelectionOffset + diffOffset;
+                                //textArea.Selection = Selection.Create(textArea, textArea.Caret.Offset, textArea.Caret.Offset + lenghtOfSubst + 1);
+                                textArea.Selection = Selection.Create(textArea, textArea.Caret.Offset, textArea.Caret.Offset + lenghtOfSubst + 1);
+                                if (strSelecaoAnterior != "" && !strSelecaoAnterior.Contains(textEditor.DelimiterTemplateAssistant))
+                                    textArea.Selection.ReplaceSelectionWithText(strSelecaoAnterior);
+                            }
+                        };
+                        if (!listToolBarShotCurts.ContainsKey(i.vKeyShortcut.ToUpper()))
+                            listToolBarShotCurts.Add(i.vKeyShortcut.ToUpper(), b);
+                    }
+                });
+        }
+
         private void GenerateToolbar()
         {
             ToolbarControl.Padding = new Thickness(0, 0, 0, 0);
@@ -157,8 +205,10 @@ namespace KnowChico.Controls.Latex
         public TextEditorEx()
         {
             LoadAutoCompleteList();
-            GenerateToolbar();
-            
+            //GenerateToolbar();
+            GenerateShortcut();
+
+
 
             TextArea.TextEntering += TexEditorEx_TextArea_TextEntering;
             TextArea.TextEntered += TexEditorEx_TextArea_TextEntered;
@@ -172,6 +222,7 @@ namespace KnowChico.Controls.Latex
                 currentTextEditorArea = this;
                 CurrentControl.Global = this;
                 GlobalVariables.LatexEditorAtual = this;
+                (GlobalVariables.TabEdicaoAtual.Parent as Fluent.RibbonTabControl).SelectedItem = GlobalVariables.TabEdicaoAtual;
             };
             this.LostFocus += (s, e) => {
                 Debug.WriteLine("lost");

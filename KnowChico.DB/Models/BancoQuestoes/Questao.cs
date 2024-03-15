@@ -11,6 +11,7 @@ namespace KnowChico.DB.BancoQuestoes
         public Questao()
         {
             InverseIdQuestao_PaiNavigation = new HashSet<Questao>();
+            InverseIdQuestao_OriginalNavigation = new HashSet<Questao>();
             Questao_Imagens = new HashSet<Questao_Imagens>();
             Questao_Itens = new HashSet<Questao_Itens>();
         }
@@ -48,7 +49,9 @@ namespace KnowChico.DB.BancoQuestoes
         public string? Cargo { get; set; }
         [MaxLength(50)]
         public string? Nivel_Cargo { get; set; }
-        
+
+        public long? IdQuestao_Original { get; set; }
+
 
         public virtual Questao_Dificuldade DificuldadeNavigation { get; set; }
         public virtual Editor EditoraNavigation { get; set; }
@@ -60,5 +63,9 @@ namespace KnowChico.DB.BancoQuestoes
         public virtual ICollection<QuestaoTagConhecimento> QuestaoTagConhecimento { get; set; }
         public virtual ICollection<Questao_Imagens> Questao_Imagens { get; set; }
         public virtual ICollection<Questao_Itens> Questao_Itens { get; set; }
+
+        public virtual Questao IdQuestao_OriginalNavigation { get; set; }
+        public virtual ICollection<Questao> InverseIdQuestao_OriginalNavigation { get; set; }
+
     }
 }

@@ -83,7 +83,7 @@ namespace KnowChico.Controls.Latex.Admin {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;V1.0.0.0;component/latex/admin/latexautocompletecontrol.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/KnowChico.Controls;component/latex/admin/latexautocompletecontrol.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\..\Latex\Admin\LatexAutoCompleteControl.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

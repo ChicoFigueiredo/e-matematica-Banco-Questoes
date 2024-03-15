@@ -19,6 +19,9 @@ namespace KnowChico.DB.LatexSimbols
         public int iOrdem { get; set; }
         public string vKeyShortcut { get; set; }
 
+        public int iTipoIcone { get; set; } = 1;
+        public string vGrupo { get; set; } = "Padrão";
+
         public virtual LatexIconMenu_SubGroup idLatexIconMenu_SubGroupNavigation { get; set; }
     }
 }

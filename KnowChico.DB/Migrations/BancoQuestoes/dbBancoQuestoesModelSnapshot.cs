@@ -380,6 +380,9 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .IsUnicode(true)
                         .HasColumnType("TEXT");
 
+                    b.Property<long?>("IdQuestao_Original")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long?>("IdQuestao_Pai")
                         .HasColumnType("INTEGER");
 
@@ -456,6 +459,8 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.HasIndex("Dificuldade");
 
                     b.HasIndex("Editora");
+
+                    b.HasIndex("IdQuestao_Original");
 
                     b.HasIndex("IdQuestao_Pai");
 
@@ -964,6 +969,11 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                         .HasForeignKey("Editora")
                         .HasConstraintName("FK_Questao_Editor");
 
+                    b.HasOne("KnowChico.DB.BancoQuestoes.Questao", "IdQuestao_OriginalNavigation")
+                        .WithMany("InverseIdQuestao_OriginalNavigation")
+                        .HasForeignKey("IdQuestao_Original")
+                        .HasConstraintName("FK_Questao_Questao_Original");
+
                     b.HasOne("KnowChico.DB.BancoQuestoes.Questao", "IdQuestao_PaiNavigation")
                         .WithMany("InverseIdQuestao_PaiNavigation")
                         .HasForeignKey("IdQuestao_Pai")
@@ -989,6 +999,8 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.Navigation("DificuldadeNavigation");
 
                     b.Navigation("EditoraNavigation");
+
+                    b.Navigation("IdQuestao_OriginalNavigation");
 
                     b.Navigation("IdQuestao_PaiNavigation");
 
@@ -1078,6 +1090,8 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
 
             modelBuilder.Entity("KnowChico.DB.BancoQuestoes.Questao", b =>
                 {
+                    b.Navigation("InverseIdQuestao_OriginalNavigation");
+
                     b.Navigation("InverseIdQuestao_PaiNavigation");
 
                     b.Navigation("QuestaoTagConhecimento");

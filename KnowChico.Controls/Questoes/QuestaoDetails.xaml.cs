@@ -289,6 +289,24 @@ namespace KnowChico.Controls.Questoes
                     }
                 }
             }
+            else if (e.Key == Key.F3)
+            {
+                if (this.IdQuestao_Original.Text.Length > 0)
+                {
+                    long id_q_o = -1;
+                    long.TryParse(this.IdQuestao_Original.Text.Trim(), out id_q_o);
+                    if (id_q_o > 0)
+                    {
+                        Questao question = (Questao)DataContext;
+                        Questao question_origin = question.dbQuestoes.Questao.Find(id_q_o);
+                        if (question_origin != null)
+                        {
+                            question_origin.CopyDataTo(question);
+                        }
+
+                    }
+                }
+            }
         }
 
         private void Image_MouseEnter(object sender, MouseEventArgs e)

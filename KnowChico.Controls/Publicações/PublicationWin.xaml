@@ -13,6 +13,7 @@
     Width="1024" 
     Height="768"
     Loaded="PublicationWindow_Loaded"
+    GotFocus="PublicationWindow_GotFocus"
     >
     <Fluent:RibbonWindow.Resources>
         <ResourceDictionary
@@ -114,21 +115,6 @@
                         Icon="assets/images/copy.png"
                         LargeIcon="assets/images/copy.png" />
                 </Fluent:RibbonGroupBox>
-                <!--<Fluent:RibbonGroupBox Header="Bibliotecas">
-                    <Fluent:Button 
-                        Header="Adicionar Biblioteca"
-                        LargeIcon="assets/images/library_add.png" 
-                     />
-                </Fluent:RibbonGroupBox>
-                <Fluent:RibbonGroupBox Header="Calibre">
-                    <Fluent:DropDownButton 
-                        Header="Importar Livro" 
-                        LargeIcon="assets/images/calibre-exe.png"
-                        ItemsSource="{Binding ListaBibliotecasCalibre}"
-                        ItemTemplate="{DynamicResource CalibreMenuItemTemplate}"
-                        >
-                    </Fluent:DropDownButton>
-                </Fluent:RibbonGroupBox>-->
             </Fluent:RibbonTabItem>
 
             <Fluent:RibbonTabItem Header="Questões">
@@ -142,11 +128,23 @@
                 </Fluent:RibbonGroupBox>
             </Fluent:RibbonTabItem>
 
-            <Fluent:RibbonTabItem Header="Símbolos" Group="{Binding ElementName=toolsGroup}" >
+            <Fluent:RibbonTabItem 
+                Header="Edição" Group="{Binding ElementName=toolsGroup}" 
+                x:Name="menuTabEdicao"
+                >
+                <!--<Fluent:RibbonGroupBox Header="Formatação" x:Name="Format">
+                    <Fluent:Button Header="Negrito"
+                                Icon="assets/images/library_add.png"
+                                LargeIcon="assets/images/redo.png" />
+                </Fluent:RibbonGroupBox>-->
+            </Fluent:RibbonTabItem>
+
+
+            <Fluent:RibbonTabItem Header="Símbolos2" Group="{Binding ElementName=toolsGroup}" >
                 <Fluent:RibbonGroupBox Header="Group">
                     <Fluent:Button Header="Green"
                                 Icon="assets/images/library_add.png"
-                                LargeIcon="assets/images/library_add.png" />
+                                LargeIcon="assets/images/library_add.png"  />
                     <Fluent:Button Header="Grey" 
                                 Icon="assets/images/personal.png"
                                 LargeIcon="assets/images/personal.png" />
@@ -154,8 +152,8 @@
             </Fluent:RibbonTabItem>
             
             <Fluent:Ribbon.ContextualGroups>
-                <Fluent:RibbonContextualTabGroup Header="Latex" Visibility="Visible"
-                        x:Name="toolsGroup" Background="Green" BorderBrush="Green" />
+                <Fluent:RibbonContextualTabGroup Header="Latex" Visibility="Visible" 
+                        x:Name="toolsGroup" Background="Green" BorderBrush="Green"  />
             </Fluent:Ribbon.ContextualGroups>
 
 

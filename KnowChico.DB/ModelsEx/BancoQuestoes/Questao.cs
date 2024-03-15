@@ -179,5 +179,41 @@ namespace KnowChico.DB.BancoQuestoes
             }
         }
 
+        public void CopyDataTo(Questao q)
+        {
+            q.Ano = this.Ano;
+            q.Apelido = this.Apelido;
+            q.Banca = this.Banca;   
+            q.Cargo = this.Cargo;   
+            q.Correta = this.Correta;
+            q.Dificuldade = this.Dificuldade;
+            q.Editora = this.Editora;
+            q.idPublication = this.idPublication;
+            //q.IdQuestao = this.IdQuestao;
+            q.imgGerada = this.imgGerada;
+            q.imgOriginal = this.imgOriginal;
+            q.Instituição = this.Instituição;
+            q.latexOrigin = this.latexOrigin;   
+            q.latexQuestao = this.latexQuestao;
+            q.latexResposta = this.latexResposta;   
+            q.Nivel = this.Nivel;
+            q.Nivel_Cargo = this.Nivel_Cargo;
+            //q.Numeracao = this.Numeracao;
+            q.Ordem = this.Ordem;
+            q.TipoQuestao = this.TipoQuestao;
+            q.Tipo_Numeracao = this.Tipo_Numeracao;
+            q.VideoLink = this.VideoLink;
+            foreach (var i in q.Itens)
+            {
+                var j = this.Itens.Where(w => w.Marcacao == i.Marcacao).First();
+                i.latexItem = j.latexItem;
+                i.latexOrigin = j.latexOrigin;
+                i.latexResposta = j.latexResposta;
+                i.Marcacao = j.Marcacao;
+                i.Ordem = j.Ordem;
+                i.Correta = j.Correta;
+            };
+        }
+
     }
 }

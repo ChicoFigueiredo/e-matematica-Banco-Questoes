@@ -58,8 +58,9 @@ namespace BancoQuestoesWPF
                     //services.AddDbContext<dbCalibre>(options => { options.UseSqlite(DBModels.connCalibre); });
                     
                     services.AddDbContext<dbBancoQuestoes>(options => { options.UseSqlite("DataSource=default.knowchico"); });
-                    
-                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.dbQuestoes")).FullName;
+
+                    //string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.dbQuestoes")).FullName;
+                    string strLatexMetadataFile = (new System.IO.FileInfo("./assets/latex/LatexMetadata.dbAdminConfigs")).FullName;
                     services.AddDbContext<dbLatexMetadata>(options => { options.UseSqlite($"DataSource={strLatexMetadataFile}"); });
 
                     services.AddSingleton<Channel<LatexJob>>(_ => Channel.CreateUnbounded<LatexJob>());

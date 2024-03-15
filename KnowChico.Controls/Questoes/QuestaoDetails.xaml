@@ -70,17 +70,18 @@
         <WrapPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal">
 
-                <TextBlock  >Numeração:</TextBlock>
+                <TextBlock  >Tipo:</TextBlock>
+                <ComboBox 
+                    x:Name="selTipoQuestao"
+                    SelectedValue="{Binding TipoQuestao, Mode=TwoWay}"
+                    SelectionChanged="selTipoQuestao_SelectionChanged"
+                />
+
+                <TextBlock  >| Numeração:</TextBlock>
                 <ComboBox 
                     x:Name="selNumeracao"
                     SelectedValue="{Binding Numeracao, Mode=TwoWay}"
                 />
-
-                <TextBlock  >Num. Original:</TextBlock>
-                <TextBox 
-                    MinWidth="50"
-                    Text="{Binding Numeracao_Original, Mode=TwoWay}"
-                    />
 
                 <TextBlock>| Nivel:</TextBlock>
                 <TextBox 
@@ -97,16 +98,16 @@
                     />
                 <TextBlock>| ID Pai:</TextBlock>
                 <TextBox 
-                    MinWidth="30"
+                    x:Name="IdQuestao_Pai" MinWidth="30"
                     Text="{Binding IdQuestao_Pai, Mode=TwoWay}"
                     TextAlignment="Center"  
                     />
-                <TextBlock  >| Tipo:</TextBlock>
-                <ComboBox 
-                    x:Name="selTipoQuestao"
-                    SelectedValue="{Binding TipoQuestao, Mode=TwoWay}"
-                    SelectionChanged="selTipoQuestao_SelectionChanged"
-                />
+                <TextBlock>| ID Original:</TextBlock>
+                <TextBox 
+                    x:Name="IdQuestao_Original" MinWidth="30"
+                    Text="{Binding IdQuestao_Original, Mode=TwoWay}"
+                    TextAlignment="Center"  
+                    />
                 <TextBlock  >| Dificuldade:</TextBlock>
                 <ComboBox 
                     x:Name="selDificuldade"
@@ -126,6 +127,13 @@
                 <!--Grid.Row="0" Grid.Column="0"-->
 
             <StackPanel Orientation="Horizontal">
+
+                <TextBlock  >Num. Original:</TextBlock>
+                <TextBox 
+                    MinWidth="50"
+                    Text="{Binding Numeracao_Original, Mode=TwoWay}"
+                    />
+                
                 <TextBlock   >Apelido:</TextBlock>
                 <TextBox 
                     MinWidth="100"

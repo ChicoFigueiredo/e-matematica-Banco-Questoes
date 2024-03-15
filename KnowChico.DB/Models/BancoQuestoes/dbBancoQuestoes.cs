@@ -310,6 +310,11 @@ namespace KnowChico.DB.BancoQuestoes
                     .WithMany(p => p.Questao)
                     .HasForeignKey(d => d.idPublication)
                     .HasConstraintName("FK_Questao_Publication");
+
+                entity.HasOne(d => d.IdQuestao_OriginalNavigation)
+                    .WithMany(p => p.InverseIdQuestao_OriginalNavigation)
+                    .HasForeignKey(d => d.IdQuestao_Original)
+                    .HasConstraintName("FK_Questao_Questao_Original");
             });
 
             modelBuilder.Entity<Questao_Dificuldade>(entity =>
