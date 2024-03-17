@@ -9,6 +9,7 @@ using System.Threading.Channels;
 using LatexRender5.Queue;
 using KnowChico.DB.BancoQuestoes;
 using System.Windows;
+using System.Drawing.Imaging;
 
 namespace Chico.Latex
 {
@@ -27,9 +28,9 @@ namespace Chico.Latex
         public int pendingChanges { get; set; } = 0;
 
 
-        public bool captureOutput { get; set; } = false;
-        public string OutputGeneration { get; set; } = "";
-        public string ErrorGeneration { get; set; } = "";
+        public bool captureOutput { get; set; } = true;
+        public string StdOut_Text { get; set; } = "";
+        public string StdErr_Text { get; set; } = "";
 
         private string _Latex = "";
 
@@ -127,17 +128,23 @@ namespace Chico.Latex
                 {
                     _Latex_Resp += _questao.latexResposta + "\n\n";
                     _Latex_Resp += "\n\n" + @"\vspace{5mm}" + "\n\n";
+
+                    if (itensQuestao.Count(c => c.Correta) > 0)
+                    {
+                        _Latex_Resp += "Correta: [" + itensQuestao.Where(w => w.Correta).First().Marcacao.ToUpper() + "]";
+                        _Latex_Resp += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                    }
                 }
                 itensQuestao.ForEach(i => {
                     if (i.latexResposta?.Trim().Length > 0)
                         _Latex_Resp += (i.Correta ? "[X] " : "") + i.Marcacao + ") " + i.latexResposta + "\n\n";
                 });
 
-                if (_Latex_Resp.Length == 0 && itensQuestao.Count(c => c.Correta) > 0 ) 
-                {
-                    _Latex_Resp += "Correta: [" + itensQuestao.Where(w => w.Correta).First().Marcacao.ToUpper() + "]";
-                }
                 _Latex_Resp = "\n\n" + @"\vspace{5mm}" + "\n" + @"\hrule" + "\n" + @"\vspace{5mm}" + "\n\n\n" + _Latex_Resp;
+
+                _Latex_Resp += "\n\n" + @"\vspace{5mm}" + "\n\n";
+                _Latex_Resp += _questao.latexComplemento + "\n\n";
+                _Latex_Resp += "\n\n" + @"\vspace{5mm}" + "\n\n";
 
                 _Latex += _Latex_Resp;
             }
@@ -236,8 +243,8 @@ namespace Chico.Latex
                             WindowStyle = ProcessWindowStyle.Maximized
                                 }
                             };
-                            OutputGeneration = "";
-                            ErrorGeneration = "";
+                            StdOut_Text = "";
+                            StdErr_Text = "";
                             if (this.captureOutput)
                             {
                                 proc.OutputDataReceived += new DataReceivedEventHandler(OutputHandlerStd);
@@ -250,7 +257,17 @@ namespace Chico.Latex
                                 proc.BeginErrorReadLine();
                             }
                             await proc.WaitForExitAsync();
+                            if (proc.ExitCode != 0)
+                            {
+
+                            }
+                            
                             string _imageFileName = $"{__PNGFileRendered}.png";
+                            if (this.StdOut_Text.Contains("! Emergency stop."))
+                            {
+                                GenerateErroImage( Path.Combine(tempDirectory,_imageFileName) );
+                            }
+                            
                             //if (File.Exists(_imageFileName))
                             //{
                                 //using (FileStream streamImage = new FileStream(_imageFileName, FileMode.Open, FileAccess.Read))
@@ -285,6 +302,46 @@ namespace Chico.Latex
             }
         }
 
+        private void GenerateErroImage(string ImagePath)
+        {
+            Image img = DrawText(StdOut_Text, new Font("Lucida Console", 10), Color.White, Color.Red, (int) _largura * 5);
+            img.Save(ImagePath, ImageFormat.Png);
+        }
+
+        private Image DrawText(String text, Font font, Color textColor, Color backColor, int width = 500)
+        {
+            //first, create a dummy bitmap just to get a graphics object
+            Image img = new Bitmap(1, 1);
+            Graphics drawing = Graphics.FromImage(img);
+
+            //measure the string to see how big the image needs to be
+            SizeF textSize = drawing.MeasureString(text, font, width);
+
+            //free up the dummy image and old graphics object
+            img.Dispose();
+            drawing.Dispose();
+
+            //create a new image of the right size
+            img = new Bitmap((int)textSize.Width, (int)textSize.Height);
+
+            drawing = Graphics.FromImage(img);
+
+            //paint the background
+            drawing.Clear(backColor);
+
+            //create a brush for the text
+            Brush textBrush = new SolidBrush(textColor);
+
+            drawing.DrawString(text, font, textBrush, 0, 0);
+
+            drawing.Save();
+
+            textBrush.Dispose();
+            drawing.Dispose();
+
+            return img;
+
+        }
         private string writeScript(bool overwrite = true)
         {
             string path = __PNGFileRendered + ".bat";
@@ -330,13 +387,16 @@ namespace Chico.Latex
         }
 
 
-        static void OutputHandlerStd(object sendingProcess, DataReceivedEventArgs outLine)
+        private void OutputHandlerStd(object sendingProcess, DataReceivedEventArgs outLine)
         {
             Debug.WriteLine(outLine.Data);
+            StdOut_Text += outLine.Data + "\n";
         }
-        static void OutputHandlerErr(object sendingProcess, DataReceivedEventArgs outLine)
+
+        private void OutputHandlerErr(object sendingProcess, DataReceivedEventArgs outLine)
         {
             Debug.WriteLine(outLine.Data);
+            StdErr_Text += outLine.Data + "\n";
         }
     }
 

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.DB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6035a447a56b6bd5f01dcf8d2ef547cb00b6ce46")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6be9cefae617b1c5dc253953cbc3a9e8f188140")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.DB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.DB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
