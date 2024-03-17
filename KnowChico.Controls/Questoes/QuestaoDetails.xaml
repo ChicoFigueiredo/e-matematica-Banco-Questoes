@@ -146,6 +146,12 @@
                     Text="{Binding Banca, Mode=TwoWay}" 
                 />
 
+                <TextBlock  >| Ano:</TextBlock>
+                <TextBox
+                    x:Name="txtAno" MinWidth="50"
+                    Text="{Binding Ano, Mode=TwoWay}" 
+                />
+
                 <TextBlock  >| Instituição:</TextBlock>
                 <TextBox
                     x:Name="txtInstituição" MinWidth="50"

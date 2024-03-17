@@ -1,4 +1,3 @@
-T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\Assets\Latex\LatexMetadata.dbAdminConfigs
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\runtimes\win-x64\native\WebView2Loader.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\x86\leptonica-1.80.0.dll
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\x86\tesseract41.dll
@@ -16,6 +15,7 @@ T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-wi
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.JSON
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\Assets\Latex\LatexAutoComplete.txt
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\Assets\Latex\LatexMetadata.db
+T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\Assets\Latex\LatexMetadata.dbAdminConfigs
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\KnowChico.App.dll.config
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\KnowChico.App.deps.json
 T:\Dev\e-Matematica\banco-questoes.windows\KnowChico.App\bin\x64\Debug\net6.0-windows\KnowChico.App.runtimeconfig.json

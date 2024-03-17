@@ -196,14 +196,14 @@
                     </StackPanel>
                 </Button>
 
-                <Button x:Name="btnAddNewChild" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewChild_Click" >
+                <Button x:Name="btnAddNewChild" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewChild_Click"  ToolTip="CTRL + SHIFT + [+]" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <materialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnAddNewChildText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Filho</TextBlock>
                     </StackPanel>
                 </Button>
 
-                <Button x:Name="btnAddNewBrother" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewBrother_Click" >
+                <Button x:Name="btnAddNewBrother" Background="{x:Null}" BorderBrush="#FF8522BD" Foreground="#FF8522BD" Click="btnAddNewBrother_Click" ToolTip="CTRL + [+]" >
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Width="Auto">
                         <materialDesign:PackIcon Kind="Add" Padding="0" Margin="0" HorizontalAlignment="Left"  Width="20" Height="20"/>
                         <TextBlock x:Name="btnAddNewBrotherText" Foreground="#FF8522BD" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">Novo Irmão</TextBlock>

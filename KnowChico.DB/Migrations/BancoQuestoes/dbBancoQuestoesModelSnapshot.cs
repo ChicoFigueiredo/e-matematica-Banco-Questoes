@@ -441,6 +441,10 @@ namespace KnowChico.DB.Migrations.BancoQuestoes
                     b.Property<byte[]>("imgOriginal")
                         .HasColumnType("BLOB");
 
+                    b.Property<string>("latexComplemento")
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("latexOrigin")
                         .IsUnicode(true)
                         .HasColumnType("TEXT");

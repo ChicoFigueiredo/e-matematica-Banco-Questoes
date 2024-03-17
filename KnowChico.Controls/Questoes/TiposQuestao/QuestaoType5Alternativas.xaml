@@ -23,7 +23,7 @@
                         FontFamily="Consolas"
                         TextSource="{Binding latexQuestao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         FontSize="09pt"
-                        MinHeight="90"
+                        MinHeight="50"
                         MaxHeight="1000"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                         UseContainerPanelContainer="True"
@@ -77,7 +77,7 @@
                         FontFamily="Consolas" 
                         TextSource="{Binding latexResposta, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         FontSize="09pt"
-                        MinHeight="90"
+                        MinHeight="50"
                         MaxHeight="1000"
                         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                         UseContainerPanelContainer="True"
@@ -140,7 +140,20 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-
+            <latex:TextEditorEx
+                xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+                x:Name="QuestaoComplemento"
+                SyntaxHighlighting="LaTeX"
+                FontFamily="Consolas" 
+                TextSource="{Binding latexComplemento, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                FontSize="09pt"
+                MinHeight="50"
+                MaxHeight="1000"
+                Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                UseContainerPanelContainer="True"
+                WordWrap="True"
+                VerticalScrollBarVisibility="Disabled"
+            />  
         </StackPanel>
     </Grid>
 

@@ -183,31 +183,53 @@ namespace KnowChico.Controls.Questoes
                 {
                     q.IdQuestao_Pai = questaoSelecionada.IdQuestao;
                     q.Nivel = (byte)(questaoSelecionada.Nivel + 1);
+                    
+                    Questao modelo = null;
+                    if (questaoSelecionada.Nivel == 0)
+                        modelo = pub.Questoes_Level_0?.Last(w => w.IdQuestao != questaoSelecionada.IdQuestao)?.Filhos?.Last(); 
+                    else
+                        modelo = questaoSelecionada.Pai?.Filhos?.Last();
 
-                    if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
+                    if (modelo != null)
                     {
-                        tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
-                        q.Tipo_Questao = questaoSelecionada.Filhos.Count == 0 ? nv.nextTipo : questaoSelecionada.Filhos?.Last().Tipo_Questao ?? nv.nextTipo;
-                        q.Tipo_Numeracao = questaoSelecionada.Filhos.Count == 0 ? nv.numeracao : questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? nv.numeracao;
-                        q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : nomeTipo[nv.nextTipo].apelido;
-                        string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        apel = apel.Replace(num, "").Trim();
-                        q.Apelido = $"{apel} {(questaoSelecionada.Filhos.Count == 0 ? num : q.Numeracao_Original)}";
+                        q.Tipo_Questao = modelo.Tipo_Questao;
+                        q.Tipo_Numeracao = modelo.Tipo_Numeracao;
+                        q.Numeracao_Original = modelo.Numeracao_Next;
+                        q.Apelido = modelo.Apelido.Replace(modelo.Numeracao_Original, q.Numeracao_Original).Trim();
+                        q.Ano = modelo.Ano;
+                        q.Banca = modelo.Banca;
+                        q.Instituição = modelo.Instituição;
+                        q.Cargo = modelo.Cargo;
+                        q.Editora = modelo.Editora;
                     }
                     else
                     {
-                        q.Tipo_Questao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Questao ?? TiposQuestoes.Com_5_Alternativas : questaoSelecionada.Tipo_Questao;
-                        q.Tipo_Numeracao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal : questaoSelecionada.Tipo_Numeracao;
-                        q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : "1";
-                        string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : "Seção ";
-                        string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        apel = apel.Replace(num, "").Trim();
-                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+                        if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
+                        {
+                            tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
+                            q.Tipo_Questao = questaoSelecionada.Filhos.Count == 0 ? nv.nextTipo : questaoSelecionada.Filhos?.Last().Tipo_Questao ?? nv.nextTipo;
+                            q.Tipo_Numeracao = questaoSelecionada.Filhos.Count == 0 ? nv.numeracao : questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? nv.numeracao;
+                            q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
+                            string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : nomeTipo[nv.nextTipo].apelido;
+                            string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (nv.numeracao == TiposNumeracao.Romana ? "I" : nv.numeracao == TiposNumeracao.Letras ? "a" : "1");
+                            apel = apel.Replace(num, "").Trim();
+                            q.Apelido = $"{apel} {(questaoSelecionada.Filhos.Count == 0 ? num : q.Numeracao_Original)}";
+                        }
+                        else
+                        {
+                            q.Tipo_Questao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Questao ?? TiposQuestoes.Com_5_Alternativas : questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal : questaoSelecionada.Tipo_Numeracao;
+                            q.Numeracao_Original = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Next : "1";
+                            string apel = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Apelido : "Seção ";
+                            string num = questaoSelecionada.Filhos.Count > 0 ? questaoSelecionada.Filhos?.Last().Numeracao_Original : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                            apel = apel.Replace(num, "").Trim();
+                            q.Apelido = $"{apel} {q.Numeracao_Original}";
+                        }
                     }
+
                     questaoSelecionada.Filhos?.Add(q);
                 }
-                else
+                else // irmão
                 {
                     q.IdQuestao_Pai = questaoSelecionada.IdQuestao_Pai;
                     q.Nivel = questaoSelecionada.Nivel;
@@ -216,13 +238,51 @@ namespace KnowChico.Controls.Questoes
                     if (nomeTipo.ContainsKey(questaoSelecionada.Tipo_Questao))
                     {
                         tpQuestoes nv = nomeTipo[questaoSelecionada.Tipo_Questao];
-                        q.Tipo_Questao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Questao : questaoPai.Filhos.Count == 0 ? nv.nextTipo : questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
-                        q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
-                        q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        string apel = questaoPai.Nivel == 0 ? questaoSelecionada.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
-                        string num = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
-                        apel = apel.Replace(num, q.Numeracao_Original).Trim();
-                        q.Apelido = $"{apel}";
+
+                        if (questaoPai.Nivel == 0)
+                        {
+                            q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = questaoSelecionada.Tipo_Numeracao;
+                            q.Numeracao_Original = questaoSelecionada.Numeracao_Next;
+                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Ano = questaoSelecionada.Ano;
+                            q.Banca = questaoSelecionada.Banca;
+                            q.Instituição = questaoSelecionada.Instituição;
+                            q.Cargo = questaoSelecionada.Cargo;
+                            q.Editora = questaoSelecionada.Editora;
+                        }
+                        else if (questaoPai.Filhos.Count == 0)
+                        {
+                            q.Tipo_Questao = nv.nextTipo;
+                            q.Tipo_Numeracao = nv.numeracao;
+                            q.Numeracao_Original = questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1";
+                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Ano = questaoSelecionada.Ano;
+                            q.Banca = questaoSelecionada.Banca;
+                            q.Instituição = questaoSelecionada.Instituição;
+                            q.Cargo = questaoSelecionada.Cargo;
+                            q.Editora = questaoSelecionada.Editora;
+                        }
+                        else if (questaoPai.Filhos.Count > 0)
+                        {
+                            q.Tipo_Questao = questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
+                            q.Numeracao_Original = questaoPai.Filhos?.Last().Numeracao_Next;
+                            q.Apelido = questaoPai.Filhos?.Last().Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Ano = questaoSelecionada.Ano;
+                            q.Banca = questaoSelecionada.Banca;
+                            q.Instituição = questaoSelecionada.Instituição;
+                            q.Cargo = questaoSelecionada.Cargo;
+                            q.Editora = questaoSelecionada.Editora;
+                        }
+
+                        //q.Tipo_Questao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Questao : questaoPai.Filhos.Count == 0 ? nv.nextTipo : questaoPai.Filhos?.Last().Tipo_Questao ?? questaoSelecionada.Tipo_Questao;
+                        //q.Tipo_Numeracao = questaoPai.Nivel == 0 ? questaoSelecionada.Tipo_Numeracao : questaoPai.Filhos.Count == 0 ? nv.numeracao : questaoPai.Filhos?.Last().Tipo_Numeracao ?? questaoSelecionada.Tipo_Numeracao;
+                        //q.Numeracao_Original = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Next : questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        //string apel = questaoPai.Nivel == 0 ? questaoSelecionada.Apelido : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido);
+                        //string num = questaoPai.Nivel == 0 ? questaoSelecionada.Numeracao_Original : (questaoPai.Filhos.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : (questaoPai.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1"));
+                        //apel = apel.Replace(num, q.Numeracao_Original).Trim();
+                        //q.Apelido = $"{apel}";
 
                         //int num_proximo = -1;
                         //int.TryParse(num, out num_proximo);
@@ -235,13 +295,52 @@ namespace KnowChico.Controls.Questoes
                     }
                     else
                     {
-                        q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
-                        q.Tipo_Numeracao = (questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Tipo_Numeracao : TiposNumeracao.Normal) ?? TiposNumeracao.Normal;
-                        q.Numeracao_Original = questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
-                        string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido;
-                        string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : "";
-                        apel = apel.Replace(num, "").Trim();
-                        q.Apelido = $"{apel} {q.Numeracao_Original}";
+
+                        if (questaoPai.Nivel == 0)
+                        {
+                            q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = TiposNumeracao.Normal;
+                            q.Numeracao_Original = questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1";
+                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Ano = questaoSelecionada.Ano;
+                            q.Banca = questaoSelecionada.Banca;
+                            q.Instituição = questaoSelecionada.Instituição;
+                            q.Cargo = questaoSelecionada.Cargo;
+                            q.Editora = questaoSelecionada.Editora;
+                        }
+                        else if (questaoPai.Filhos.Count == 0)
+                        {
+                            q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = TiposNumeracao.Normal;
+                            q.Numeracao_Original = questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1";
+                            q.Apelido = questaoPai.Apelido.Replace(questaoSelecionada.Numeracao_Original, "").Trim();
+                            q.Ano = questaoSelecionada.Ano;
+                            q.Banca = questaoSelecionada.Banca;
+                            q.Instituição = questaoSelecionada.Instituição;
+                            q.Cargo = questaoSelecionada.Cargo;
+                            q.Editora = questaoSelecionada.Editora;
+                        }
+                        else if (questaoPai.Filhos.Count > 0)
+                        {
+                            q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                            q.Tipo_Numeracao = questaoPai.Filhos?.Last().Tipo_Numeracao ?? TiposNumeracao.Normal;
+                            q.Numeracao_Original = questaoPai.Filhos?.Last().Numeracao_Next;
+                            q.Apelido = questaoPai.Filhos?.Last().Apelido.Replace(questaoPai.Filhos?.Last().Numeracao_Original ?? "", q.Numeracao_Original).Trim();
+                            q.Ano = questaoPai.Ano;
+                            q.Banca = questaoPai.Banca;
+                            q.Instituição = questaoPai.Instituição;
+                            q.Cargo = questaoPai.Cargo;
+                            q.Editora = questaoPai.Editora;
+                        }
+
+
+                        //q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
+                        //q.Tipo_Numeracao = (questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Tipo_Numeracao : TiposNumeracao.Normal) ?? TiposNumeracao.Normal;
+                        //q.Numeracao_Original = questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos.Last().Numeracao_Next : (questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1");
+                        //string apel = questaoPai.Nivel == 0 ? questaoPai.Apelido : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Apelido : questaoSelecionada.Apelido;
+                        //string num = questaoPai.Nivel == 0 ? questaoPai.Numeracao_Original : questaoPai.Filhos?.Count > 0 ? questaoPai.Filhos?.Last().Numeracao_Original : "";
+                        //apel = apel.Replace(num, "").Trim();
+                        //q.Apelido = $"{apel} {q.Numeracao_Original}";
                     }
                     questaoSelecionada.Pai?.Filhos.Add(q);
                 }
@@ -359,9 +458,26 @@ namespace KnowChico.Controls.Questoes
 
         private void QuestionSelectControl_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.S && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control) // CTRL Key
             {
-                btnSalve_Click(sender, e);
+                if ((Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift) // SHIFT Key
+                {
+                    if (e.Key == Key.Add)
+                    {
+                        AdicionarItem(true); // + Novo Filho
+                        e.Handled = true;
+                    }
+                }
+                else if (e.Key == Key.Add)
+                {
+                    AdicionarItem(false); // + Novo Irmão
+                    e.Handled = true;
+                }
+                else if (e.Key == Key.S)
+                {
+                    btnSalve_Click(sender, e);
+                    //e.Handled = true;  // é tratado por instância superior
+                }
             }
         }
 

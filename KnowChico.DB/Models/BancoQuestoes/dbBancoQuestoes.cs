@@ -315,6 +315,9 @@ namespace KnowChico.DB.BancoQuestoes
                     .WithMany(p => p.InverseIdQuestao_OriginalNavigation)
                     .HasForeignKey(d => d.IdQuestao_Original)
                     .HasConstraintName("FK_Questao_Questao_Original");
+
+                entity.Property(e => e.latexComplemento).IsUnicode(true);
+
             });
 
             modelBuilder.Entity<Questao_Dificuldade>(entity =>

@@ -27,6 +27,7 @@ using KnowChico.DB.LatexSimbols;
 using System.IO;
 using ICSharpCode.AvalonEdit.Editing;
 using ICSharpCode.AvalonEdit;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace KnowChico.Controls.Publicações
 {
@@ -154,6 +155,7 @@ namespace KnowChico.Controls.Publicações
                 if (strSelecaoAnterior != "" && !strSelecaoAnterior.Contains(textEditor.DelimiterTemplateAssistant))
                     textArea.Selection.ReplaceSelectionWithText(strSelecaoAnterior);
             }
+            textEditor.Focus();
         }
 
         private void Build_Simbols_Toolbar()
@@ -215,12 +217,14 @@ namespace KnowChico.Controls.Publicações
             {
                 LatexSimbol ls = (sender as Control).DataContext as LatexSimbol;
                 GlobalVariables.LatexEditorAtual.TextArea.Selection.ReplaceSelectionWithText(ls.LatexCommand);
-                GlobalVariables.LatexEditorAtual.Focus();
 
                 System.Windows.Controls.Button btn = sender as System.Windows.Controls.Button;
                 Fluent.InRibbonGallery Galeria = btn.Parent as Fluent.InRibbonGallery;
                 Fluent.DropDownButton DropDownAtual = Galeria.Parent as Fluent.DropDownButton;
                 DropDownAtual.LargeIcon = ls.Image;
+
+                GlobalVariables.LatexEditorAtual.Focus();
+
             }
 
         }

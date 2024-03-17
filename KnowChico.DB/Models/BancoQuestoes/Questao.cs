@@ -50,7 +50,10 @@ namespace KnowChico.DB.BancoQuestoes
         [MaxLength(50)]
         public string? Nivel_Cargo { get; set; }
 
+        public string latexComplemento { get; set; }
+
         public long? IdQuestao_Original { get; set; }
+
 
 
         public virtual Questao_Dificuldade DificuldadeNavigation { get; set; }
