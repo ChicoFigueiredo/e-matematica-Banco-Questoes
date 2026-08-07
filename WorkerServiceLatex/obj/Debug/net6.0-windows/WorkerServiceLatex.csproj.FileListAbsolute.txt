@@ -1,0 +1,5 @@
+T:\e-matematica\banco-questoes.windows\WorkerServiceLatex\obj\Debug\net6.0-windows\WorkerServiceLatex.csproj.AssemblyReference.cache
+T:\e-matematica\banco-questoes.windows\WorkerServiceLatex\obj\Debug\net6.0-windows\WorkerServiceLatex.GeneratedMSBuildEditorConfig.editorconfig
+T:\e-matematica\banco-questoes.windows\WorkerServiceLatex\obj\Debug\net6.0-windows\WorkerServiceLatex.AssemblyInfoInputs.cache
+T:\e-matematica\banco-questoes.windows\WorkerServiceLatex\obj\Debug\net6.0-windows\WorkerServiceLatex.AssemblyInfo.cs
+T:\e-matematica\banco-questoes.windows\WorkerServiceLatex\obj\Debug\net6.0-windows\WorkerServiceLatex.csproj.CoreCompileInputs.cache

@@ -1,9 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.Calibre;
-using BancoQuestoesWPFControls.Controls.CalibreBooksControls;
-using BancoQuestoesWPFControls.Windows;
+using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.Calibre;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +9,14 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Ribbon;
 using System.Windows.Input;
-
+using BancoQuestoesWPFControls;
+using Microsoft.Extensions.DependencyInjection;
+using KnowChico.Screenshot;
+using KnowChico.OCR.Windows;
+using KnowChico.OCR.Classes;
+using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.Controls;
+using KnowChico.Controls.Calibre;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -20,16 +25,17 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class MainWindow : RibbonWindow
     {
-        dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        private dbBancoQuestoes db = GlobalVariables.serviceProvider?.GetService<dbBancoQuestoes>(); //. //DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        private dbAppConfigs dbAdminConfigs = GlobalVariables.serviceProvider?.GetService<dbAppConfigs>();
+
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();
 
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = this;
-            preencheTeste();
-            //listaQuestoes = db.Questaos.ToList<Questao>();
+            //DataContext = this;
+            //listaQuestoes = dbQuestoes.Questaos.ToList<Questao>();
             //TesteGrid.ItemsSource = listaQuestoes;
         }
 
@@ -37,13 +43,9 @@ namespace BancoQuestoesWPF.Windows
         {
         }
 
-        private void TagInput_Loaded(object sender, RoutedEventArgs e)
-        {
-        }
-
         private void TesteGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            //CadastroQuestao q = new CadastroQuestao(db,(Questao) TesteGrid.SelectedItem);
+            //CadastroQuestao q = new CadastroQuestao(dbQuestoes,(Questao) TesteGrid.SelectedItem);
             //q.ShowDialog();
         }
 
@@ -67,6 +69,10 @@ namespace BancoQuestoesWPF.Windows
         {
             OCR_Get ocr = new OCR_Get();
             MessageBox.Show(ocr.GetOCRString());
+        }
+        private void EA_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(GetTextFromCapture.GetText());
         }
 
         private void RibbonWin_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -104,19 +110,23 @@ namespace BancoQuestoesWPF.Windows
         {
             CalibreBooksWindow cbw = new CalibreBooksWindow();
             books b = cbw.SelecionarBook();
-            Publication pub = b.GeneratePublication(db);
-            CalibreDB cdb = db.CalibreDB.FirstOrDefault();
-            db.SaveChangesAsync().GetAwaiter().GetResult();
+            if (b != null)
+            {
+                Publication pub = b.GeneratePublication(db);
+                BibliotecasCalibre cdb = dbAdminConfigs.BibliotecasCalibres.FirstOrDefault();
+                db.SaveChangesAsync().GetAwaiter().GetResult();
             
 
-            PublicationCalibreDB pcdb = new PublicationCalibreDB()
-            {
-                idCalibreDB = cdb.idCalibreDB,
-                idPublication = pub.idPublication
-            };
-            db.Entry(pcdb).State = EntityState.Added;
-            db.SaveChangesAsync().GetAwaiter().GetResult();
-            Tab0.AddNewPublication(pub);
+                PublicationCalibreDB pcdb = new PublicationCalibreDB()
+                {
+                    idCalibreDB = cdb.idCalibreDB,
+                    idPublication = pub.idPublication
+                };
+                db.Entry(pcdb).State = EntityState.Added;
+                db.SaveChangesAsync().GetAwaiter().GetResult();
+                Tab1.AddNewPublication(pub);
+            }
         }
+
     }
 }

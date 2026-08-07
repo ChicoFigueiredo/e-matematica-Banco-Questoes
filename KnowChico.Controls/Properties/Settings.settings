@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="LastOpenFolder" Type="System.String" Scope="User">
+      <Value Profile="(Default)">c:\</Value>
+    </Setting>
+    <Setting Name="LatexMetadataFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">./assets/latex/LatexMetadata.dbAdminConfigs</Value>
+    </Setting>
+    <Setting Name="LatexHighlightingFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">./assets/latex/latex.xshd</Value>
+    </Setting>
+    <Setting Name="LatexAutoCompleteFile" Type="System.String" Scope="User">
+      <Value Profile="(Default)">./assets/latex/LatexAutoComplete.JSON</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

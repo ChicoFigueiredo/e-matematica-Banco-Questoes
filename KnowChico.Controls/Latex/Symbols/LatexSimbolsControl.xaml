@@ -1,0 +1,64 @@
+﻿<UserControl 
+    x:Class="BancoQuestoesWPFControls.Controls.LatexSimbols.LatexSimbolsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:BancoQuestoesWPFControls.Controls.LatexSimbols"
+    mc:Ignorable="d" 
+    d:DesignHeight="450" d:DesignWidth="275"
+    d:DataContext="{d:DesignInstance Type=local:LatexSimbolsMVVM}"
+>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/KnowChico.Controls;component/Styles/ChicoKnow.Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="TextBox" BasedOn="{StaticResource KnowChico.TextBox}"/>
+            <Style TargetType="ComboBox" BasedOn="{StaticResource KnowChico.ComboBox}" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Grupo:" />
+            <ComboBox
+                x:Name="cbGrupo"
+                Margin="5 0 0 0" Padding="2"
+                ItemsSource="{Binding Grupos}"
+                SelectedIndex="{Binding GrupoSelecionadoIndex, Mode=TwoWay}"
+                DisplayMemberPath="SimbolGroup"
+                SelectedValuePath="IdSimbolGroup"
+                SelectionChanged="cbGrupo_SelectionChanged"
+                >
+            </ComboBox>
+        </StackPanel>
+        <ItemsControl x:Name="Items_Imagens" Grid.Column="0" Grid.Row="1" ItemsSource="{Binding Simbols}" d:ItemsSource="{d:SampleData ItemCount=50}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button  x:Name="btnSimbol" Width="25" Height="25" Padding="0" Margin="0" Style="{StaticResource MaterialDesignFlatButton}" Click="btnSimbol_Click">
+                            <Image 
+                                Source="{Binding Image}" 
+                                Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             />
+                            <!--<StackPanel Orientation="Horizontal">
+                                <TextBlock Text="A"/>
+                                <TextBlock Text="{Binding UnicodeSimbol, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>-->
+                        </Button>
+                    </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

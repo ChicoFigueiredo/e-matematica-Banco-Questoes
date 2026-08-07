@@ -1,0 +1,97 @@
+﻿<Window 
+    x:Class="Bibliotecas.BibliotecaNew"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+    xmlns:local="clr-namespace:Bibliotecas"
+    mc:Ignorable="d"
+    Title="Nova Biblioteca" Height="250" Width="700"
+    d:Background="White"
+    xmlns:data="clr-namespace:KnowChico.DB.BancoQuestoesAdmin;assembly=KnowChico.DB" 
+    d:DataContext="{d:DesignInstance Type=data:BibliotecasKnowChico, IsDesignTimeCreatable=True}"
+    Style="{StaticResource MaterialDesignWindow}"
+    WindowStyle="ToolWindow"
+>
+    <Window.Resources>
+        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource MaterialDesignTextBox}" >
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="Brown" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="5"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="5"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock 
+            Grid.Row="1" Grid.Column="1"  Margin="5"
+            Text="Biblioteca do Banco de Questões"
+            Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Nome da Biblioteca:" Style="{StaticResource MaterialDesignTextBlock}"/>
+            <TextBox 
+                x:Name="txtName" Text="{Binding Name, Mode=TwoWay}" 
+                MinWidth="250"
+                Style="{StaticResource MaterialDesignTextBox}"
+            />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Pasta:" Style="{StaticResource MaterialDesignTextBlock}"/>
+            <TextBox 
+                x:Name="txtPathFolder" Text="{Binding PathFolder, Mode=TwoWay}" 
+                MinWidth="250"
+                Style="{StaticResource MaterialDesignTextBox}"
+            />
+            <Button
+                x:Name="btnAcharPasta"
+                Click="btnAcharPasta_Click"
+                Style="{StaticResource MaterialDesignPaperLightButton}" Margin="0" Padding="5 0 5 0" Height="22"
+                Content="..."
+                />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Arquivo Metadados:" Style="{StaticResource MaterialDesignTextBlock}"/>
+            <TextBox 
+                x:Name="txtMetadataFile" Text="{Binding MetadataFile, Mode=TwoWay}" 
+                MinWidth="250"
+                Style="{StaticResource MaterialDesignTextBox}"
+            />
+        </StackPanel>
+
+
+        <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" FlowDirection="RightToLeft">
+            <Button
+                x:Name="btnCriar_Salvar" Width="100"
+                Click="btnCriar_Salvar_Click"
+                Style="{StaticResource MaterialDesignRaisedDarkButton}" Margin="5"
+                Content="Salvar"
+                />
+            <Button
+                x:Name="btnCancelar" Width="100"
+                Click="btnCancelar_Click"
+                Style="{StaticResource MaterialDesignPaperDarkButton}" Margin="5"
+                Content="Cancelar"
+                />
+        </StackPanel>
+
+    </Grid>
+</Window>

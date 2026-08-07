@@ -1,0 +1,10 @@
+﻿[*.cs]
+
+# CS0162: Código inacessível detectado
+dotnet_diagnostic.CS0162.severity = silent
+
+# CS8601: Possível atribuição de referência nula.
+dotnet_diagnostic.CS8601.severity = silent
+
+# CS8602: Desreferência de uma referência possivelmente nula.
+dotnet_diagnostic.CS8602.severity = silent

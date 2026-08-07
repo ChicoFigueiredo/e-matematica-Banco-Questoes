@@ -9,7 +9,8 @@
       "ChicoToolKit/1.0.0": {
         "dependencies": {
           "System.Drawing.Common": "5.0.2",
-          "PresentationCore": "4.0.0.0"
+          "PresentationCore": "4.0.0.0",
+          "PresentationFramework": "4.0.0.0"
         },
         "runtime": {
           "ChicoToolKit.dll": {}
@@ -68,6 +69,14 @@
           }
         }
       },
+      "PresentationFramework/4.0.0.0": {
+        "runtime": {
+          "PresentationFramework.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.7.3062.0"
+          }
+        }
+      },
       "System.Xaml/4.0.0.0": {
         "runtime": {
           "System.Xaml.dll": {
@@ -103,6 +112,22 @@
       "System.Deployment/4.0.0.0": {
         "runtime": {
           "System.Deployment.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.7.3062.0"
+          }
+        }
+      },
+      "ReachFramework/4.0.0.0": {
+        "runtime": {
+          "ReachFramework.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.7.3062.0"
+          }
+        }
+      },
+      "System.Printing/4.0.0.0": {
+        "runtime": {
+          "System.Printing.dll": {
             "assemblyVersion": "4.0.0.0",
             "fileVersion": "4.7.3062.0"
           }
@@ -166,6 +191,11 @@
       "serviceable": false,
       "sha512": ""
     },
+    "PresentationFramework/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
     "System.Xaml/4.0.0.0": {
       "type": "reference",
       "serviceable": false,
@@ -187,6 +217,16 @@
       "sha512": ""
     },
     "System.Deployment/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ReachFramework/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Printing/4.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

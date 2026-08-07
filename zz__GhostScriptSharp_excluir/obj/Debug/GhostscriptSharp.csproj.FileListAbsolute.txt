@@ -1,0 +1,6 @@
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\bin\Debug\GhostscriptSharp.dll
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\bin\Debug\GhostscriptSharp.pdb
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\obj\Debug\GhostscriptSharp.csproj.AssemblyReference.cache
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\obj\Debug\GhostscriptSharp.csproj.CoreCompileInputs.cache
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\obj\Debug\GhostscriptSharp.dll
+T:\e-matematica\banco-questoes.windows\GhostScriptSharp\obj\Debug\GhostscriptSharp.pdb

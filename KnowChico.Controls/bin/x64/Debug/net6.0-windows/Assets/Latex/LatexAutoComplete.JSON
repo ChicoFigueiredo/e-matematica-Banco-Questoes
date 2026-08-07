@@ -1,0 +1,4529 @@
+[
+  {
+     "Text" : "abovecaptionskip",
+     "Content" : "\\abovecaptionskip",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "abstractname",
+     "Content" : "\\abstractname{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addcontentsline",
+     "Content" : "\\addcontentsline{§file§}{§secunit§}{§entry§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : "adds an entry to the specified list or table"
+  },
+  {
+     "Text" : "addtocontents",
+     "Content" : "\\addtocontents{§file§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : "adds text (or formatting commands) directly to the file that generates the specified list or table"
+  },
+  {
+     "Text" : "addpenalty",
+     "Content" : "\\addpenalty",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addto",
+     "Content" : "\\addto",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addtocontents",
+     "Content" : "\\addtocontents{§file§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addtocounter",
+     "Content" : "\\addtocounter{§counter§}{§value§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addtolength",
+     "Content" : "\\addtolength{§\\gnat§}{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addtoversion",
+     "Content" : "\\addtoversion",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "addvspace",
+     "Content" : "\\addvspace{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "Alph",
+     "Content" : "\\Alph{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "alph",
+     "Content" : "\\alph{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "and",
+     "Content" : "\\and",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "appendix",
+     "Content" : "\\appendix",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "appendixname",
+     "Content" : "\\appendixname",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "arabic",
+     "Content" : "\\arabic{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "arraycolsep",
+     "Content" : "\\arraycolsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "arrayrulewidth",
+     "Content" : "\\arrayrulewidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "arraystretch",
+     "Content" : "\\arraystretch",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "AtBeginDocument",
+     "Content" : "\\AtBeginDocument{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "AtEndDocument",
+     "Content" : "\\AtEndDocument{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "AtEndOfClass",
+     "Content" : "\\AtEndOfClass{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "AtEndOfPackage",
+     "Content" : "\\AtEndOfPackage{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "author",
+     "Content" : "\\author{§names§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "badness",
+     "Content" : "\\badness",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "baselinestretch",
+     "Content" : "\\baselinestretch",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§abstract§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§alltt§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§appendix§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§array§}[§pos§]{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§array§}{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§center§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§description§}\\item",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§displaymath§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§document§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§enumerate§}\\item",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§eqnarray*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§eqnarray§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§equation§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§figure*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§figure*§}[§placement§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§figure§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§figure§}[§placement§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§filecontents§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§flushleft§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§flushright§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§fussypar§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§itemize§}\\item",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§list§}{§label§}{§spacing§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§lrbox§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§math§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§minipage§}[§position§]{§width§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§minipage§}{§width§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§picture§}(width,height)",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§picture§}(width,height)(xoffset,yoffset)",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§quotation§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§quote§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§sloppypar§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§tabbing§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§table*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§table*§}[§placement§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§table§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§table§}[§placement§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§tabular*§}{§width§}[§pos§]{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§tabular*§}{§width§}{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§tabular§}[§pos§]{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§tabular§}{§cols§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§thebibliography§}{§widestlabel§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§theindex§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§theorem§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§theorem§}[§optional§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§titlepage§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§trivlist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§verbatim*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§verbatim§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "begin",
+     "Content" : "\\begin{§verse§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "belowcaptionskip",
+     "Content" : "\\belowcaptionskip",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bezier",
+     "Content" : "\\bezier{§n§}(x1,y1)(x2,y2)(x3,y3)",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bfseries",
+     "Content" : "\\bfseries",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bibitem",
+     "Content" : "\\bibitem[§label§]{§citekey§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bibitem",
+     "Content" : "\\bibitem{§citekey§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bibliography",
+     "Content" : "\\bibliography{§file§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bibliographystyle",
+     "Content" : "\\bibliographystyle{§style§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "binoppenalty",
+     "Content" : "\\binoppenalty",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "boldmath",
+     "Content" : "\\boldmath",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "botfigrule",
+     "Content" : "\\botfigrule",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bottomfraction",
+     "Content" : "\\bottomfraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "bottomnumber",
+     "Content" : "\\bottomnumber",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cal",
+     "Content" : "\\cal",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "caption",
+     "Content" : "\\caption[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "caption",
+     "Content" : "\\caption{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cdots",
+     "Content" : "\\cdots",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "centerline",
+     "Content" : "\\centerline{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "chapter*",
+     "Content" : "\\chapter*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "chapter",
+     "Content" : "\\chapter[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "chapter",
+     "Content" : "\\chapter{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "chaptermark",
+     "Content" : "\\chaptermark{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "chaptername",
+     "Content" : "\\chaptername{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "CheckCommand",
+     "Content" : "\\CheckCommand{§cmd§}[§args§][§default§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "CheckCommand",
+     "Content" : "\\CheckCommand{§cmd§}[§args§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "CheckCommand",
+     "Content" : "\\CheckCommand{§cmd§}{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "circle*",
+     "Content" : "\\circle*{§diameter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "circle",
+     "Content" : "\\circle{§diameter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cite",
+     "Content" : "\\cite[§text§]{§keylist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cite",
+     "Content" : "\\cite{§keylist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cleardoublepage",
+     "Content" : "\\cleardoublepage",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "clearpage",
+     "Content" : "\\clearpage",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "cline",
+     "Content" : "\\cline{§i-j§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "columnsep",
+     "Content" : "\\columnsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "columnseprule",
+     "Content" : "\\columnseprule",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "columnwidth",
+     "Content" : "\\columnwidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "contentsline",
+     "Content" : "\\contentsline{§type§}{§text§}{§page§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "contentsname",
+     "Content" : "\\contentsname{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "CurrentOption",
+     "Content" : "\\CurrentOption",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dashbox",
+     "Content" : "\\dashbox{§dashlength§}(§width,height)[position§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dashbox",
+     "Content" : "\\dashbox{§dashlength§}(§width,height){text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "date",
+     "Content" : "\\date{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dblfigrule",
+     "Content" : "\\dblfigrule",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dblfloatpagefraction",
+     "Content" : "\\dblfloatpagefraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dblfloatsep",
+     "Content" : "\\dblfloatsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dbltextfloatsep",
+     "Content" : "\\dbltextfloatsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dbltopfraction",
+     "Content" : "\\dbltopfraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dbltopnumber",
+     "Content" : "\\dbltopnumber",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ddots",
+     "Content" : "\\ddots",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "DeclareOption*",
+     "Content" : "\\DeclareOption*{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "DeclareOption",
+     "Content" : "\\DeclareOption{§option§}{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "DeclareRobustCommand",
+     "Content" : "\\DeclareRobustCommand",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "defaultscriptratio",
+     "Content" : "\\defaultscriptratio",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "defaultscriptscriptratio",
+     "Content" : "\\defaultscriptscriptratio",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "deffootnote",
+     "Content" : "\\deffootnote[§width§}{§indention§}{§par indention§}{§definition§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "dfrac",
+     "Content" : "\\dfrac{§num§}{§den§}",
+     "PrimaryPriority" : 10,
+     "Image" : null,
+     "Description" : "inserts a big fraction in mathematics mode. "
+  },
+  {
+     "Text" : "depth",
+     "Content" : "\\depth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "descriptionlabel",
+     "Content" : "\\descriptionlabel{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "documentclass",
+     "Content" : "\\documentclass[§options§]{§style§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "documentclass",
+     "Content" : "\\documentclass{§style§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "documentstyle",
+     "Content" : "\\documentstyle[§options§]{§style§} ",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "documentstyle",
+     "Content" : "\\documentstyle{§style§} ",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "doublerulesep",
+     "Content" : "\\doublerulesep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "emergencystretch",
+     "Content" : "\\emergencystretch",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "emph",
+     "Content" : "\\emph{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§abstract§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§alltt§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§appendix§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§array§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§center§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§description§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§displaymath§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§document§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§enumerate§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§eqnarray*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§eqnarray§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§equation§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§figure*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§figure§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§filecontents§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§flushleft§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§flushright§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§fussypar§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§itemize§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§list§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§lrbox§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§math§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§minipage§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§picture§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§quotation§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§quote§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§sloppypar§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§tabbing§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§table*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§table§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§tabular*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§tabular§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§thebibliography§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§theindex§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§theorem§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§titlepage§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§trivlist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§verbatim*§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§verbatim§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "end",
+     "Content" : "\\end{§verse§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "enlargethispage*",
+     "Content" : "\\enlargethispage*{§size§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "enlargethispage",
+     "Content" : "\\enlargethispage{§size§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ensuremath",
+     "Content" : "\\ensuremath{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "evensidemargin",
+     "Content" : "\\evensidemargin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ExecuteOptions",
+     "Content" : "\\ExecuteOptions{§optionlist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "extracolsep",
+     "Content" : "\\extracolsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "family",
+     "Content" : "\\family",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fbox",
+     "Content" : "\\fbox{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fboxrule",
+     "Content" : "\\fboxrule",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fboxsep",
+     "Content" : "\\fboxsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "figurename",
+     "Content" : "\\figurename{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "floatpagefraction",
+     "Content" : "\\floatpagefraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "floatsep",
+     "Content" : "\\floatsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "flq",
+     "Content" : "\\flq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "flqq",
+     "Content" : "\\flqq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "flushbottom",
+     "Content" : "\\flushbottom",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fnsymbol",
+     "Content" : "\\fnsymbol{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontencoding",
+     "Content" : "\\fontencoding{§enc§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontfamily",
+     "Content" : "\\fontfamily{§family§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontseries",
+     "Content" : "\\fontseries{§series§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontshape",
+     "Content" : "\\fontshape{§shape§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontsize",
+     "Content" : "\\fontsize{§size§}{§skip§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fontsubfuzz",
+     "Content" : "\\fontsubfuzz",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footheight",
+     "Content" : "\\footheight",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnote",
+     "Content" : "\\footnote[§number§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnote",
+     "Content" : "\\footnote{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotemark",
+     "Content" : "\\footnotemark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotemark",
+     "Content" : "\\footnotemark[§number§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotesep",
+     "Content" : "\\footnotesep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotesize",
+     "Content" : "\\footnotesize",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotetext",
+     "Content" : "\\footnotetext[§number§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footnotetext",
+     "Content" : "\\footnotetext{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "footskip",
+     "Content" : "\\footskip",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "frac",
+     "Content" : "\\frac{§num§}{§den§}",
+     "PrimaryPriority" : 10,
+     "Image" : null,
+     "Description" : "inserts a fraction in mathematics mode. "
+  },
+  {
+     "Text" : "frame",
+     "Content" : "\\frame{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "framebox(xdimen,ydimen)",
+     "Content" : "\\framebox(§xdimen,ydimen)[position§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "framebox(xdimen,ydimen)",
+     "Content" : "\\framebox(§xdimen,ydimen){text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "framebox",
+     "Content" : "\\framebox[§width§][§position§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "framebox",
+     "Content" : "\\framebox[§width§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "frq",
+     "Content" : "\\frq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "frqq",
+     "Content" : "\\frqq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "fussy",
+     "Content" : "\\fussy",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "glossary",
+     "Content" : "\\glossary{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "glossaryentry",
+     "Content" : "\\glossaryentry{§text§}{§pagenum§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "glq",
+     "Content" : "\\glq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "glqq",
+     "Content" : "\\glqq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "grq",
+     "Content" : "\\grq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "grqq",
+     "Content" : "\\grqq",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "headheight",
+     "Content" : "\\headheight",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "headsep",
+     "Content" : "\\headsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "height",
+     "Content" : "\\height",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hline",
+     "Content" : "\\hline",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hlinefill",
+     "Content" : "\\hlinefill",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hspace*",
+     "Content" : "\\hspace*{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hspace",
+     "Content" : "\\hspace{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hss",
+     "Content" : "\\hss",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "huge",
+     "Content" : "\\huge",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "Huge",
+     "Content" : "\\Huge",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "hyphenation",
+     "Content" : "\\hyphenation{§words§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "IfFileExists",
+     "Content" : "\\IfFileExists{§file§}{§then§}{§else§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "include",
+     "Content" : "\\include{§file§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "includegraphics",
+     "Content" : "\\includegraphics[§options§]{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "includegraphics",
+     "Content" : "\\includegraphics{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "includeonly",
+     "Content" : "\\includeonly{§filelist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "index",
+     "Content" : "\\index{§entry§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "indexname",
+     "Content" : "\\indexname{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "indexspace",
+     "Content" : "\\indexspace",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "input",
+     "Content" : "\\input{§file§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "InputIfFileExists",
+     "Content" : "\\InputIfFileExists{§file§}{§then§}{§else§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "inputlineno",
+     "Content" : "\\inputlineno",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "intextsep",
+     "Content" : "\\intextsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "item",
+     "Content" : "\\item",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "item",
+     "Content" : "\\item[§label§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "itemindent",
+     "Content" : "\\itemindent",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "itemsep",
+     "Content" : "\\itemsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "iterate",
+     "Content" : "\\iterate",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "itshape",
+     "Content" : "\\itshape",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "kill",
+     "Content" : "\\kill",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "label",
+     "Content" : "\\label{§key§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelenumi",
+     "Content" : "\\labelenumi",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelitemi",
+     "Content" : "\\labelitemi",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelitemii",
+     "Content" : "\\labelitemii",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelitemiii",
+     "Content" : "\\labelitemiii",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelitemiv",
+     "Content" : "\\labelitemiv",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelsep",
+     "Content" : "\\labelsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "labelwidth",
+     "Content" : "\\labelwidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "language",
+     "Content" : "\\language",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LARGE",
+     "Content" : "\\LARGE",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "Large",
+     "Content" : "\\Large",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "large",
+     "Content" : "\\large",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LaTeX",
+     "Content" : "\\LaTeX",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LaTeXe",
+     "Content" : "\\LaTeXe",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ldots",
+     "Content" : "\\ldots",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left",
+     "Content" : "\\left",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left(",
+     "Content" : "\\left(",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left.",
+     "Content" : "\\left.",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left/",
+     "Content" : "\\left/",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left",
+     "Content" : "\\left[",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\|",
+     "Content" : "\\left\\|",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\backslash",
+     "Content" : "\\left\\backslash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\downarrow",
+     "Content" : "\\left\\downarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\Downarrow",
+     "Content" : "\\left\\Downarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\langle",
+     "Content" : "\\left\\langle",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\lbrace",
+     "Content" : "\\left\\lbrace",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\lceil",
+     "Content" : "\\left\\lceil",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\lfloor",
+     "Content" : "\\left\\lfloor",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\uparrow",
+     "Content" : "\\left\\uparrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\Uparrow",
+     "Content" : "\\left\\Uparrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\updownarrow",
+     "Content" : "\\left\\updownarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left\\Updownarrow",
+     "Content" : "\\left\\Updownarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "left|",
+     "Content" : "\\left|",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "lefteqn",
+     "Content" : "\\lefteqn",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "lefthyphenmin",
+     "Content" : "\\lefthyphenmin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmargin",
+     "Content" : "\\leftmargin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmargini",
+     "Content" : "\\leftmargini",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmarginii",
+     "Content" : "\\leftmarginii",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmarginiii",
+     "Content" : "\\leftmarginiii",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmarginiv",
+     "Content" : "\\leftmarginiv",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmarginv",
+     "Content" : "\\leftmarginv",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmarginvi",
+     "Content" : "\\leftmarginvi",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "leftmark",
+     "Content" : "\\leftmark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "line(xslope,yslope)",
+     "Content" : "\\line(§xslope,yslope){length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "linebreak",
+     "Content" : "\\linebreak",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "linebreak",
+     "Content" : "\\linebreak[§number§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "lineskiplimits",
+     "Content" : "\\lineskiplimits",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "linethickness",
+     "Content" : "\\linethickness{§dimension§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "linewidth",
+     "Content" : "\\linewidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listfigurename",
+     "Content" : "\\listfigurename{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listfiles",
+     "Content" : "\\listfiles",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listoffigures",
+     "Content" : "\\listoffigures",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listoftables",
+     "Content" : "\\listoftables",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listparindent",
+     "Content" : "\\listparindent",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "listtablename",
+     "Content" : "\\listtablename{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LoadClass",
+     "Content" : "\\LoadClass[§optionlist§]{§class§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LoadClass",
+     "Content" : "\\LoadClass[§optionlist§]{§class§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LoadClass",
+     "Content" : "\\LoadClass{§class§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "LoadClass",
+     "Content" : "\\LoadClass{§class§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makeatletter",
+     "Content" : "\\makeatletter",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makeatother",
+     "Content" : "\\makeatother",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makebox(width,height)",
+     "Content" : "\\makebox(§width,height)[position§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makebox(width,height)",
+     "Content" : "\\makebox(§width,height){text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makebox",
+     "Content" : "\\makebox[§width§][§position§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makebox",
+     "Content" : "\\makebox[§width§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makeglossary",
+     "Content" : "\\makeglossary",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makeindex",
+     "Content" : "\\makeindex",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makelabel",
+     "Content" : "\\makelabel",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "makelabels",
+     "Content" : "\\makelabels{§number§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "MakeLowercase",
+     "Content" : "\\MakeLowercase{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "maketitle",
+     "Content" : "\\maketitle",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "MakeUppercase",
+     "Content" : "\\MakeUppercase{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "marginpar",
+     "Content" : "\\marginpar[§left§]{§right§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "marginpar",
+     "Content" : "\\marginpar{§right§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "marginparpush",
+     "Content" : "\\marginparpush",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "marginparsep",
+     "Content" : "\\marginparsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "marginparwidth",
+     "Content" : "\\marginparwidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "markboth",
+     "Content" : "\\markboth{§lefthead§}{§righthead§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "markright",
+     "Content" : "\\markright{§righthead§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathbb",
+     "Content" : "\\mathbb{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathbf",
+     "Content" : "\\mathbf{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathcal",
+     "Content" : "\\mathcal{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathds",
+     "Content" : "\\mathds{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathellipsis",
+     "Content" : "\\mathellipsis",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathfrak",
+     "Content" : "\\mathfrak{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathgroup",
+     "Content" : "\\mathgroup",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathit",
+     "Content" : "\\mathit{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathnormal",
+     "Content" : "\\mathnormal{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathrm",
+     "Content" : "\\mathrm{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathscr",
+     "Content" : "\\mathscr",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathsf",
+     "Content" : "\\mathsf{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathsterling",
+     "Content" : "\\mathsterling",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathtt",
+     "Content" : "\\mathtt{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathunderscore",
+     "Content" : "\\mathunderscore",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mathversion",
+     "Content" : "\\mathversion",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mbox",
+     "Content" : "\\mbox{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "mdseries",
+     "Content" : "\\mdseries",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "multicolumn",
+     "Content" : "\\multicolumn{§cols§}{§pos§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "multiput(xcoord,ycoord)(xdelta,ydelta)",
+     "Content" : "\\multiput(§xcoord,ycoord)(xdelta,ydelta){copies§}{§object§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "NeedsTeXFormat",
+     "Content" : "\\NeedsTeXFormat{§format§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "NeedsTeXFormat",
+     "Content" : "\\NeedsTeXFormat{§format§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newcommand",
+     "Content" : "\\newcommand{§cmd§}[§args§][§default§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newcommand",
+     "Content" : "\\newcommand{§cmd§}[§args§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newcommand",
+     "Content" : "\\newcommand{§cmd§}{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newcounter",
+     "Content" : "\\newcounter{§foo§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newcounter",
+     "Content" : "\\newcounter{§foo§}[§counter§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newenvironment",
+     "Content" : "\\newenvironment{§nam§}[§args§][§default§]{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newenvironment",
+     "Content" : "\\newenvironment{§nam§}[§args§]{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newenvironment",
+     "Content" : "\\newenvironment{§nam§}{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newfont",
+     "Content" : "\\newfont{§cmd§}{§fontname§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newlabel",
+     "Content" : "\\newlabel",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newlength",
+     "Content" : "\\newlength{§\\length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newline",
+     "Content" : "\\newline",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newpage",
+     "Content" : "\\newpage",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newsavebox",
+     "Content" : "\\newsavebox{§\\box§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newtheorem",
+     "Content" : "\\newtheorem{§envname§}[§numberedlike§]{§caption§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newtheorem",
+     "Content" : "\\newtheorem{§envname§}{§caption§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "newtheorem",
+     "Content" : "\\newtheorem{§envname§}{§caption§}[§within§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nocite",
+     "Content" : "\\nocite{§keylist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nocorr",
+     "Content" : "\\nocorr",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nocorrlist",
+     "Content" : "\\nocorrlist{§charlist§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nofiles",
+     "Content" : "\\nofiles",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nolinebreak",
+     "Content" : "\\nolinebreak",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nolinebreak",
+     "Content" : "\\nolinebreak[§number§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nonumber",
+     "Content" : "\\nonumber",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nopagebreak",
+     "Content" : "\\nopagebreak",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nopagebreak",
+     "Content" : "\\nopagebreak[§number§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "normalcolor",
+     "Content" : "\\normalcolor",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "normalfont",
+     "Content" : "\\normalfont",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "normalmarginpar",
+     "Content" : "\\normalmarginpar",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "normalsize",
+     "Content" : "\\normalsize",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "nouppercase",
+     "Content" : "\\nouppercase",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "null",
+     "Content" : "\\null",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "obeycr",
+     "Content" : "\\obeycr",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "oddsidemargin",
+     "Content" : "\\oddsidemargin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "oldstylenums",
+     "Content" : "\\oldstylenums",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "onecolumn",
+     "Content" : "\\onecolumn",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "OptionNotUsed",
+     "Content" : "\\OptionNotUsed",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "oval(width,height)",
+     "Content" : "\\oval(width,height)",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "oval(width,height)",
+     "Content" : "\\oval(§width,height)[portion§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "overbrace",
+     "Content" : "\\overbrace{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "overline",
+     "Content" : "\\overline{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PackageError",
+     "Content" : "\\PackageError{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PackageInfo",
+     "Content" : "\\PackageInfo{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PackageWarning",
+     "Content" : "\\PackageWarning{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PackageWarningNoLine",
+     "Content" : "\\PackageWarningNoLine{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagebreak",
+     "Content" : "\\pagebreak",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagebreak",
+     "Content" : "\\pagebreak[§number§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagename",
+     "Content" : "\\pagename",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagenumbering",
+     "Content" : "\\pagenumbering{§numstyle§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pageref",
+     "Content" : "\\pageref{§key§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagestyle",
+     "Content" : "\\pagestyle{§option§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pagetotal",
+     "Content" : "\\pagetotal",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paperheight",
+     "Content" : "\\paperheight",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paperwidth",
+     "Content" : "\\paperwidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paragraph*",
+     "Content" : "\\paragraph*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paragraph",
+     "Content" : "\\paragraph[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paragraph",
+     "Content" : "\\paragraph{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "paragraphmark",
+     "Content" : "\\paragraphmark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "parbox",
+     "Content" : "\\parbox[§position§]{§width§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "parbox",
+     "Content" : "\\parbox{§width§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "parsep",
+     "Content" : "\\parsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "part*",
+     "Content" : "\\part*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "part",
+     "Content" : "\\part[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "part",
+     "Content" : "\\part{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "partname",
+     "Content" : "\\partname{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "partopsep",
+     "Content" : "\\partopsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PassOptionsToClass",
+     "Content" : "\\PassOptionsToClass{§optionlist§}{§class§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "PassOptionsToPackage",
+     "Content" : "\\PassOptionsToPackage{§optionlist§}{§package§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "plus",
+     "Content" : "\\plus",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "poptabs",
+     "Content" : "\\poptabs",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "pounds",
+     "Content" : "\\pounds",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProcessOptions",
+     "Content" : "\\ProcessOptions",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProcessOptions*",
+     "Content" : "\\ProcessOptions*",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "providecommand",
+     "Content" : "\\providecommand{§cmd§}[§args§][§default§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "providecommand",
+     "Content" : "\\providecommand{§cmd§}[§args§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "providecommand",
+     "Content" : "\\providecommand{§cmd§}{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesClass",
+     "Content" : "\\ProvidesClass{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesClass",
+     "Content" : "\\ProvidesClass{§name§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesFile",
+     "Content" : "\\ProvidesFile{§ma,e§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesFile",
+     "Content" : "\\ProvidesFile{§name§}{§release§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesPackage",
+     "Content" : "\\ProvidesPackage{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ProvidesPackage",
+     "Content" : "\\ProvidesPackage{§name§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "put(xcoord,ycoord)",
+     "Content" : "\\put(§xcoord,ycoord){text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "raisebox",
+     "Content" : "\\raisebox{§distance§}[§extendabove§][§extendbelow§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "raisebox",
+     "Content" : "\\raisebox{§distance§}[§extendabove§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "raisebox",
+     "Content" : "\\raisebox{§distance§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ref",
+     "Content" : "\\ref{§key§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "refname",
+     "Content" : "\\refname{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "refstepcounter",
+     "Content" : "\\refstepcounter{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewcommand",
+     "Content" : "\\renewcommand{§cmd§}[§args§][§default§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewcommand",
+     "Content" : "\\renewcommand{§cmd§}[§args§]{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewcommand",
+     "Content" : "\\renewcommand{§cmd§}{§def§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewenvironment",
+     "Content" : "\\renewenvironment{§nam§}[§args§][§default§]{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewenvironment",
+     "Content" : "\\renewenvironment{§nam§}[§args§]{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "renewenvironment",
+     "Content" : "\\renewenvironment{§nam§}{§begdef§}{§enddef§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "RequirePackage",
+     "Content" : "\\RequirePackage[§optionlist§]{§package§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "RequirePackage",
+     "Content" : "\\RequirePackage[§optionlist§]{§package§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "RequirePackage",
+     "Content" : "\\RequirePackage{§package§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "RequirePackage",
+     "Content" : "\\RequirePackage{§package§}[§release§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "restorecr",
+     "Content" : "\\restorecr",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "reversemarginpar",
+     "Content" : "\\reversemarginpar",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right",
+     "Content" : "\\right",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right)",
+     "Content" : "\\right)",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right.",
+     "Content" : "\\right.",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right/",
+     "Content" : "\\right/",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\|",
+     "Content" : "\\right\\|",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\backslash",
+     "Content" : "\\right\\backslash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\downarrow",
+     "Content" : "\\right\\downarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\Downarrow",
+     "Content" : "\\right\\Downarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\rangle",
+     "Content" : "\\right\\rangle",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\rbrace",
+     "Content" : "\\right\\rbrace",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\rceil",
+     "Content" : "\\right\\rceil",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\rfloor",
+     "Content" : "\\right\\rfloor",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\uparrow",
+     "Content" : "\\right\\uparrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\Uparrow",
+     "Content" : "\\right\\Uparrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\updownarrow",
+     "Content" : "\\right\\updownarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right\\Updownarrow",
+     "Content" : "\\right\\Updownarrow",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right]",
+     "Content" : "\\right]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "right|",
+     "Content" : "\\right|",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "righthyphenmin",
+     "Content" : "\\righthyphenmin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "rightmargin",
+     "Content" : "\\rightmargin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "rightmark",
+     "Content" : "\\rightmark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "rmfamily",
+     "Content" : "\\rmfamily",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "Roman",
+     "Content" : "\\Roman{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "roman",
+     "Content" : "\\roman{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "rule",
+     "Content" : "\\rule[§lift§]{§width§}{§thickness§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "rule",
+     "Content" : "\\rule{§width§}{§thickness§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "samepage",
+     "Content" : "\\samepage",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "savebox",
+     "Content" : "\\savebox{§cmd§}[§width§][§pos§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "savebox",
+     "Content" : "\\savebox{§cmd§}[§width§]{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "savebox",
+     "Content" : "\\savebox{§cmd§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sbox",
+     "Content" : "\\sbox{§cmd§}[§text§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "scriptsize",
+     "Content" : "\\scriptsize",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "scshape",
+     "Content" : "\\scshape",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "section*",
+     "Content" : "\\section*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "section",
+     "Content" : "\\section[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "section",
+     "Content" : "\\section{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sectionmark",
+     "Content" : "\\sectionmark{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "selectfont",
+     "Content" : "\\selectfont",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "setcounter",
+     "Content" : "\\setcounter{§counter§}{§value§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "setlanguage",
+     "Content" : "\\setlanguage{§language§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "setlength",
+     "Content" : "\\setlength{§\\gnat§}{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "setpapersize",
+     "Content" : "\\setpapersize{§layout§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "settodepth",
+     "Content" : "\\settodepth{§\\gnat§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "settoheight",
+     "Content" : "\\settoheight{§\\gnat§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "settowidth",
+     "Content" : "\\settowidth{§\\gnat§}{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sffamily",
+     "Content" : "\\sffamily",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "shortstack",
+     "Content" : "\\shortstack[§position§]{§text\\\\text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "shortstack",
+     "Content" : "\\shortstack{§text\\\\text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sloppy",
+     "Content" : "\\sloppy",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "slshape",
+     "Content" : "\\slshape",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "small",
+     "Content" : "\\small",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "smash",
+     "Content" : "\\smash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "space",
+     "Content" : "\\space",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sqrt",
+     "Content" : "\\sqrt[§root§]{§arg§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "sqrt",
+     "Content" : "\\sqrt{§arg§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "stackrel",
+     "Content" : "\\stackrel{§above§}{§under§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "stepcounter",
+     "Content" : "\\stepcounter{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "stop",
+     "Content" : "\\stop",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "stretch",
+     "Content" : "\\stretch{§number§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subitem",
+     "Content" : "\\subitem",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subparagraph*",
+     "Content" : "\\subparagraph*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subparagraph",
+     "Content" : "\\subparagraph[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subparagraph",
+     "Content" : "\\subparagraph{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subparagraphmark",
+     "Content" : "\\subparagraphmark{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsection*",
+     "Content" : "\\subsection*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsection",
+     "Content" : "\\subsection[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsection",
+     "Content" : "\\subsection{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsectionmark",
+     "Content" : "\\subsectionmark{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsubitem",
+     "Content" : "\\subsubitem",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsubsection*",
+     "Content" : "\\subsubsection*{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsubsection",
+     "Content" : "\\subsubsection[§short§]{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsubsection",
+     "Content" : "\\subsubsection{§title§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "subsubsectionmark",
+     "Content" : "\\subsubsectionmark{§code§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "suppressfloats",
+     "Content" : "\\suppressfloats",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "suppressfloats",
+     "Content" : "\\suppressfloats[§placement§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "symbol",
+     "Content" : "\\symbol{§n§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "tabbingsep",
+     "Content" : "\\tabbingsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "tabcolsep",
+     "Content" : "\\tabcolsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "tablename",
+     "Content" : "\\tablename{§name§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "tableofcontents",
+     "Content" : "\\tableofcontents",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textasciicircum",
+     "Content" : "\\textasciicircum",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textasciitilde",
+     "Content" : "\\textasciitilde",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textasteriskcentered",
+     "Content" : "\\textasteriskcentered",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbackslash",
+     "Content" : "\\textbackslash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbar",
+     "Content" : "\\textbar",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbf",
+     "Content" : "\\textbf{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbraceleft",
+     "Content" : "\\textbraceleft",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbraceright",
+     "Content" : "\\textbraceright",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textbullet",
+     "Content" : "\\textbullet",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textcircled",
+     "Content" : "\\textcircled",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textcompwordmark",
+     "Content" : "\\textcompwordmark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textdagger",
+     "Content" : "\\textdagger",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textdaggerdbl",
+     "Content" : "\\textdaggerdbl",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textdollar",
+     "Content" : "\\textdollar",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textellipsis",
+     "Content" : "\\textellipsis",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textemdash",
+     "Content" : "\\textemdash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textendash",
+     "Content" : "\\textendash",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textexclamdown",
+     "Content" : "\\textexclamdown",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textfloatsep",
+     "Content" : "\\textfloatsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textfraction",
+     "Content" : "\\textfraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textgreater",
+     "Content" : "\\textgreater",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textheight",
+     "Content" : "\\textheight",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textit",
+     "Content" : "\\textit{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textless",
+     "Content" : "\\textless",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textmd",
+     "Content" : "\\textmd{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textnormal",
+     "Content" : "\\textnormal",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textparagraph",
+     "Content" : "\\textparagraph",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textperiodcentered",
+     "Content" : "\\textperiodcentered",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textquestiondown",
+     "Content" : "\\textquestiondown",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textquotedblleft",
+     "Content" : "\\textquotedblleft",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textquotedblright",
+     "Content" : "\\textquotedblright",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textquoteleft",
+     "Content" : "\\textquoteleft",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textquoteright",
+     "Content" : "\\textquoteright",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textregistered",
+     "Content" : "\\textregistered",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textrm",
+     "Content" : "\\textrm{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsc",
+     "Content" : "\\textsc{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsection",
+     "Content" : "\\textsection",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsf",
+     "Content" : "\\textsf{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsl",
+     "Content" : "\\textsl{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsterling",
+     "Content" : "\\textsterling",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textsuperscript",
+     "Content" : "\\textsuperscript",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "texttrademark",
+     "Content" : "\\texttrademark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "texttt",
+     "Content" : "\\texttt{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textunderscore",
+     "Content" : "\\textunderscore",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textup",
+     "Content" : "\\textup{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textvisiblespace",
+     "Content" : "\\textvisiblespace",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "textwidth",
+     "Content" : "\\textwidth",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thanks",
+     "Content" : "\\thanks{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thechapter",
+     "Content" : "\\thechapter",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "theenumi",
+     "Content" : "\\theenumi",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "theenumiv",
+     "Content" : "\\theenumiv",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "theequation",
+     "Content" : "\\theequation",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thefigure",
+     "Content" : "\\thefigure",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thefootnote",
+     "Content" : "\\thefootnote",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thefootnotemark",
+     "Content" : "\\thefootnotemark",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thehours",
+     "Content" : "\\thehours",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "theminutes",
+     "Content" : "\\theminutes",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thempfn",
+     "Content" : "\\thempfn",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thempfootnote",
+     "Content" : "\\thempfootnote",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thepage",
+     "Content" : "\\thepage",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "theparagraph",
+     "Content" : "\\theparagraph",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thepart",
+     "Content" : "\\thepart",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thesection",
+     "Content" : "\\thesection",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thesubparagraph",
+     "Content" : "\\thesubparagraph",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thesubsection",
+     "Content" : "\\thesubsection",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thesubsubsection",
+     "Content" : "\\thesubsubsection",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thetable",
+     "Content" : "\\thetable",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thicklines",
+     "Content" : "\\thicklines",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thinlines",
+     "Content" : "\\thinlines",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "thispagestyle",
+     "Content" : "\\thispagestyle{§empty/plain/headings/myheadings§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "time",
+     "Content" : "\\time",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "tiny",
+     "Content" : "\\tiny",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "title",
+     "Content" : "\\title{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "today",
+     "Content" : "\\today",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "topfigrule",
+     "Content" : "\\topfigrule",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "topfraction",
+     "Content" : "\\topfraction",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "topmargin",
+     "Content" : "\\topmargin",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "topnumber",
+     "Content" : "\\topnumber",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "topsep",
+     "Content" : "\\topsep",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "totalheight",
+     "Content" : "\\totalheight",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "totalnumber",
+     "Content" : "\\totalnumber",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "ttfamily",
+     "Content" : "\\ttfamily",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "twocolumn",
+     "Content" : "\\twocolumn[§text§]",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "typein",
+     "Content" : "\\typein[§cmd§]{§msg§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "typein",
+     "Content" : "\\typein{§msg§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "typeout",
+     "Content" : "\\typeout{§msg§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "unboldmath",
+     "Content" : "\\unboldmath",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "underbrace",
+     "Content" : "\\underbrace{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "underline",
+     "Content" : "\\underline{§text§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "upshape",
+     "Content" : "\\upshape",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "usebox",
+     "Content" : "\\usebox{§\\box§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "usecounter",
+     "Content" : "\\usecounter{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "usefont",
+     "Content" : "\\usefont{§enc§}{§family§}{§series§}{§shape§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "usepackage",
+     "Content" : "\\usepackage[§options§]{§package§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "usepackage",
+     "Content" : "\\usepackage{§package§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "value",
+     "Content" : "\\value{§counter§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "vdots",
+     "Content" : "\\vdots",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "vector(xslope,yslope)",
+     "Content" : "\\vector(§xslope,yslope){length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "verb",
+     "Content" : "\\verb",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "vline",
+     "Content" : "\\vline",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "vspace*",
+     "Content" : "\\vspace*{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "vspace",
+     "Content" : "\\vspace{§length§}",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "width",
+     "Content" : "\\width",
+     "PrimaryPriority" : 0,
+     "Image" : null,
+     "Description" : ""
+  },
+  {
+     "Text" : "Assinatura",
+     "Content" : "Assinatura",
+     "Description" : ""
+  }
+]

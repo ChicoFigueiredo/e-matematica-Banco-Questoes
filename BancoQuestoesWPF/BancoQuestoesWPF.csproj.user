@@ -21,6 +21,9 @@
     <Page Update="Assets\Styles\datagrid.xaml">
       <SubType>Designer</SubType>
     </Page>
+    <Page Update="RecursosPadroes.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Windows\CadastroQuestao.xaml">
       <SubType>Designer</SubType>
     </Page>

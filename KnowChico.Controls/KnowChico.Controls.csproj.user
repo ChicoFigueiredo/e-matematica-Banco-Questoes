@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="Bibliotecas\BibliotecaListSelect.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Bibliotecas\BibliotecaNew.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Publicações\PublicationWin.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\Images\winInsertImages.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Assets\icons.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Bibliotecas\BibliotecaListSelect.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Bibliotecas\BibliotecaNew.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\Books\CalibreBookForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\Books\CalibreBooksControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\Books\CalibreBooksWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\CalibreControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\CalibreForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Calibre\CalibreWin.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Latex\Admin\LatexAutoCompleteControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Latex\Admin\LatexAutoCompleteForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Latex\Symbols\LatexSimbolsControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\PublicationDetails.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\PublicationResume.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\PublicationSelect.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\PublicationWin.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Publicações\z_PublicationWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Questoes\QuestaoDetails.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Questoes\QuestionSelect.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Questoes\TiposQuestao\QuestaoType5Alternativas.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Questoes\TiposQuestao\QuestaoTypeDiscursiva.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Questoes\TiposQuestao\QuestaoTypeGrupos.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\ChicoKnow.Styles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\combobox.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\datagrid-purple.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\datagrid-azul.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\datagrid.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\RecursosPadroes.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Tags\TagInput.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Tags\TokenizingControlEx.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Text\TextBoxTimered.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="TrueFalse\TrueFalseRadioControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\Images\winInsertImages.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

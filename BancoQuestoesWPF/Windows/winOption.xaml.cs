@@ -1,13 +1,15 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.BancoQuestoesAdmin;
-using BancoQuestoesWPFControls.Windows;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.OCR.Windows;
 using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Ribbon;
 using System.Windows.Input;
+using KnowChico.Controls;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BancoQuestoesWPF.Windows
 {
@@ -16,8 +18,9 @@ namespace BancoQuestoesWPF.Windows
     /// </summary>
     public partial class WinOptions : RibbonWindow
     {
-        dbBancoQuestoes db = DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
-        dbBancoQuestoesAdmin dbAdmin = DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
+        //dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext();
+        dbBancoQuestoes db; //= DBModels.CreateBancoQuestoesContext(Properties.Settings.Default.QuestionsDBName, Properties.Settings.Default.QuestionsDBPath);
+        dbAppConfigs dbConf = GlobalVariables.serviceProvider.GetService<dbAppConfigs>(); //new("configs.dbConf"); //DBModels.CreateBancoQuestoesContext(); DBModels.CreateBancoQuestoesAdminContext(Properties.Settings.Default.AdminDBName, Properties.Settings.Default.AdminDBPath);
 
         List<Questao> listaQuestoes;
         public List<String> TagListSource { get; set; }  = new List<string>();
@@ -39,7 +42,7 @@ namespace BancoQuestoesWPF.Windows
 
         private void TesteGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            //CadastroQuestao q = new CadastroQuestao(db,(Questao) TesteGrid.SelectedItem);
+            //CadastroQuestao q = new CadastroQuestao(dbQuestoes,(Questao) TesteGrid.SelectedItem);
             //q.ShowDialog();
         }
 

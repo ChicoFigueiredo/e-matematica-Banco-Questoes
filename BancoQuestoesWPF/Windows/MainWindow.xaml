@@ -3,9 +3,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:Pub="clr-namespace:BancoQuestoesWPFControls.Controls.PublicationsControls;assembly=BancoQuestoesWPFControls" 
-    xmlns:Que="clr-namespace:BancoQuestoesWPFControls.Controls.QuestionsControls;assembly=BancoQuestoesWPFControls" 
+    xmlns:Pub="clr-namespace:KnowChico.Controls.Publicações;assembly=KnowChico.Controls" 
+    xmlns:Que="clr-namespace:KnowChico.Controls.Questoes;assembly=KnowChico.Controls" 
     x:Class="BancoQuestoesWPF.Windows.MainWindow"
+    
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Style="{StaticResource MaterialDesignWindow}"
+       
     mc:Ignorable="d"
     Title="MainWindow" 
     Height="600" 
@@ -61,7 +65,14 @@
             </Ribbon.ApplicationMenu>
 
             <!-- Ribbon Tab #1: Home -->
-            <RibbonTab Header="Publicações" KeyTip="P" >
+            <RibbonTab x:Name="TabBibliotecas" Header="Bibliotecas" KeyTip="B" >
+                <RibbonGroup x:Name="BibliotecasGroup" Header="Bibliotecas" KeyTip="A">
+                    <RibbonButton LargeImageSource="/assets/images/library_add.png" Label="Adicionar Biblioteca" KeyTip="+" />
+                </RibbonGroup>
+            </RibbonTab>
+
+            <!-- Ribbon Tab #1: Home -->
+            <RibbonTab x:Name="TabPublicações" Header="Publicações" KeyTip="P" >
 
                 <!-- Home  group-->
                 <RibbonGroup x:Name="ClipboardGroup" Header="Publicações" KeyTip="P">
@@ -82,7 +93,7 @@
                         <RibbonMenuItem ImageSource="/assets/images/paste.png" Header="Paste Special..." KeyTip="S"/>
                     </RibbonMenuButton>
                     <RibbonButton SmallImageSource="/assets/images/save.png" Label="Save" KeyTip="X" Click="RibbonButton_Click" />
-                    <RibbonButton SmallImageSource="/assets/images/add.png" Label="Add" KeyTip="C" />
+                    <RibbonButton SmallImageSource="/assets/images/add.png" Label="Add" KeyTip="C" x:Name="EA" Click="EA_Click" />
 
                 </RibbonGroup>
 
@@ -111,8 +122,8 @@
 
         </DockPanel>
         <Grid x:Name="ContentPanelMain" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,0">
-            <Pub:PublicationsControl x:Name="Tab0" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
-            <Que:QuestionEditControl x:Name="Tab1" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+            <Pub:PublicationSelect x:Name="Tab1" Visibility="Visible" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
+            <Que:QuestaoDetails    x:Name="Tab2" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" />
         </Grid>
     </Grid>
 

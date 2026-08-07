@@ -15,13 +15,13 @@
       <Value Profile="(Default)">BQAdmin</Value>
     </Setting>
     <Setting Name="AdminDBPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">t:\e-matematica\banco-questoes.windows\Questoes\.data\BQAdmin.mdf</Value>
+      <Value Profile="(Default)">T:\Dados\Banco_Questoes\BQAdmin.mdf</Value>
     </Setting>
     <Setting Name="QuestionsDBName" Type="System.String" Scope="User">
       <Value Profile="(Default)">BQData</Value>
     </Setting>
     <Setting Name="QuestionsDBPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">t:\e-matematica\banco-questoes.windows\Questoes\.data\BQData.mdf</Value>
+      <Value Profile="(Default)">T:\Dados\Banco_Questoes\BQData.mdf</Value>
     </Setting>
     <Setting Name="SqliteCalibrePath" Type="System.String" Scope="User">
       <Value Profile="(Default)">T:\Livros</Value>

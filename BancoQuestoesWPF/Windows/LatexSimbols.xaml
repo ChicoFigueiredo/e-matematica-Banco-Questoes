@@ -1,0 +1,59 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BancoQuestoesWPF.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" x:Class="BancoQuestoesWPF.Windows.LatexSimbols"
+        mc:Ignorable="d"
+        Title="LatexSimbols" Height="450" Width="800">
+    <Grid>
+        <materialDesign:Card>
+            <StackPanel>
+                <Expander
+      HorizontalAlignment="Stretch"
+      Header="Expander Example 2a">
+                    <StackPanel
+        Orientation="Vertical"
+        TextBlock.Foreground="{DynamicResource MaterialDesignBody}"
+        Margin="24,8,24,16">
+                        <TextBlock
+          Text="Your Content" />
+                        <TextBlock
+          Style="{StaticResource HorizontalExpanderContentTextBlock}" />
+                    </StackPanel>
+                </Expander>
+                <Border
+      Style="{StaticResource HorizontalDividerBorder}" />
+                <Expander
+      HorizontalAlignment="Stretch"
+      Header="Expander Example 2b">
+                    <StackPanel
+        Orientation="Vertical"
+        TextBlock.Foreground="{DynamicResource MaterialDesignBody}"
+        Margin="24,8,24,16">
+                        <TextBlock
+          Text="Your Content" />
+                        <TextBlock
+          Style="{StaticResource HorizontalExpanderContentTextBlock}" />
+                    </StackPanel>
+                </Expander>
+                <Border
+      Style="{StaticResource HorizontalDividerBorder}" />
+                <Expander
+      HorizontalAlignment="Stretch"
+      Header="Expander Example 2c">
+                    <StackPanel
+        Orientation="Vertical"
+        TextBlock.Foreground="{DynamicResource MaterialDesignBody}"
+        Margin="24,8,24,16">
+                        <TextBlock
+          Text="Your Content" />
+                        <TextBlock
+          Style="{StaticResource HorizontalExpanderContentTextBlock}" />
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Window>

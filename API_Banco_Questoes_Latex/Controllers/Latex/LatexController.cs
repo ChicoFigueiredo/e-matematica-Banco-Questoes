@@ -35,7 +35,7 @@ namespace API_Banco_Questoes_Latex.Controllers.Latex
             [FromQuery] int widthImagePixels = 500
         )
         {
-            LatexRenderer lr = new LatexRenderer();
+            LatexRender lr = new LatexRender(null);
             lr.AutoGenerateImage = false;
             lr.Latex = body;
             await lr.GenerateImageFromLatex();

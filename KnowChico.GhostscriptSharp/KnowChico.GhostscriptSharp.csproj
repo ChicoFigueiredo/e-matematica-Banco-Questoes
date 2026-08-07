@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="API\gsdll32.dll" />
+    <None Remove="API\gsdll64.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="API\gsdll32.dll" />
+    <Content Include="API\gsdll64.dll" />
+  </ItemGroup>
+
+</Project>

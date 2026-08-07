@@ -1,27 +1,48 @@
-﻿using BancoQuestoesDBModels.Classes;
-using BancoQuestoesDBModels.Models.BancoQuestoes;
-using BancoQuestoesDBModels.Models.Calibre;
+﻿using KnowChico.DB.Classes;
+using KnowChico.DB.BancoQuestoes;
+using KnowChico.DB.Calibre;
+using KnowChico.DB.BancoQuestoesAdmin;
+using KnowChico.DB.LatexSimbols;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Xml;
+using System.Xml.Serialization;
+using System.Text;
+using Svg;
+using System.Drawing.Imaging;
+using System.Windows.Media.Imaging;
+using System.Drawing;
+using KnowChico.ToolKit.Helpers;
+using iText.Kernel.Pdf;
+using iText.Signatures;
+
+using Microsoft.EntityFrameworkCore.SqlServer;
 
 namespace z_Helpers_Consoles_Banco_Questões
 {
     class Program
     {
+
         static void Main(string[] args)
         {
-            dbBancoQuestoes dbQ = DBModels.CreateBancoQuestoesContext();
-            CalibreDB calibre = dbQ.CalibreDB.FirstOrDefault();
-            dbCalibre db = DBModels.CreatedbCalibreContext(@$"{ calibre.Path }\metadata.db");
-            //db.books.OrderBy(o => o.title).ToList().ForEach(e => Console.WriteLine(e.title));
-            //var test = from ab in db.books_authors_link
-            //           join b in db.books on ab.book equals b.id
-            //           join a in db.authors on ab.author equals a.id
-            //           select new { a.name, b.title };
-            //test.ToList().ForEach(e => Console.WriteLine(e.name + " => " + e.title));
-            List<books> b = db.books.ToList();
-            b.ForEach(l => Console.WriteLine("> " + l.tags_string_list));
+            int CountSymbolGroupName = 0;
+
+            DbContextOptionsBuilder optionsBuilder = new DbContextOptionsBuilder<dbBancoQuestoes>();
+
+            using (var db = new dbBancoQuestoes(optionsBuilder.UseSqlServer(@"Server=df7436sr671.corp.caixa.gov.br;Database=BancoQuestoes;Trusted_Connection=True;TrustServerCertificate=True;")))
+            {
+                db.Database.EnsureCreated();
+                return;
+
+            }
+
+        }
+
+        static void Main3(string[] args)
+        {
         }
     }
 }

@@ -1,0 +1,15 @@
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\bin\x64\Debug\net6.0\z_Temp_DB.deps.json
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\bin\x64\Debug\net6.0\z_Temp_DB.runtimeconfig.json
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\bin\x64\Debug\net6.0\z_Temp_DB.dll
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\bin\x64\Debug\net6.0\z_Temp_DB.pdb
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.csproj.AssemblyReference.cache
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.GeneratedMSBuildEditorConfig.editorconfig
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.AssemblyInfoInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.AssemblyInfo.cs
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.csproj.CoreCompileInputs.cache
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.sourcelink.json
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.dll
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\refint\z_Temp_DB.dll
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.pdb
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\z_Temp_DB.genruntimeconfig.cache
+T:\Dev\e-Matematica\banco-questoes.windows\z_Temp_DB\obj\x64\Debug\net6.0\ref\z_Temp_DB.dll

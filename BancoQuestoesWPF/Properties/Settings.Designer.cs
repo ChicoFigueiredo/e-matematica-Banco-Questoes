@@ -49,7 +49,7 @@ namespace BancoQuestoesWPF.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("metadata.db")]
+        [global::System.Configuration.DefaultSettingValueAttribute("metadata.dbQuestoes")]
         public string SqliteCalibrePadrao {
             get {
                 return ((string)(this["SqliteCalibrePadrao"]));
@@ -70,7 +70,7 @@ namespace BancoQuestoesWPF.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("t:\\e-matematica\\banco-questoes.windows\\Questoes\\.data\\BQAdmin.mdf")]
+        [global::System.Configuration.DefaultSettingValueAttribute("T:\\Dados\\Banco_Questoes\\BQAdmin.mdf")]
         public string AdminDBPath {
             get {
                 return ((string)(this["AdminDBPath"]));
@@ -94,7 +94,7 @@ namespace BancoQuestoesWPF.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("t:\\e-matematica\\banco-questoes.windows\\Questoes\\.data\\BQData.mdf")]
+        [global::System.Configuration.DefaultSettingValueAttribute("T:\\Dados\\Banco_Questoes\\BQData.mdf")]
         public string QuestionsDBPath {
             get {
                 return ((string)(this["QuestionsDBPath"]));
