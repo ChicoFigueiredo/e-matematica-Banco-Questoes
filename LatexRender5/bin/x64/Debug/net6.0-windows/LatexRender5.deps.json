@@ -1590,12 +1590,18 @@
           "itext7": "7.2.3"
         },
         "runtime": {
-          "KnowChico.DB.dll": {}
+          "KnowChico.DB.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.GhostscriptSharp/1.0.0": {
         "runtime": {
-          "KnowChico.GhostscriptSharp.dll": {}
+          "KnowChico.GhostscriptSharp.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.ToolKit/1.0.0": {
@@ -1605,7 +1611,10 @@
           "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
-          "KnowChico.ToolKit.dll": {}
+          "KnowChico.ToolKit.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }

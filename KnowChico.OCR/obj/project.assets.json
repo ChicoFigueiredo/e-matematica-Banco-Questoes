@@ -1894,11 +1894,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
+      "projectUniqueName": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
       "projectName": "KnowChico.OCR",
-      "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
+      "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\KnowChico.OCR.csproj",
       "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-      "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\obj\\",
+      "outputPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.OCR\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1920,11 +1920,11 @@
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
           "projectReferences": {
-            "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj": {
-              "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj"
+            "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj": {
+              "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ScreenShot\\KnowChico.ScreenShot.csproj"
             },
-            "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
-              "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
+            "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+              "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
             }
           }
         }
@@ -1938,7 +1938,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net6.0-windows7.0": {
@@ -1976,7 +1977,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301\\RuntimeIdentifierGraph.json"
       }
     }
   }

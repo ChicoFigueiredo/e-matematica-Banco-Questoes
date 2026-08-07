@@ -1956,7 +1956,10 @@
           "itext7": "7.2.3"
         },
         "runtime": {
-          "KnowChico.Controls.dll": {}
+          "KnowChico.Controls.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.DB/1.0.0": {
@@ -1970,12 +1973,18 @@
           "itext7": "7.2.3"
         },
         "runtime": {
-          "KnowChico.DB.dll": {}
+          "KnowChico.DB.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.GhostscriptSharp/1.0.0": {
         "runtime": {
-          "KnowChico.GhostscriptSharp.dll": {}
+          "KnowChico.GhostscriptSharp.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.OCR/1.0.0": {
@@ -1987,7 +1996,10 @@
           "Tesseract": "4.1.1"
         },
         "runtime": {
-          "KnowChico.OCR.dll": {}
+          "KnowChico.OCR.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.ScreenShot/1.0.0": {
@@ -1995,7 +2007,10 @@
           "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
-          "KnowChico.ScreenShot.dll": {}
+          "KnowChico.ScreenShot.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "KnowChico.ToolKit/1.0.0": {
@@ -2005,7 +2020,10 @@
           "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
-          "KnowChico.ToolKit.dll": {}
+          "KnowChico.ToolKit.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "LatexRender5/1.0.0": {
@@ -2015,7 +2033,10 @@
           "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
-          "LatexRender5.dll": {}
+          "LatexRender5.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }

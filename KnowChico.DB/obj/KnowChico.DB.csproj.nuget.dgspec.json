@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {}
+    "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {}
   },
   "projects": {
-    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
+    "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
+        "projectUniqueName": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "projectName": "KnowChico.DB",
-        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
+        "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\KnowChico.DB.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
+        "outputPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,11 +33,11 @@
           "net6.0-windows7.0": {
             "targetAlias": "net6.0-windows",
             "projectReferences": {
-              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
-                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj"
+              "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
+                "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj"
               },
-              "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
-                "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
+              "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+                "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj"
               }
             }
           }
@@ -51,7 +51,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net6.0-windows7.0": {
@@ -109,18 +110,18 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
+    "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
+        "projectUniqueName": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
         "projectName": "KnowChico.GhostscriptSharp",
-        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
+        "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\KnowChico.GhostscriptSharp.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\obj\\",
+        "outputPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.GhostscriptSharp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -153,7 +154,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net6.0": {
@@ -174,18 +176,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
+    "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
+        "projectUniqueName": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
         "projectName": "KnowChico.ToolKit",
-        "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
+        "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\KnowChico.ToolKit.csproj",
         "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-        "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\obj\\",
+        "outputPath": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.ToolKit\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -218,7 +220,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net6.0-windows7.0": {
@@ -256,7 +259,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301\\RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,26 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\",
+  "WorkspaceRootPath": "D:\\e-Matematica\\banco-questoes.windows\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F39E8D7C-7A0B-46EC-9ED0-E6E1C550A595}|LatexRender5\\LatexRender5.csproj|t:\\dev\\e-matematica\\banco-questoes.windows\\latexrender5\\latex-includes.tex||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{F39E8D7C-7A0B-46EC-9ED0-E6E1C550A595}|LatexRender5\\LatexRender5.csproj|solutionrelative:latexrender5\\latex-includes.tex||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{8E4EAE0A-D6DD-463A-8104-FF427AF10310}|KnowChico.App\\KnowChico.App.csproj|d:\\e-matematica\\banco-questoes.windows\\knowchico.app\\windows\\knowchicoappwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8E4EAE0A-D6DD-463A-8104-FF427AF10310}|KnowChico.App\\KnowChico.App.csproj|solutionrelative:knowchico.app\\windows\\knowchicoappwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F39E8D7C-7A0B-46EC-9ED0-E6E1C550A595}|LatexRender5\\LatexRender5.csproj|t:\\dev\\e-matematica\\banco-questoes.windows\\latexrender5\\latexrender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F39E8D7C-7A0B-46EC-9ED0-E6E1C550A595}|LatexRender5\\LatexRender5.csproj|solutionrelative:latexrender5\\latexrender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|d:\\e-matematica\\banco-questoes.windows\\knowchico.db\\modelsex\\bancoquestoes\\publication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|solutionrelative:knowchico.db\\modelsex\\bancoquestoes\\publication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|t:\\dev\\e-matematica\\banco-questoes.windows\\knowchico.controls\\questoes\\questionselect.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|solutionrelative:knowchico.controls\\questoes\\questionselect.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|d:\\e-matematica\\banco-questoes.windows\\knowchico.db\\modelsex\\calibre\\books.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|solutionrelative:knowchico.db\\modelsex\\calibre\\books.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|t:\\dev\\e-matematica\\banco-questoes.windows\\knowchico.controls\\questoes\\tiposquestao\\questaotype5alternativas.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|solutionrelative:knowchico.controls\\questoes\\tiposquestao\\questaotype5alternativas.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|d:\\e-matematica\\banco-questoes.windows\\knowchico.db\\modelsex\\calibre\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|solutionrelative:knowchico.db\\modelsex\\calibre\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|t:\\dev\\e-matematica\\banco-questoes.windows\\knowchico.db\\dbbancoquestoescontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{69892F97-C176-4692-8498-5456F3B46B4C}|KnowChico.DB\\KnowChico.DB.csproj|solutionrelative:knowchico.db\\dbbancoquestoescontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|d:\\e-matematica\\banco-questoes.windows\\knowchico.controls\\publica\u00E7\u00F5es\\publicationdetails.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{05CD08DE-4EDC-43A4-9732-385BE5C6061A}|KnowChico.Controls\\KnowChico.Controls.csproj|solutionrelative:knowchico.controls\\publica\u00E7\u00F5es\\publicationdetails.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,8 +30,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 284,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
@@ -43,64 +47,66 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "latex-includes.tex",
-              "DocumentMoniker": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\latex-includes.tex",
-              "RelativeDocumentMoniker": "LatexRender5\\latex-includes.tex",
-              "ToolTip": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\latex-includes.tex",
-              "RelativeToolTip": "LatexRender5\\latex-includes.tex",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAC0AAAAuAAAA",
-              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKySURBVDhPnVNNaBNBGH07\u002B5PNJrtpkqaNDa1pAxVURET0UKO96aEe7cUeKohY8ST0YkGwBym0VERohEpTC4I/iBc9WMFCkd6UKkTR1OqhxKaktnXTdLPJ7jo70SqexA\u002BGme/nvXnfxwznOA7\u002B1zjAYQTd3NWWbGB2ts5XT9YreVmtRHXOTW8b9TiJ7gIIJ4IjEviKNP98414PIzjh6xufVx\u002BfDYfD0HUdgiBQQI2A47wgxEdBPsSadqKwasK2PVDKQdjZ7HHiFjmwiWVZiMfjSCQStMCGptVRYAA8H4TsbUQg0AS96KrQQGiM8BosOAIjcI3neXa7C\u002B7qOoa2tgQDu8WW5YNpuouqoT6LE43htgm8Xi9yuRxGRry4MDCN1o485DBVwYqDtK0QPHIYihKh6qI0pjLcNoEgqNjcLOH6nIae1EnMZJKQgkn4pIMQ0QzL9qNqqVSFH1tbyl8K6GTdmxobdyH7ZD/kp0koM4egvmtGaK0BsWILdhRjUKu1ltzF0Rm4xgg44mEyK9Um7LF43Lj2EKOp2xhK3YHmFKE6JURRwsjQI3SKi7h5JYV4VP9NACry18DMgojxy0dYdKI/CT\u002B3BR8xIUkKpieO4tTAS7x60YFysZXVMALiPhAK5qkKu8hB4QyWTOxdQV9qGufGniG0W0SudJjFlzcPgJP/nAGhCijYJZH9IqSwn4XtQAPbH9w9D520o/fiMPOTnfdh2gI7/1RQG6LbRqU\u002BAiWmsKTjr2N79\u002BlbMD1hdh5NT0JTVxCJfGR\u002BTQFHh0jB7vpqh7Cwtg\u002Bp9CBMoSZzdDINQV7H4NgUVr8T9A9P4dPndpZjBFa5mA7lq3ogbxriUskoZDaM5flVY\u002BWtWXbzl3rPoPA6X7Y\u002BZAxhMWMoSxlDWnrzfgFzX7a/M/08bsMic/7Z8O0HxyfiTedQxUAAAAAASUVORK5CYII=",
-              "WhenOpened": "2024-03-17T17:05:48.806Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "LatexRender.cs",
-              "DocumentMoniker": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\LatexRender.cs",
-              "RelativeDocumentMoniker": "LatexRender5\\LatexRender.cs",
-              "ToolTip": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\LatexRender5\\LatexRender.cs",
-              "RelativeToolTip": "LatexRender5\\LatexRender.cs",
-              "ViewState": "AQIAAG8AAAAAAAAAAAAAAJAAAABBAAAA",
+              "Title": "KnowChicoAppWindow.xaml.cs",
+              "DocumentMoniker": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.App\\Windows\\KnowChicoAppWindow.xaml.cs",
+              "RelativeDocumentMoniker": "KnowChico.App\\Windows\\KnowChicoAppWindow.xaml.cs",
+              "ToolTip": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.App\\Windows\\KnowChicoAppWindow.xaml.cs",
+              "RelativeToolTip": "KnowChico.App\\Windows\\KnowChicoAppWindow.xaml.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAD4v04AAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-03-17T15:57:04.295Z",
+              "WhenOpened": "2025-10-13T00:42:30.401Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "QuestaoType5Alternativas.xaml",
-              "DocumentMoniker": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Questoes\\TiposQuestao\\QuestaoType5Alternativas.xaml",
-              "RelativeDocumentMoniker": "KnowChico.Controls\\Questoes\\TiposQuestao\\QuestaoType5Alternativas.xaml",
-              "ToolTip": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Questoes\\TiposQuestao\\QuestaoType5Alternativas.xaml",
-              "RelativeToolTip": "KnowChico.Controls\\Questoes\\TiposQuestao\\QuestaoType5Alternativas.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-03-17T15:25:06.108Z",
+              "Title": "data.cs",
+              "DocumentMoniker": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\Calibre\\data.cs",
+              "RelativeDocumentMoniker": "KnowChico.DB\\ModelsEx\\Calibre\\data.cs",
+              "ToolTip": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\Calibre\\data.cs",
+              "RelativeToolTip": "KnowChico.DB\\ModelsEx\\Calibre\\data.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T00:39:09.697Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "QuestionSelect.xaml",
-              "DocumentMoniker": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Questoes\\QuestionSelect.xaml",
-              "RelativeDocumentMoniker": "KnowChico.Controls\\Questoes\\QuestionSelect.xaml",
-              "ToolTip": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Questoes\\QuestionSelect.xaml",
-              "RelativeToolTip": "KnowChico.Controls\\Questoes\\QuestionSelect.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2024-03-17T15:24:50.634Z",
+              "Title": "books.cs",
+              "DocumentMoniker": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\Calibre\\books.cs",
+              "RelativeDocumentMoniker": "KnowChico.DB\\ModelsEx\\Calibre\\books.cs",
+              "ToolTip": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\Calibre\\books.cs",
+              "RelativeToolTip": "KnowChico.DB\\ModelsEx\\Calibre\\books.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAD4v3kAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T00:40:49.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Publication.cs",
+              "DocumentMoniker": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\BancoQuestoes\\Publication.cs",
+              "RelativeDocumentMoniker": "KnowChico.DB\\ModelsEx\\BancoQuestoes\\Publication.cs",
+              "ToolTip": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\ModelsEx\\BancoQuestoes\\Publication.cs",
+              "RelativeToolTip": "KnowChico.DB\\ModelsEx\\BancoQuestoes\\Publication.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T00:34:05.164Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "dbBancoQuestoesContextFactory.cs",
-              "DocumentMoniker": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\dbBancoQuestoesContextFactory.cs",
-              "RelativeDocumentMoniker": "KnowChico.DB\\dbBancoQuestoesContextFactory.cs",
-              "ToolTip": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\KnowChico.DB\\dbBancoQuestoesContextFactory.cs",
-              "RelativeToolTip": "KnowChico.DB\\dbBancoQuestoesContextFactory.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAABKAAAA",
+              "Title": "PublicationDetails.xaml.cs",
+              "DocumentMoniker": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Publica\u00E7\u00F5es\\PublicationDetails.xaml.cs",
+              "RelativeDocumentMoniker": "KnowChico.Controls\\Publica\u00E7\u00F5es\\PublicationDetails.xaml.cs",
+              "ToolTip": "D:\\e-Matematica\\banco-questoes.windows\\KnowChico.Controls\\Publica\u00E7\u00F5es\\PublicationDetails.xaml.cs",
+              "RelativeToolTip": "KnowChico.Controls\\Publica\u00E7\u00F5es\\PublicationDetails.xaml.cs",
+              "ViewState": "AgIAAAcBAAAAAAAAAAD4vyYBAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-03-17T15:23:22.281Z",
+              "WhenOpened": "2025-10-13T00:32:43.366Z",
               "EditorCaption": ""
             }
           ]

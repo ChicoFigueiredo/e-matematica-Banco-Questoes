@@ -258,7 +258,9 @@ namespace KnowChico.DB.BancoQuestoes
         }
 
         [NotMapped]
-        public string PDFPath { get => this.PublicationFormats?.Where(w => w.Format.ToLower() == "pdf").FirstOrDefault()?.FullPathDocument.Replace("//","/"); }
+        public string PDFPath { 
+            get => this.PublicationFormats?.Where(w => w.Format.ToLower() == "pdf").FirstOrDefault()?.FullPathDocument.Replace("//","/"); 
+        }
 
         private string _FolderPath = null;
         [NotMapped]

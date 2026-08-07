@@ -186,7 +186,14 @@ namespace KnowChico.Controls.Questoes
                     
                     Questao modelo = null;
                     if (questaoSelecionada.Nivel == 0)
-                        modelo = pub.Questoes_Level_0?.Last(w => w.IdQuestao != questaoSelecionada.IdQuestao)?.Filhos?.Last(); 
+                    {
+                        try
+                        {
+                            var buscaFilho = pub.Questoes_Level_0?.Last(w => w.IdQuestao != questaoSelecionada.IdQuestao);
+                            if (buscaFilho != null)
+                                modelo = buscaFilho.Filhos?.Last(); 
+                        } catch (Exception ex) { }
+                    }
                     else
                         modelo = questaoSelecionada.Pai?.Filhos?.Last();
 
@@ -244,7 +251,7 @@ namespace KnowChico.Controls.Questoes
                             q.Tipo_Questao = questaoSelecionada.Tipo_Questao;
                             q.Tipo_Numeracao = questaoSelecionada.Tipo_Numeracao;
                             q.Numeracao_Original = questaoSelecionada.Numeracao_Next;
-                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original??"", q.Numeracao_Original).Trim();
                             q.Ano = questaoSelecionada.Ano;
                             q.Banca = questaoSelecionada.Banca;
                             q.Instituição = questaoSelecionada.Instituição;
@@ -256,7 +263,7 @@ namespace KnowChico.Controls.Questoes
                             q.Tipo_Questao = nv.nextTipo;
                             q.Tipo_Numeracao = nv.numeracao;
                             q.Numeracao_Original = questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Romana ? "I" : questaoSelecionada.Tipo_Numeracao == TiposNumeracao.Letras ? "a" : "1";
-                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original, q.Numeracao_Original).Trim();
+                            q.Apelido = questaoSelecionada.Apelido.Replace(questaoSelecionada.Numeracao_Original??"", q.Numeracao_Original).Trim();
                             q.Ano = questaoSelecionada.Ano;
                             q.Banca = questaoSelecionada.Banca;
                             q.Instituição = questaoSelecionada.Instituição;

@@ -69,10 +69,18 @@ namespace KnowChico.App
                 books b = cbw.SelecionarBook();
                 if (b != null)
                 {
-                    Publication pub = b.GeneratePublication(dbQuestoesSelecionada);
                     BibliotecasCalibre cdb = dbAdminConfigs.BibliotecasCalibres.FirstOrDefault();
                     dbAdminConfigs.SaveChangesAsync().GetAwaiter().GetResult();
 
+                    var autores = b.authors_string_list;
+                    var titulo = b.title;
+
+                    //Publication pub = dbQuestoesSelecionada.Publication.Where(w => w.PublicationAuthor.Contains(autores) && w.PublicationName == titulo).FirstOrDefault();
+                    
+                    Publication pub = null;
+
+                    if (pub == null)
+                        pub = b.GeneratePublication(dbQuestoesSelecionada);
 
                     PublicationCalibreDB pcdb = new PublicationCalibreDB()
                     {

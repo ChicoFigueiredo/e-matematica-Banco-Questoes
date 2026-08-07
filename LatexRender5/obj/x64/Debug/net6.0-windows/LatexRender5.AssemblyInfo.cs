@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LatexRender5")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6be9cefae617b1c5dc253953cbc3a9e8f188140")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3f6214f5950aa3058171cf9177309124161bc9d")]
 [assembly: System.Reflection.AssemblyProductAttribute("LatexRender5")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LatexRender5")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

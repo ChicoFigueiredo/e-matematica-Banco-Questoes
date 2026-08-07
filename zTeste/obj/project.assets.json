@@ -182,11 +182,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\zTeste\\zTeste.csproj",
+      "projectUniqueName": "D:\\e-Matematica\\banco-questoes.windows\\zTeste\\zTeste.csproj",
       "projectName": "zTeste",
-      "projectPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\zTeste\\zTeste.csproj",
+      "projectPath": "D:\\e-Matematica\\banco-questoes.windows\\zTeste\\zTeste.csproj",
       "packagesPath": "C:\\Users\\chico\\.nuget\\packages\\",
-      "outputPath": "T:\\Dev\\e-Matematica\\banco-questoes.windows\\zTeste\\obj\\",
+      "outputPath": "D:\\e-Matematica\\banco-questoes.windows\\zTeste\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -219,7 +219,8 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net6.0-windows7.0": {
@@ -249,7 +250,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301\\RuntimeIdentifierGraph.json"
       }
     }
   }

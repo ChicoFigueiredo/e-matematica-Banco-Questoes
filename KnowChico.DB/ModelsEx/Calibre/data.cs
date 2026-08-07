@@ -19,6 +19,8 @@ namespace KnowChico.DB.Calibre
             PublicationFormats pf;
             if (dbQuestion != null)
             {
+                //pf = dbQuestion.PublicationFormats.Where()
+
                 pf = new PublicationFormats() { 
                     idPublication = pub.idPublication, 
                     Format = this.format.Trim().ToLower(),   

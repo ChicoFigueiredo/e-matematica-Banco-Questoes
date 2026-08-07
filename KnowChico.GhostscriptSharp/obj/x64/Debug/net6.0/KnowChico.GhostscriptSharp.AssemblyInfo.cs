@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KnowChico.GhostscriptSharp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6035a447a56b6bd5f01dcf8d2ef547cb00b6ce46")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3f6214f5950aa3058171cf9177309124161bc9d")]
 [assembly: System.Reflection.AssemblyProductAttribute("KnowChico.GhostscriptSharp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KnowChico.GhostscriptSharp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

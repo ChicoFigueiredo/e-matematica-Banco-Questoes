@@ -257,7 +257,8 @@ namespace KnowChico.Controls.Publicações
             if (ti.Header.ToString().ToUpper() == "PDF")
             {
                 Publication p = LinkedDataGrid.SelectedItem as Publication;
-                PDFWebViewer.Source = new Uri(@$"{p?.PDFPath?.Replace(@"/",@"\")}");
+                if (p.PDFPath != null)
+                   PDFWebViewer.Source = new Uri(@$"{p?.PDFPath?.Replace(@"/",@"\")}");
             }
             else if (ti.Header.ToString().ToUpper() == "ARQUIVOS")
             {
